@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>desyncdotdev/shared"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Go modules in one pull request; the Terraform plugin libraries move together",
+      "matchManagers": ["gomod"],
+      "groupName": "Go modules"
+    },
+    {
+      "description": "The code generators are tools in go.mod, so they are listed as indirect; update them too",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "matchPackageNames": ["github.com/hashicorp/terraform-plugin-docs", "github.com/oapi-codegen/oapi-codegen/v2"],
+      "enabled": true
+    }
+  ]
+}

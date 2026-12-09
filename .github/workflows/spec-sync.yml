@@ -1,0 +1,106 @@
+name: spec-sync
+
+# Once a day, download the my.host spec. When it changed, update the client and
+# docs and open (or update) one pull request. Its title follows Conventional
+# Commits, so merging it leads to the next release.
+#
+# Polite to my.host: one conditional request for the published spec (answered
+# with 304 when nothing changed) and one for the documentation export.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+
+      - name: Download the spec
+        run: |
+          cp spec/mijnhost.json "$RUNNER_TEMP/before.json"
+          mise run spec
+
+      - name: Update the client and docs
+        run: go generate ./...
+
+      - name: Describe the change
+        id: change
+        run: |
+          if git diff --quiet -- spec/mijnhost.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+          # A breaking API change is not breaking for the provider by itself; a
+          # person decides that in review. It is flagged in the title so it is
+          # not merged without a look.
+          if oasdiff breaking "$RUNNER_TEMP/before.json" spec/mijnhost.json --fail-on ERR > "$RUNNER_TEMP/breaking.txt" 2>&1; then
+            breaking=false
+          else
+            breaking=true
+          fi
+          oasdiff changelog "$RUNNER_TEMP/before.json" spec/mijnhost.json --format markdown > "$RUNNER_TEMP/changelog.md" || true
+
+          if [ "$breaking" = true ]; then
+            title="feat(api): update the my.host API client (has breaking API changes)"
+          elif ! oasdiff diff "$RUNNER_TEMP/before.json" spec/mijnhost.json --exclude-elements description,summary,title,examples --fail-on-diff > /dev/null; then
+            title="feat(api): update the my.host API client"
+          else
+            title="docs(api): update the my.host API descriptions"
+          fi
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "The daily check found changes in the my.host API spec."
+            echo
+            echo "Before merging, check whether a resource or data source should use the new or changed fields."
+            echo "The [changelog of the API](https://mijn.host/api/doc/doc-374281) explains what changed."
+            echo
+            if [ "$breaking" = true ]; then
+              echo "## Breaking API changes"
+              echo
+              echo '```'
+              head -c 20000 "$RUNNER_TEMP/breaking.txt"
+              echo '```'
+              echo
+            fi
+            echo "## Changes"
+            echo
+            head -c 40000 "$RUNNER_TEMP/changelog.md"
+          } > "$RUNNER_TEMP/body.md"
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        if: steps.change.outputs.changed == 'true'
+        id: app-token
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # The app's token, unlike GITHUB_TOKEN, starts the checks on the pull request.
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        if: steps.change.outputs.changed == 'true'
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: auto/spec-sync
+          delete-branch: true
+          title: ${{ steps.change.outputs.title }}
+          commit-message: ${{ steps.change.outputs.title }}
+          body-path: ${{ runner.temp }}/body.md
+          labels: api-update
