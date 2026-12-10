@@ -25,5 +25,5 @@ description = "Download the my.host spec and rebuild spec/mijnhost.json"
 run = "go run ./tools/specsync"
 
 [tasks.generate]
-description = "Rebuild the spec from the saved copies, the API client and the docs"
+description = "Rebuild the spec from the saved copies, the API client, the data sources and the docs"
 run = ["go run ./tools/specsync build", "go generate ./..."]

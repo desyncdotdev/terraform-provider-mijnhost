@@ -10,6 +10,9 @@ import (
 	"github.com/desyncdotdev/terraform-provider-mijnhost/internal/provider"
 )
 
+// The docs are built from the provider, so the catalog of data sources comes first.
+//
+//go:generate go run ./tools/providergen
 //go:generate go tool tfplugindocs generate --provider-name mijnhost
 
 // version is set by goreleaser.

@@ -1,5 +1,8 @@
 spec/mijnhost.json linguist-generated=true
 spec/operations.md linguist-generated=true
+spec/coverage.md linguist-generated=true
+spec/feedback.md linguist-generated=true
 spec/upstream/** linguist-generated=true
 internal/apiclient/client.gen.go linguist-generated=true
+internal/provider/catalog.gen.json linguist-generated=true
 docs/** linguist-generated=true

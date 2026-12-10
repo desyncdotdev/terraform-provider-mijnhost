@@ -1,0 +1,30 @@
+{
+  "handwritten": {
+    "data_sources": {
+      "domain": ["getDomainsByDomain"]
+    },
+    "resources": {
+      "dns_record_set": [
+        "getDomainsByDomainDns",
+        "postDomainsByDomainDns",
+        "patchDomainsByDomainDns",
+        "deleteDomainsByDomainDns"
+      ],
+      "domain": ["getDomainsByDomain", "putDomainsByDomain"]
+    }
+  },
+  "wrong_types": [
+    {
+      "operation": "getDomainsByDomain",
+      "field": "data.dnssec_keys[].alg",
+      "spec": "string",
+      "api": "integer"
+    },
+    {
+      "operation": "getDomainsByDomain",
+      "field": "data.dnssec_keys[].flags",
+      "spec": "string",
+      "api": "integer"
+    }
+  ]
+}

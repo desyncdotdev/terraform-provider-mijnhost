@@ -98,7 +98,9 @@ func (p *mijnhostProvider) Resources(context.Context) []func() resource.Resource
 }
 
 func (p *mijnhostProvider) DataSources(context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{
+	// The hand-written data sources, then one for every other GET operation
+	// of the API, built from its description.
+	return append([]func() datasource.DataSource{
 		NewDomainDataSource,
-	}
+	}, generatedDataSources()...)
 }

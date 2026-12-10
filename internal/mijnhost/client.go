@@ -11,6 +11,7 @@ import (
 	"io"
 	"math/rand/v2"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -25,6 +26,10 @@ const DefaultBaseURL = "https://mijn.host/api/v2"
 // Client is safe for use by many resources at once.
 type Client struct {
 	API *apiclient.ClientWithResponses
+
+	http    *http.Client
+	baseURL string
+	prepare func(*http.Request)
 
 	locks sync.Map // domain -> *sync.Mutex
 	zones sync.Map // domain -> *zone
@@ -55,21 +60,55 @@ func New(cfg Config) (*Client, error) {
 		Timeout:   base.Timeout,
 		Transport: &retryTransport{next: transportOf(base), max: cfg.MaxRetries},
 	}
+	prepare := func(req *http.Request) {
+		req.Header.Set("Authorization", "Bearer "+cfg.Token)
+		req.Header.Set("Accept", "application/json")
+		if cfg.UserAgent != "" {
+			req.Header.Set("User-Agent", cfg.UserAgent)
+		}
+	}
 	api, err := apiclient.NewClientWithResponses(cfg.BaseURL,
 		apiclient.WithHTTPClient(hc),
 		apiclient.WithRequestEditorFn(func(_ context.Context, req *http.Request) error {
-			req.Header.Set("Authorization", "Bearer "+cfg.Token)
-			req.Header.Set("Accept", "application/json")
-			if cfg.UserAgent != "" {
-				req.Header.Set("User-Agent", cfg.UserAgent)
-			}
+			prepare(req)
 			return nil
 		}),
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &Client{API: api}, nil
+	return &Client{API: api, http: hc, baseURL: strings.TrimRight(cfg.BaseURL, "/"), prepare: prepare}, nil
+}
+
+// Get reads a path of the API, such as /domains/contacts/12, and returns the
+// answer, which is JSON. The generated data sources use it: they know the
+// path and the fields of the answer from the API description.
+func (c *Client) Get(ctx context.Context, path string, query url.Values) ([]byte, error) {
+	u := c.baseURL + path
+	if len(query) > 0 {
+		u += "?" + query.Encode()
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+	if err != nil {
+		return nil, err
+	}
+	c.prepare(req)
+	resp, err := c.http.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	body, err := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if err != nil {
+		return nil, err
+	}
+	if err := Check(resp, body); err != nil {
+		return nil, err
+	}
+	if !json.Valid(body) {
+		return nil, errUnreadable(resp.Header.Get("Content-Type"))
+	}
+	return body, nil
 }
 
 func transportOf(c *http.Client) http.RoundTripper {
