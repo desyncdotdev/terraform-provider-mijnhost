@@ -84,6 +84,7 @@ Read-Only:
 - `ready` (Boolean) Whether the package is set up; an app can be added once it is
 - `supabase_plan` (String) Plan of the Supabase project that comes with the package, or `null`
 - `suspended` (Boolean) Whether the package is suspended: its apps can be viewed but not changed
+- `trial` (Attributes) The free trial of the package, or `null`. Keep it with `POST /hosting/{id}/upgrade` (with `duration`) (see [below for nested schema](#nestedatt--packages--trial))
 
 <a id="nestedatt--packages--included_supabase"></a>
 ### Nested Schema for `packages.included_supabase`
@@ -94,3 +95,14 @@ Read-Only:
 - `plan` (String) Its plan
 - `price` (Number) What the package pays for it per month, in euros excluding VAT
 - `project_id` (Number) The project that has it, or `null`: order one with `hosting_id`, or include one with `PUT /supabase/{id}/package`
+
+
+<a id="nestedatt--packages--trial"></a>
+### Nested Schema for `packages.trial`
+
+Read-Only:
+
+- `days_left` (Number) Days until it ends
+- `ended` (Boolean) Whether it ended: the package and its Supabase project are paused until a plan is chosen
+- `ends_at` (String) When the trial ends (ISO 8601)
+- `removed_at` (String) When a trial that ended without a plan is removed (ISO 8601)
