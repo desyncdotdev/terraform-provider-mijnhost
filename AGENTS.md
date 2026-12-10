@@ -21,13 +21,35 @@ issue, check the text for real domains and account details.
 
 ## Generated and hand-written code
 
-- Generated, never edit by hand: `spec/mijnhost.json`, `spec/operations.md`,
-  `internal/apiclient/client.gen.go` and `docs/`. Run `mise run generate` instead; CI fails when
-  they are not current.
+- Generated, never edit by hand: `spec/mijnhost.json`, `spec/operations.md`, `spec/coverage.md`,
+  `spec/feedback.md`, `internal/apiclient/client.gen.go`, `internal/provider/catalog.gen.json` and
+  `docs/`. Run `mise run generate` instead; CI fails when they are not current.
 - `spec/upstream/` holds the downloaded copies. Only `mise run spec` and the spec-sync workflow
   change them.
-- Hand-written: `tools/specsync`, `internal/mijnhost` (token, retries, errors, DNS helpers) and
-  `internal/provider` (resources and data sources).
+- Hand-written: `tools/specsync`, `tools/providergen`, `internal/catalog`, `internal/mijnhost`
+  (token, retries, errors, DNS helpers) and `internal/provider` (resources, data sources and the
+  one implementation behind every generated data source).
+
+## Generated data sources
+
+Every GET operation of the API is a data source, with no code of its own:
+
+- `tools/providergen` reads `spec/mijnhost.json` and writes `internal/provider/catalog.gen.json`:
+  per data source its name, path, inputs and attributes.
+- `internal/provider/generated_data_source.go` serves every entry of that catalog. It reads
+  loosely, because the API description is not always right: a number sent as text or an empty list
+  where an object belongs is read; what cannot be read becomes null with a warning.
+- `tools/providergen/config.json` holds what the spec cannot tell: which data sources and
+  resources are hand-written and the operations they call, and the fields that are known to have
+  another type than the spec says.
+
+To change how a generated data source looks, change the generator or the implementation, never
+the catalog. A hand-written data source wins over a generated one with the same name: list it in
+`config.json`. The name of a data source is part of what users write, so a change to the naming
+rules in `tools/providergen` is a breaking change.
+
+`spec/coverage.md` lists what every operation is in the provider. `spec/feedback.md` lists where
+the API description is incomplete or wrong, to pass on to my.host.
 
 ## Requests to mijn.host
 
@@ -42,5 +64,6 @@ descriptions in `spec/mijnhost.json` when a resource starts using an endpoint.
 2. Add helpers to `internal/mijnhost` that call `c.API` and check the answer with `Check`.
 3. Add the resource to `internal/provider`, register it in `provider.go`, and add an example under
    `examples/`.
-4. Teach the fake API the endpoints and add tests.
-5. Run `mise run generate`, `mise run test` and `mise run lint`.
+4. List the resource and its operations under `handwritten` in `tools/providergen/config.json`.
+5. Teach the fake API the endpoints and add tests.
+6. Run `mise run generate`, `mise run test` and `mise run lint`.

@@ -1,7 +1,7 @@
 name: spec-sync
 
-# Once a day, download the my.host spec. When it changed, update the client and
-# docs and open (or update) one pull request. Its title follows Conventional
+# Once a day, download the my.host spec. When it changed, update the client,
+# the data sources and the docs and open (or update) one pull request. Its title follows Conventional
 # Commits, so merging it leads to the next release.
 #
 # Polite to my.host: one conditional request for the published spec (answered
@@ -34,7 +34,7 @@ jobs:
           cp spec/mijnhost.json "$RUNNER_TEMP/before.json"
           mise run spec
 
-      - name: Update the client and docs
+      - name: Update the client, the data sources and the docs
         run: go generate ./...
 
       - name: Describe the change
@@ -72,7 +72,9 @@ jobs:
           {
             echo "The daily check found changes in the my.host API spec."
             echo
-            echo "Before merging, check whether a resource or data source should use the new or changed fields."
+            echo "The data sources follow the spec by themselves: see \`spec/coverage.md\` and \`docs/data-sources\` in this pull request for what changed in the provider. A data source or attribute that is gone breaks configurations that use it."
+            echo
+            echo "Before merging, check whether a hand-written resource or data source should use the new or changed fields."
             echo "The [changelog of the API](https://mijn.host/api/doc/doc-374281) explains what changed."
             echo
             if [ "$breaking" = true ]; then
