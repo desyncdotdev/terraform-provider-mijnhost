@@ -54,7 +54,11 @@ jobs:
           else
             breaking=true
           fi
-          oasdiff changelog "$RUNNER_TEMP/before.json" spec/mijnhost.json --format markdown > "$RUNNER_TEMP/changelog.md" || true
+          # oasdiff titles the changelog with info.version of both specs, which
+          # my.host often leaves unchanged ("2.0.0 vs. 2.0.0"), so the title is
+          # dropped. cat -s squeezes the runs of empty lines oasdiff leaves.
+          oasdiff changelog "$RUNNER_TEMP/before.json" spec/mijnhost.json --format markdown \
+            | sed '/^# API Changelog/d' | cat -s > "$RUNNER_TEMP/changelog.md" || true
 
           if [ "$breaking" = true ]; then
             title="feat(api): update the my.host API client (has breaking API changes)"
