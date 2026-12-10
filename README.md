@@ -1,6 +1,6 @@
 # OpenTofu provider for mijn.host
 
-Manage your [mijn.host](https://mijn.host) ([my.host](https://my.host)) domains, their nameservers and DNSSEC, and DNS records with OpenTofu. It works with Terraform too.
+Manage what you have at [mijn.host](https://mijn.host) ([my.host](https://my.host)) with OpenTofu: domains, DNS records, hosting packages, VPS and more. It works with Terraform too.
 
 ```hcl
 terraform {
@@ -13,11 +13,11 @@ terraform {
 
 provider "mijnhost" {}
 
-resource "mijnhost_dns_record_set" "www" {
+resource "mijnhost_domain_dns_record" "www" {
   domain = "example.nl"
   name   = "www"
   type   = "A"
-  values = ["192.0.2.10"]
+  value  = "192.0.2.10"
 }
 ```
 
@@ -25,39 +25,65 @@ Create a token in the control panel under **My account → API access** and set 
 
 ## What it can do
 
-| Name | Kind | What it is for |
+The whole provider is built from the API description of mijn.host. No resource or data source has code of its own, so the provider follows the API by itself.
+
+| Kind | How many | What they are |
 |---|---|---|
-| `mijnhost_dns_record_set` | resource | All records of a domain with one name and type, such as the MX records. Other records of the domain are left alone. |
-| `mijnhost_domain` | resource | The registrar settings of a domain in your account: nameservers, transfer lock and DNSSEC. Destroying it only stops managing the domain. |
-| `mijnhost_domain` | data source | Details of a domain: status, renewal date, nameservers, DNSSEC. |
-| every other read of the API | data source | One data source per `GET` operation, built from the API description: `mijnhost_domain_contacts`, `mijnhost_hosting_mailboxes`, `mijnhost_vps` and over a hundred more. |
+| Data sources | One per `GET` operation | Everything the API can read, such as `mijnhost_domain`, `mijnhost_domain_contacts` and `mijnhost_hosting_mailboxes`. |
+| Resources | One per group of operations that manages one thing | Such as `mijnhost_domain`, `mijnhost_domain_dns_record`, `mijnhost_domain_dns_template`, `mijnhost_vps_ssh_key` and `mijnhost_hosting_php`. |
 
-See [`docs/`](docs/) for every setting, and [`spec/coverage.md`](spec/coverage.md) for what each operation of the API is in the provider.
+[`docs/`](docs/) has every resource and data source with its settings. [`spec/coverage.md`](spec/coverage.md) lists what each operation of the API is in the provider.
 
-### Data sources built from the API description
+Names come from the path: `GET /domains/contacts/{id}` is the data source `mijnhost_domain_contact`, and `GET /hosting/{id}/mailboxes` is `mijnhost_hosting_mailboxes`.
 
-```hcl
-data "mijnhost_domain_dns_template" "web" {
-  id = 3
-}
+### What is not in the provider
 
-output "records" {
-  value = data.mijnhost_domain_dns_template.web.records
-}
-```
+- **Ordering.** Buying a domain, hosting package, VPS or Supabase project is done in the control panel. The provider manages them once they exist, and destroying a resource never cancels one.
+- **Commands.** Restart, restore a backup and the like are not a state to manage.
+- **Resources the API description is too thin for.** A resource is only built when the description says which item a create made and what a read returns. [`spec/coverage.md`](spec/coverage.md) gives the reason for each one that is left out, and [`spec/feedback.md`](spec/feedback.md) lists the gaps in the description to pass on to mijn.host. When the description says more, the resource appears by itself.
 
-These data sources follow the API by themselves: a new `GET` operation is a new data source in the next release, and a new field is a new attribute. Their names come from the path, so `GET /domains/contacts/{id}` is `mijnhost_domain_contact` and `GET /hosting/{id}/mailboxes` is `mijnhost_hosting_mailboxes`.
+### How far to trust it
 
-They are only as good as the API description, and nobody has tried each of them against a real account:
+The DNS record and domain resources are tested against a fake API that behaves like the real one. The other resources and the data sources are tested against the API description only: nobody has tried each of them against a real account.
 
 - Where the description leaves out what a value holds, the attribute is JSON text; read it with `jsondecode`.
 - Where the API sends another type than the description says, such as a number as text, the provider reads it anyway. A value it cannot read is left empty, with a warning.
+- An attribute you set stays as you wrote it. A change shows up when the API has another value for something you set; what the API fills in by itself is no change.
 
-[`spec/feedback.md`](spec/feedback.md) lists these gaps in the description.
+### DNS records
+
+`mijnhost_domain_dns_record` is one value of a record, as the API has it. Other records of the domain are left alone.
+
+- `name` is `@` for the domain itself, a label such as `www`, or the full name.
+- A hostname in the value of a `CNAME`, `ALIAS`, `NS`, `MX` or `SRV` record ends in a dot.
+- A new `value` or `ttl` changes the record in place. A new `name` or `type` is another record.
+
+A name with several values is one resource per value:
+
+```hcl
+locals {
+  mx = ["10 mail.example.nl.", "20 backup.example.nl."]
+}
+
+resource "mijnhost_domain_dns_record" "mx" {
+  for_each = toset(local.mx)
+
+  domain = "example.nl"
+  name   = "@"
+  type   = "MX"
+  value  = each.value
+}
+```
+
+### Domains
+
+`mijnhost_domain` manages the registrar settings of a domain in your account: nameservers, transfer lock, DNSSEC, forwarder and tags. Destroying it only stops managing the domain.
+
+The order and the spelling of `nameservers` make no difference. `dnssec` is sent to the registry as you set it; the provider does not see a change to the key that is made outside OpenTofu.
 
 ## How it stays up to date
 
-mijn.host changes its API often. Once a day, the [spec-sync](.github/workflows/spec-sync.yml) workflow downloads the API description and rebuilds the API client, the data sources and the docs from it. When something changed, it opens a pull request that lists the changes. Merging that pull request leads to a release through release-please.
+mijn.host changes its API often. Once a day, the [spec-sync](.github/workflows/spec-sync.yml) workflow downloads the API description and rebuilds the resources, the data sources and the docs from it. When something changed, it opens a pull request that lists the changes. Merging that pull request leads to a release through release-please.
 
 The API description comes from two places, because neither is complete on its own:
 
@@ -66,9 +92,12 @@ The API description comes from two places, because neither is complete on its ow
 
 [`tools/specsync`](tools/specsync) merges them, fills in missing operation names and removes what code generators read wrongly. The result is [`spec/mijnhost.json`](spec/mijnhost.json); [`spec/operations.md`](spec/operations.md) lists every operation, so a pull request shows at a glance what changed.
 
-[`tools/providergen`](tools/providergen) then turns every `GET` operation into a data source. It writes them to [`internal/provider/catalog.gen.json`](internal/provider/catalog.gen.json), and one implementation in [`internal/provider`](internal/provider) serves them all.
+[`tools/providergen`](tools/providergen) then turns the operations into resources and data sources. It writes them to [`internal/provider/catalog.gen.json`](internal/provider/catalog.gen.json), and [`internal/provider`](internal/provider) serves them all with one implementation for resources and one for data sources.
 
-Resources are written by hand, in [`internal/provider`](internal/provider).
+What the description cannot say is in [`tools/providergen/config.json`](tools/providergen/config.json), as data:
+
+- **Rules** for how an attribute may be written, such as "this is the name of a DNS record" or "the order of this list makes no difference". [`internal/provider/rules.go`](internal/provider/rules.go) has the list of rules.
+- **Paths to skip**, with the reason.
 
 ## Development
 
@@ -78,7 +107,7 @@ You need [mise](https://mise.jdx.dev). It installs Go, OpenTofu and the other to
 |---|---|
 | `mise run test` | Runs the tests. They run real OpenTofu plans against a fake mijn.host API, so they need no account. |
 | `mise run lint` | Lints and checks formatting. |
-| `mise run generate` | Rebuilds the spec from the saved copies, the API client, the data sources and the docs. Sends no request to mijn.host. |
+| `mise run generate` | Rebuilds the spec from the saved copies, the resources and data sources, and the docs. Sends no request to mijn.host. |
 | `mise run spec` | Downloads the spec from mijn.host and rebuilds `spec/mijnhost.json`. |
 
 Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages and pull request titles; release-please builds the changelog and the version from them.

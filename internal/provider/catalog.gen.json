@@ -2767,6 +2767,279 @@
       ]
     },
     {
+      "name": "domain",
+      "description": "Get domain.\n\nBuilt from the API description: reads `GET /domains/{domain}`.",
+      "operation_id": "getDomainsByDomain",
+      "path": "/domains/{domain}",
+      "inputs": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The `domain` in `/domains/{domain}`."
+        }
+      ],
+      "flatten": "data",
+      "attributes": [
+        {
+          "name": "dnssec_ds",
+          "key": "dnssec_ds",
+          "type": "list",
+          "description": "DNSSEC DS records; populated for DS-only registrars such as Internetstiftelsen (.se/.nu), empty otherwise",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "alg",
+                "key": "alg",
+                "type": "integer"
+              },
+              {
+                "name": "digest",
+                "key": "digest",
+                "type": "string"
+              },
+              {
+                "name": "digest_type",
+                "key": "digest_type",
+                "type": "integer"
+              },
+              {
+                "name": "keytag",
+                "key": "keytag",
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "dnssec_enabled",
+          "key": "dnssec_enabled",
+          "type": "integer",
+          "description": "DNSSEC enabled"
+        },
+        {
+          "name": "dnssec_keys",
+          "key": "dnssec_keys",
+          "type": "list",
+          "description": "DNSSEC keys",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "alg",
+                "key": "alg",
+                "type": "string"
+              },
+              {
+                "name": "flags",
+                "key": "flags",
+                "type": "string"
+              },
+              {
+                "name": "pub_key",
+                "key": "pubKey",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "forwarder",
+          "key": "forwarder",
+          "type": "object",
+          "description": "Single site-wide redirect when the forwarder is enabled and configured; `null` when disabled or not set",
+          "fields": [
+            {
+              "name": "type",
+              "key": "type",
+              "type": "integer",
+              "description": "HTTP redirect status"
+            },
+            {
+              "name": "url",
+              "key": "url",
+              "type": "string",
+              "description": "Redirect target URL"
+            }
+          ]
+        },
+        {
+          "name": "forwarder_blocked_by_hosting",
+          "key": "forwarder_blocked_by_hosting",
+          "type": "boolean",
+          "description": "True when regular hosting is active so the URL forwarder cannot be managed via this API"
+        },
+        {
+          "name": "forwarder_enabled",
+          "key": "forwarder_enabled",
+          "type": "boolean",
+          "description": "Whether the URL forwarder (DirectAdmin redirect) product is active for this domain"
+        },
+        {
+          "name": "handles",
+          "key": "handles",
+          "type": "object",
+          "description": "Domain profile handles",
+          "fields": [
+            {
+              "name": "admin",
+              "key": "admin",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "owner",
+              "key": "owner",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "reseller",
+              "key": "reseller",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "tech",
+              "key": "tech",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "is_lockable",
+          "key": "is_lockable",
+          "type": "boolean",
+          "description": "Domain lock possible"
+        },
+        {
+          "name": "is_locked",
+          "key": "is_locked",
+          "type": "boolean",
+          "description": "Domain lock status"
+        },
+        {
+          "name": "managed_dns",
+          "key": "managed_dns",
+          "type": "boolean",
+          "description": "DNS managed by my.host"
+        },
+        {
+          "name": "messages",
+          "key": "messages",
+          "type": "list",
+          "description": "Optional messages regarding the domain status",
+          "elem": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "nameservers",
+          "key": "nameservers",
+          "type": "list",
+          "description": "Domain nameservers",
+          "elem": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "renewal_date",
+          "key": "renewal_date",
+          "type": "string",
+          "description": "Renewal date (yyyy-mm-dd)"
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "Domain status. `Active`, `Cancelled`, `Incoming transfer`, or `Registration pending validation` when the registration is waiting for mandatory contact validation."
+        },
+        {
+          "name": "tags",
+          "key": "tags",
+          "type": "list",
+          "description": "Domain tags (same format as `GET /domains/` list items)",
+          "elem": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "whitelabel_ns",
+          "key": "whitelabel_ns",
+          "type": "boolean",
+          "description": "Whitelabel nameservers active"
+        }
+      ]
+    },
+    {
       "name": "domain_auth_code",
       "description": "Get auth code.\n\nBuilt from the API description: reads `GET /domains/{domain}/auth-code`.",
       "operation_id": "getDomainsByDomainAuthCode",
@@ -10001,6 +10274,4860 @@
           "description": "The IP address the request originates from (IPv4 or IPv6)"
         }
       ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "account_paymethods",
+      "description": "Update default payment method.\n\nBuilt from the API description: uses `GET /account/paymethods`, `PUT /account/paymethods`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with ``.",
+      "kind": "settings",
+      "attributes": [
+        {
+          "name": "default_paymethod_id",
+          "key": "default_paymethod_id",
+          "type": "string",
+          "description": "Must match a non-zero `id` from `GET /account/paymethods/` (valid provider method). Ignored when `paymethod` is `bank_transfer`.",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "paymethod",
+          "key": "paymethod",
+          "type": "string",
+          "description": "Set to bank_transfer for bank transfer as default",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "paymethods",
+          "key": "paymethods",
+          "type": "list",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "details",
+                "key": "details",
+                "type": "string"
+              },
+              {
+                "name": "id",
+                "key": "id",
+                "type": "json"
+              },
+              {
+                "name": "is_default",
+                "key": "is_default",
+                "type": "boolean"
+              },
+              {
+                "name": "label",
+                "key": "label",
+                "type": "string"
+              },
+              {
+                "name": "status",
+                "key": "status",
+                "type": "string"
+              },
+              {
+                "name": "status_label",
+                "key": "status_label",
+                "type": "string"
+              },
+              {
+                "name": "type",
+                "key": "type",
+                "type": "string"
+              }
+            ]
+          },
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getAccountPaymethods",
+        "method": "GET",
+        "path": "/account/paymethods",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putAccountPaymethods",
+        "method": "PUT",
+        "path": "/account/paymethods"
+      }
+    },
+    {
+      "name": "account_profile",
+      "description": "Update account profile.\n\nBuilt from the API description: uses `GET /account/profile`, `PUT /account/profile`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with ``.",
+      "kind": "settings",
+      "attributes": [
+        {
+          "name": "account_type",
+          "key": "account_type",
+          "type": "string",
+          "read": true
+        },
+        {
+          "name": "address",
+          "key": "address",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "city",
+          "key": "city",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "company",
+          "key": "company",
+          "type": "string",
+          "read": true
+        },
+        {
+          "name": "company_vat_number",
+          "key": "company_vat_number",
+          "type": "string",
+          "description": "Optional; omit or null to clear",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "country_code",
+          "key": "country_code",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "email",
+          "key": "email",
+          "required": true,
+          "type": "string",
+          "description": "Usually current email from GET; if changed, verification is sent. Must be unique among active customers.",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "email_invoices",
+          "key": "email_invoices",
+          "type": "string",
+          "description": "Optional; may be empty or omitted",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "firstname",
+          "key": "firstname",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "house_number",
+          "key": "house_number",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "lastname",
+          "key": "lastname",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "phone",
+          "key": "phone",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "phone_country_code",
+          "key": "phone_country_code",
+          "type": "string",
+          "description": "Optional. International dialing code as digits (e.g. '31'). When omitted, the server derives it by parsing `phone` with libphonenumber.",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "zipcode",
+          "key": "zipcode",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getAccountProfile",
+        "method": "GET",
+        "path": "/account/profile",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putAccountProfile",
+        "method": "PUT",
+        "path": "/account/profile"
+      }
+    },
+    {
+      "name": "account_user",
+      "description": "Update account user.\n\nBuilt from the API description: uses `GET /account/users/{id}`, `PUT /account/users/{id}`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Sub-user id"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "firstname",
+          "key": "firstname",
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "is_main_user",
+          "key": "is_main_user",
+          "type": "boolean",
+          "read": true
+        },
+        {
+          "name": "lastname",
+          "key": "lastname",
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "permissions",
+          "key": "permissions",
+          "type": "object",
+          "description": "Optional. When present, replaces the full permission set for non-main users. Same keys as create.",
+          "fields": [
+            {
+              "name": "account",
+              "key": "account",
+              "type": "boolean"
+            },
+            {
+              "name": "account_affiliate",
+              "key": "account-affiliate",
+              "type": "boolean"
+            },
+            {
+              "name": "account_api",
+              "key": "account-api",
+              "type": "boolean"
+            },
+            {
+              "name": "account_invoices",
+              "key": "account-invoices",
+              "type": "boolean"
+            },
+            {
+              "name": "account_paymethods",
+              "key": "account-paymethods",
+              "type": "boolean"
+            },
+            {
+              "name": "account_profile",
+              "key": "account-profile",
+              "type": "boolean"
+            },
+            {
+              "name": "account_tickets",
+              "key": "account-tickets",
+              "type": "boolean"
+            },
+            {
+              "name": "account_users",
+              "key": "account-users",
+              "type": "boolean"
+            },
+            {
+              "name": "certificates",
+              "key": "certificates",
+              "type": "boolean"
+            },
+            {
+              "name": "dedicated_servers",
+              "key": "dedicated-servers",
+              "type": "boolean"
+            },
+            {
+              "name": "domains",
+              "key": "domains",
+              "type": "boolean"
+            },
+            {
+              "name": "domains_dns_templates",
+              "key": "domains-dns-templates",
+              "type": "boolean"
+            },
+            {
+              "name": "domains_nameservers",
+              "key": "domains-nameservers",
+              "type": "boolean"
+            },
+            {
+              "name": "domains_profiles",
+              "key": "domains-profiles",
+              "type": "boolean"
+            },
+            {
+              "name": "hosting",
+              "key": "hosting",
+              "type": "boolean"
+            },
+            {
+              "name": "microsoft_365",
+              "key": "microsoft-365",
+              "type": "boolean"
+            },
+            {
+              "name": "order",
+              "key": "order",
+              "type": "boolean"
+            },
+            {
+              "name": "public_cloud",
+              "key": "public-cloud",
+              "type": "boolean"
+            },
+            {
+              "name": "reseller_email_templates",
+              "key": "reseller-email-templates",
+              "type": "boolean"
+            },
+            {
+              "name": "reseller_settings",
+              "key": "reseller-settings",
+              "type": "boolean"
+            },
+            {
+              "name": "reseller_whitelabel_management",
+              "key": "reseller-whitelabel-management",
+              "type": "boolean"
+            },
+            {
+              "name": "supabase",
+              "key": "supabase",
+              "type": "boolean"
+            },
+            {
+              "name": "vps",
+              "key": "vps",
+              "type": "boolean"
+            }
+          ],
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "two_factor",
+          "key": "two_factor",
+          "type": "boolean",
+          "read": true
+        },
+        {
+          "name": "username",
+          "key": "username",
+          "type": "string",
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getAccountUsersById",
+        "method": "GET",
+        "path": "/account/users/{id}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putAccountUsersById",
+        "method": "PUT",
+        "path": "/account/users/{id}"
+      }
+    },
+    {
+      "name": "app",
+      "description": "Create app.\n\nBuilt from the API description: uses `POST /apps`, `GET /apps/{id}`, `PUT /apps/{id}`, `DELETE /apps/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "auto_deploy",
+          "key": "auto_deploy",
+          "type": "boolean",
+          "description": "Whether a push to the branch goes live by itself",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "build_command",
+          "key": "build_command",
+          "type": "string",
+          "description": "Instead of `npm run build`",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "When the app was added",
+          "read": true
+        },
+        {
+          "name": "deploy",
+          "key": "deploy",
+          "type": "boolean",
+          "description": "Whether to build the app at once; `false` by default for an empty code folder",
+          "create": true
+        },
+        {
+          "name": "deployments",
+          "key": "deployments",
+          "type": "list",
+          "description": "The newest 10 deployments, as in Deployments",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "commit",
+                "key": "commit",
+                "type": "string",
+                "description": "Commit that was built; `null` until the build has fetched it"
+              },
+              {
+                "name": "commit_message",
+                "key": "commit_message",
+                "type": "string",
+                "description": "First line of the message of that commit"
+              },
+              {
+                "name": "created_at",
+                "key": "created_at",
+                "type": "string",
+                "description": "When it was asked for"
+              },
+              {
+                "name": "error",
+                "key": "error",
+                "type": "string",
+                "description": "Why it failed; `null` when it did not"
+              },
+              {
+                "name": "finished_at",
+                "key": "finished_at",
+                "type": "string",
+                "description": "When the build ended"
+              },
+              {
+                "name": "framework",
+                "key": "framework",
+                "type": "string",
+                "description": "Framework that was found; `null` until the build has found it"
+              },
+              {
+                "name": "id",
+                "key": "id",
+                "type": "integer",
+                "description": "Deployment ID"
+              },
+              {
+                "name": "kind",
+                "key": "kind",
+                "type": "string",
+                "description": "Served as files (`static`) or as a Node.js app (`node`); `null` until the build has found it"
+              },
+              {
+                "name": "live",
+                "key": "live",
+                "type": "boolean",
+                "description": "Whether this one answers on the address of the app"
+              },
+              {
+                "name": "ref",
+                "key": "ref",
+                "type": "string",
+                "description": "Branch that was built; `null` for an app from an archive"
+              },
+              {
+                "name": "started_at",
+                "key": "started_at",
+                "type": "string",
+                "description": "When the build started"
+              },
+              {
+                "name": "status",
+                "key": "status",
+                "type": "string",
+                "description": "`queued`, `building`, `ready` or `failed`"
+              },
+              {
+                "name": "trigger",
+                "key": "trigger",
+                "type": "string",
+                "description": "What started it: `manual` (the control panel), `api` or `push` (the webhook)"
+              },
+              {
+                "name": "url",
+                "key": "url",
+                "type": "string",
+                "description": "Its own address"
+              }
+            ]
+          },
+          "read": true
+        },
+        {
+          "name": "domain",
+          "key": "domain",
+          "type": "string",
+          "description": "A domain on the package, or `null` for the app's own address",
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "environment",
+          "key": "environment",
+          "type": "map",
+          "description": "Variables of the app: name and value",
+          "elem": {
+            "type": "string"
+          },
+          "create": true
+        },
+        {
+          "name": "framework",
+          "key": "framework",
+          "type": "string",
+          "description": "Framework; `auto` finds it at each build",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "hosting_id",
+          "key": "hosting_id",
+          "required": true,
+          "type": "integer",
+          "description": "The App Hosting package",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "install_command",
+          "key": "install_command",
+          "type": "string",
+          "description": "Instead of `npm install`",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "live_deployment_id",
+          "key": "live_deployment_id",
+          "type": "integer",
+          "description": "The deployment that is live, or `null`",
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name of the app, at most 63 characters",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "node_version",
+          "key": "node_version",
+          "type": "string",
+          "description": "Node.js version",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "output_directory",
+          "key": "output_directory",
+          "type": "string",
+          "description": "Folder with the built files of a static app, instead of `dist`",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "root_directory",
+          "key": "root_directory",
+          "type": "string",
+          "description": "Folder of the app inside the project",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "slug",
+          "key": "slug",
+          "type": "string",
+          "description": "Name of the app in its addresses",
+          "read": true
+        },
+        {
+          "name": "source",
+          "key": "source",
+          "type": "object",
+          "description": "Where the project comes from; left out, the app gets an empty code folder of its own",
+          "fields": [
+            {
+              "name": "branch",
+              "key": "branch",
+              "type": "string",
+              "description": "The branch that goes live"
+            },
+            {
+              "name": "path",
+              "key": "path",
+              "type": "string",
+              "description": "A `.zip`, `.tar.gz` or `.tgz` on the package, relative to its home directory. Needed for `archive`"
+            },
+            {
+              "name": "repository",
+              "key": "repository",
+              "type": "string",
+              "description": "Address of the Git repository: `https://github.com/owner/project.git` or `git@github.com:owner/project.git`. Needed for `git`; for `github` the repository as owner/name, such as example/webshop"
+            },
+            {
+              "name": "template",
+              "key": "template",
+              "type": "string",
+              "description": "Files a code folder starts with: Vite + React, Next.js or a static site. Left out: an empty code folder. Only for `files`"
+            },
+            {
+              "name": "type",
+              "key": "type",
+              "required": true,
+              "type": "string",
+              "description": "`github` for a repository of a connected GitHub account, `git` for the address of a repository, `archive` for a file on the package, or `files` for a code folder of its own on the package"
+            }
+          ],
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "start_file",
+          "key": "start_file",
+          "type": "string",
+          "description": "File a Node.js app starts with",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "supabase_id",
+          "key": "supabase_id",
+          "type": "integer",
+          "description": "The Supabase project the app uses, as in `GET /supabase`, or `null`",
+          "read": true
+        },
+        {
+          "name": "url",
+          "key": "url",
+          "type": "string",
+          "description": "The address the app is live on",
+          "read": true
+        },
+        {
+          "name": "webhook_url",
+          "key": "webhook_url",
+          "type": "string",
+          "description": "Address a push to the repository calls: add it as a push webhook at the Git host (`POST /apps/hooks/{token}`)",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "app",
+          "id"
+        ]
+      },
+      "create": {
+        "id": "postApps",
+        "method": "POST",
+        "path": "/apps"
+      },
+      "read": {
+        "id": "getAppsById",
+        "method": "GET",
+        "path": "/apps/{id}",
+        "answer": [
+          "data",
+          "app"
+        ]
+      },
+      "update": {
+        "id": "putAppsById",
+        "method": "PUT",
+        "path": "/apps/{id}"
+      },
+      "delete": {
+        "id": "deleteAppsById",
+        "method": "DELETE",
+        "path": "/apps/{id}"
+      }
+    },
+    {
+      "name": "app_deployment",
+      "description": "Deploy app.\n\nBuilt from the API description: uses `POST /apps/{id}/deployments`, `GET /apps/{id}/deployments/{deployment_id}`, `DELETE /apps/{id}/deployments/{deployment_id}`.\n\nImport it with `id/deployment_id`.",
+      "kind": "item",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "App ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "commit",
+          "key": "commit",
+          "type": "string",
+          "description": "Commit that was built; `null` until the build has fetched it",
+          "read": true
+        },
+        {
+          "name": "commit_message",
+          "key": "commit_message",
+          "type": "string",
+          "description": "First line of the message of that commit",
+          "read": true
+        },
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "When it was asked for",
+          "read": true
+        },
+        {
+          "name": "error",
+          "key": "error",
+          "type": "string",
+          "description": "Why it failed; `null` when it did not",
+          "read": true
+        },
+        {
+          "name": "finished_at",
+          "key": "finished_at",
+          "type": "string",
+          "description": "When the build ended",
+          "read": true
+        },
+        {
+          "name": "framework",
+          "key": "framework",
+          "type": "string",
+          "description": "Framework that was found; `null` until the build has found it",
+          "read": true
+        },
+        {
+          "name": "kind",
+          "key": "kind",
+          "type": "string",
+          "description": "Served as files (`static`) or as a Node.js app (`node`); `null` until the build has found it",
+          "read": true
+        },
+        {
+          "name": "live",
+          "key": "live",
+          "type": "boolean",
+          "description": "Whether it goes live when it is ready",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "log",
+          "key": "log",
+          "type": "string",
+          "description": "What the install and the build printed, at most the last 200 kB",
+          "read": true
+        },
+        {
+          "name": "ref",
+          "key": "ref",
+          "type": "string",
+          "description": "Branch to build; the app's own branch when left out",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "started_at",
+          "key": "started_at",
+          "type": "string",
+          "description": "When the build started",
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "`queued`, `building`, `ready` or `failed`",
+          "read": true
+        },
+        {
+          "name": "trigger",
+          "key": "trigger",
+          "type": "string",
+          "description": "What started it: `manual` (the control panel), `api` or `push` (the webhook)",
+          "read": true
+        },
+        {
+          "name": "url",
+          "key": "url",
+          "type": "string",
+          "description": "Its own address",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "deployment_id",
+        "param": "deployment_id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "deployment",
+          "id"
+        ]
+      },
+      "create": {
+        "id": "postAppsByIdDeployments",
+        "method": "POST",
+        "path": "/apps/{id}/deployments"
+      },
+      "read": {
+        "id": "getAppsByIdDeploymentsByDeploymentId",
+        "method": "GET",
+        "path": "/apps/{id}/deployments/{deployment_id}",
+        "answer": [
+          "data",
+          "deployment"
+        ]
+      },
+      "delete": {
+        "id": "deleteAppsByIdDeploymentsByDeploymentId",
+        "method": "DELETE",
+        "path": "/apps/{id}/deployments/{deployment_id}"
+      }
+    },
+    {
+      "name": "domain",
+      "description": "Update domain.\n\nBuilt from the API description: uses `GET /domains/{domain}`, `PUT /domains/{domain}`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `domain`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The `domain` in `/domains/{domain}`."
+        }
+      ],
+      "attributes": [
+        {
+          "name": "dnssec",
+          "key": "dnssec",
+          "type": "object",
+          "description": "Set or clear DNSSEC keys at the registry (`enabled`: false turns DNSSEC off).",
+          "fields": [
+            {
+              "name": "alg",
+              "key": "alg",
+              "type": "integer",
+              "description": "Set algorithm"
+            },
+            {
+              "name": "enabled",
+              "key": "enabled",
+              "type": "boolean",
+              "description": "`false` removes all DNSSEC keys at the registry (do not send `pubKey`). `true` enables or updates keys and requires `pubKey` plus `flags`, `alg`, and `protocol`. You may also omit `enabled` and only send those key fields—the behaviour is the same."
+            },
+            {
+              "name": "flags",
+              "key": "flags",
+              "type": "integer",
+              "description": "Set DNSSEC flag"
+            },
+            {
+              "name": "protocol",
+              "key": "protocol",
+              "const": 3,
+              "type": "integer",
+              "description": "Set protocol"
+            },
+            {
+              "name": "pub_key",
+              "key": "pubKey",
+              "type": "string",
+              "description": "Set DNSSEC public key"
+            }
+          ],
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "dnssec_ds",
+          "key": "dnssec_ds",
+          "type": "list",
+          "description": "DNSSEC DS records; populated for DS-only registrars such as Internetstiftelsen (.se/.nu), empty otherwise",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "alg",
+                "key": "alg",
+                "type": "integer"
+              },
+              {
+                "name": "digest",
+                "key": "digest",
+                "type": "string"
+              },
+              {
+                "name": "digest_type",
+                "key": "digest_type",
+                "type": "integer"
+              },
+              {
+                "name": "keytag",
+                "key": "keytag",
+                "type": "integer"
+              }
+            ]
+          },
+          "read": true
+        },
+        {
+          "name": "dnssec_enabled",
+          "key": "dnssec_enabled",
+          "type": "integer",
+          "description": "DNSSEC enabled",
+          "read": true
+        },
+        {
+          "name": "dnssec_keys",
+          "key": "dnssec_keys",
+          "type": "list",
+          "description": "DNSSEC keys",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "alg",
+                "key": "alg",
+                "type": "string"
+              },
+              {
+                "name": "flags",
+                "key": "flags",
+                "type": "string"
+              },
+              {
+                "name": "pub_key",
+                "key": "pubKey",
+                "type": "string"
+              }
+            ]
+          },
+          "read": true
+        },
+        {
+          "name": "forwarder",
+          "key": "forwarder",
+          "type": "object",
+          "description": "URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`.",
+          "fields": [
+            {
+              "name": "enabled",
+              "key": "enabled",
+              "required": true,
+              "type": "boolean",
+              "description": "`false` disables the forwarder; `true` enables or updates the redirect."
+            },
+            {
+              "name": "type",
+              "key": "type",
+              "type": "integer",
+              "description": "When `enabled` is true: `301`, `302`, or `303`."
+            },
+            {
+              "name": "url",
+              "key": "url",
+              "type": "string",
+              "description": "When `enabled` is true: redirect target URL."
+            }
+          ],
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "forwarder_blocked_by_hosting",
+          "key": "forwarder_blocked_by_hosting",
+          "type": "boolean",
+          "description": "True when regular hosting is active so the URL forwarder cannot be managed via this API",
+          "read": true
+        },
+        {
+          "name": "forwarder_enabled",
+          "key": "forwarder_enabled",
+          "type": "boolean",
+          "description": "Whether the URL forwarder (DirectAdmin redirect) product is active for this domain",
+          "read": true
+        },
+        {
+          "name": "handles",
+          "key": "handles",
+          "type": "object",
+          "description": "Domain profile handles",
+          "fields": [
+            {
+              "name": "admin",
+              "key": "admin",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "owner",
+              "key": "owner",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "reseller",
+              "key": "reseller",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "name": "tech",
+              "key": "tech",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "handle_id",
+                  "key": "handle_id",
+                  "type": "integer"
+                },
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string"
+                }
+              ]
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "is_lockable",
+          "key": "is_lockable",
+          "type": "boolean",
+          "description": "Domain lock possible",
+          "read": true
+        },
+        {
+          "name": "is_locked",
+          "key": "is_locked",
+          "type": "boolean",
+          "description": "Set domain lock status (if supported for TLD)",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "managed_dns",
+          "key": "managed_dns",
+          "type": "boolean",
+          "description": "DNS managed by my.host",
+          "read": true
+        },
+        {
+          "name": "messages",
+          "key": "messages",
+          "type": "list",
+          "description": "Optional messages regarding the domain status",
+          "elem": {
+            "type": "string"
+          },
+          "read": true
+        },
+        {
+          "name": "nameserver",
+          "key": "nameserver",
+          "type": "string",
+          "description": "Set nameserver profile (use alias). To set nameservers back to my.host use global profile `default-myhost`, `default-mijnhost` or `default-webhost-company` for resellers",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "nameservers",
+          "key": "nameservers",
+          "type": "list",
+          "description": "Delegate the domain to this exact nameserver list. Each entry is a hostname string (e.g. `ns1.example.com`) or an object with `hostname` and optional `ipv4`/`ipv6` glue (glue is only used for in-bailiwick hosts, e.g. `ns1.example.nl` for `example.nl`). Our own `nsX.my.host`/`nsX.mijn.host`/`nsX.webhost.company` hostnames are rejected here; use the `default-myhost`, `default-mijnhost` or `default-webhost-company` profile via `nameserver` instead. Mutually exclusive with `nameserver`.",
+          "elem": {
+            "type": "string"
+          },
+          "create": true,
+          "update": true,
+          "read": true,
+          "rules": [
+            "set",
+            "hostname"
+          ]
+        },
+        {
+          "name": "profile",
+          "key": "profile",
+          "type": "object",
+          "description": "Optional nested profile object",
+          "fields": [
+            {
+              "name": "admin",
+              "key": "admin",
+              "type": "integer",
+              "description": "Admin profile"
+            },
+            {
+              "name": "billing",
+              "key": "billing",
+              "type": "integer",
+              "description": "Billing profile"
+            },
+            {
+              "name": "owner",
+              "key": "owner",
+              "type": "integer",
+              "description": "Owner profile"
+            },
+            {
+              "name": "reseller",
+              "key": "reseller",
+              "type": "integer",
+              "description": "Reseller profile. DNS Belgium domains (.be) can use 0 to remove the connected reseller information."
+            },
+            {
+              "name": "tech",
+              "key": "tech",
+              "type": "integer",
+              "description": "Tech profile"
+            }
+          ],
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "renewal_date",
+          "key": "renewal_date",
+          "type": "string",
+          "description": "Renewal date (yyyy-mm-dd)",
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "Domain status. `Active`, `Cancelled`, `Incoming transfer`, or `Registration pending validation` when the registration is waiting for mandatory contact validation.",
+          "read": true
+        },
+        {
+          "name": "tags",
+          "key": "tags",
+          "type": "list",
+          "description": "When the `tags` key is present, replaces the full tag set for the domain (`[]` clears all). Omit the key to leave tags unchanged. Normalized like the control panel: lowercase; allowed characters are letters, digits, `.`, `-`, `_`.",
+          "elem": {
+            "type": "string"
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "whitelabel_ns",
+          "key": "whitelabel_ns",
+          "type": "boolean",
+          "description": "Whitelabel nameservers active",
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getDomainsByDomain",
+        "method": "GET",
+        "path": "/domains/{domain}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putDomainsByDomain",
+        "method": "PUT",
+        "path": "/domains/{domain}"
+      }
+    },
+    {
+      "name": "domain_contact",
+      "description": "Create profile.\n\nBuilt from the API description: uses `POST /domains/contacts`, `GET /domains/contacts/{id}`, `PUT /domains/contacts/{id}`, `DELETE /domains/contacts/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "alias",
+          "key": "alias",
+          "type": "string",
+          "description": "The name",
+          "read": true
+        },
+        {
+          "name": "birth_date",
+          "key": "birth_date",
+          "type": "string",
+          "description": "The birth date",
+          "read": true
+        },
+        {
+          "name": "city",
+          "key": "city",
+          "type": "string",
+          "description": "The city",
+          "read": true
+        },
+        {
+          "name": "company",
+          "key": "company",
+          "type": "string",
+          "description": "The company name",
+          "read": true
+        },
+        {
+          "name": "company_registration_number",
+          "key": "company_registration_number",
+          "type": "string",
+          "description": "The company registration number (KvK-nummer)",
+          "read": true
+        },
+        {
+          "name": "company_url",
+          "key": "company_url",
+          "type": "string",
+          "description": "The company website URL",
+          "read": true
+        },
+        {
+          "name": "country",
+          "key": "country",
+          "type": "string",
+          "description": "The country",
+          "read": true
+        },
+        {
+          "name": "default",
+          "key": "default",
+          "type": "object",
+          "fields": [
+            {
+              "name": "admin",
+              "key": "admin",
+              "type": "integer"
+            },
+            {
+              "name": "billing",
+              "key": "billing",
+              "type": "integer"
+            },
+            {
+              "name": "owner",
+              "key": "owner",
+              "type": "integer"
+            },
+            {
+              "name": "reseller",
+              "key": "reseller",
+              "type": "integer"
+            },
+            {
+              "name": "tech",
+              "key": "tech",
+              "type": "integer"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "email",
+          "key": "email",
+          "type": "string",
+          "description": "The email address",
+          "read": true
+        },
+        {
+          "name": "firstname",
+          "key": "firstname",
+          "type": "string",
+          "description": "The first name",
+          "read": true
+        },
+        {
+          "name": "lastname",
+          "key": "lastname",
+          "type": "string",
+          "description": "The last name",
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "Profile name",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "passport_number",
+          "key": "passport_number",
+          "type": "string",
+          "description": "The passport number",
+          "read": true
+        },
+        {
+          "name": "phone_area",
+          "key": "phone_area",
+          "type": "string",
+          "description": "The phone area code",
+          "read": true
+        },
+        {
+          "name": "phone_country",
+          "key": "phone_country",
+          "type": "string",
+          "description": "The phone country code",
+          "read": true
+        },
+        {
+          "name": "phone_number",
+          "key": "phone_number",
+          "type": "string",
+          "description": "The phone number",
+          "read": true
+        },
+        {
+          "name": "profile",
+          "key": "profile",
+          "required": true,
+          "type": "object",
+          "description": "Object containing profile data",
+          "fields": [
+            {
+              "name": "birth_date",
+              "key": "birth_date",
+              "type": "string",
+              "description": "Birth date (YYYY-MM-DD format)"
+            },
+            {
+              "name": "city",
+              "key": "city",
+              "required": true,
+              "type": "string",
+              "description": "City"
+            },
+            {
+              "name": "company_name",
+              "key": "company_name",
+              "type": "string",
+              "description": "Company name"
+            },
+            {
+              "name": "company_registration_number",
+              "key": "company_registration_number",
+              "type": "string",
+              "description": "Company registration number (KVK-nummer)"
+            },
+            {
+              "name": "company_url",
+              "key": "company_url",
+              "type": "string",
+              "description": "Company website URL"
+            },
+            {
+              "name": "country",
+              "key": "country",
+              "required": true,
+              "type": "string",
+              "description": "Country code"
+            },
+            {
+              "name": "defaults",
+              "key": "defaults",
+              "required": true,
+              "type": "object",
+              "description": "Object to set this profile as default when no profile is given on domain registration",
+              "fields": [
+                {
+                  "name": "admin",
+                  "key": "admin",
+                  "type": "boolean"
+                },
+                {
+                  "name": "billing",
+                  "key": "billing",
+                  "type": "boolean"
+                },
+                {
+                  "name": "owner",
+                  "key": "owner",
+                  "type": "boolean"
+                },
+                {
+                  "name": "reseller",
+                  "key": "reseller",
+                  "type": "boolean"
+                },
+                {
+                  "name": "tech",
+                  "key": "tech",
+                  "type": "boolean"
+                }
+              ]
+            },
+            {
+              "name": "email",
+              "key": "email",
+              "required": true,
+              "type": "string",
+              "description": "Email address"
+            },
+            {
+              "name": "firstname",
+              "key": "firstname",
+              "required": true,
+              "type": "string",
+              "description": "First name"
+            },
+            {
+              "name": "lastname",
+              "key": "lastname",
+              "required": true,
+              "type": "string",
+              "description": "Last name"
+            },
+            {
+              "name": "passport_number",
+              "key": "passport_number",
+              "type": "string",
+              "description": "Passport number"
+            },
+            {
+              "name": "phone_area",
+              "key": "phone_area",
+              "required": true,
+              "type": "string",
+              "description": "Phone number area code"
+            },
+            {
+              "name": "phone_country",
+              "key": "phone_country",
+              "required": true,
+              "type": "string",
+              "description": "Phone number country code"
+            },
+            {
+              "name": "phone_number",
+              "key": "phone_number",
+              "required": true,
+              "type": "string",
+              "description": "Phone number without country code and area code"
+            },
+            {
+              "name": "social_security_number",
+              "key": "social_security_number",
+              "type": "string",
+              "description": "Social security number (Burgerservicenummer)"
+            },
+            {
+              "name": "state",
+              "key": "state",
+              "type": "string",
+              "description": "State"
+            },
+            {
+              "name": "street",
+              "key": "street",
+              "required": true,
+              "type": "string",
+              "description": "Street"
+            },
+            {
+              "name": "street_number",
+              "key": "street_number",
+              "required": true,
+              "type": "string",
+              "description": "Street number"
+            },
+            {
+              "name": "street_suffix",
+              "key": "street_suffix",
+              "type": "string",
+              "description": "Street number suffix"
+            },
+            {
+              "name": "vat",
+              "key": "vat",
+              "type": "string",
+              "description": "Company vat number"
+            },
+            {
+              "name": "zipcode",
+              "key": "zipcode",
+              "required": true,
+              "type": "string",
+              "description": "Zip code"
+            }
+          ],
+          "create": true,
+          "update": true,
+          "update_omits": [
+            "company_name",
+            "firstname",
+            "lastname"
+          ]
+        },
+        {
+          "name": "social_security_number",
+          "key": "social_security_number",
+          "type": "string",
+          "description": "The social security number (Burgerservicenummer)",
+          "read": true
+        },
+        {
+          "name": "state",
+          "key": "state",
+          "type": "string",
+          "description": "The state",
+          "read": true
+        },
+        {
+          "name": "street",
+          "key": "street",
+          "type": "string",
+          "description": "The street name",
+          "read": true
+        },
+        {
+          "name": "street_number",
+          "key": "street_number",
+          "type": "string",
+          "description": "The street number",
+          "read": true
+        },
+        {
+          "name": "street_suffix",
+          "key": "street_suffix",
+          "type": "string",
+          "description": "The street suffix",
+          "read": true
+        },
+        {
+          "name": "vat",
+          "key": "vat",
+          "type": "string",
+          "description": "The VAT code",
+          "read": true
+        },
+        {
+          "name": "zipcode",
+          "key": "zipcode",
+          "type": "string",
+          "description": "The zip code",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "string",
+        "answer": [
+          "data",
+          "id"
+        ]
+      },
+      "create": {
+        "id": "postDomainsContacts",
+        "method": "POST",
+        "path": "/domains/contacts"
+      },
+      "read": {
+        "id": "getDomainsContactsById",
+        "method": "GET",
+        "path": "/domains/contacts/{id}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putDomainsContactsById",
+        "method": "PUT",
+        "path": "/domains/contacts/{id}"
+      },
+      "delete": {
+        "id": "deleteDomainsContactsById",
+        "method": "DELETE",
+        "path": "/domains/contacts/{id}"
+      }
+    },
+    {
+      "name": "domain_dns_dynamic",
+      "description": "Create Dynamic DNS credential.\n\nBuilt from the API description: uses `POST /domains/{domain}/dns/dynamic`, `GET /domains/{domain}/dns/dynamic`, `DELETE /domains/{domain}/dns/dynamic/{id}`.\n\nImport it with `domain/id`.",
+      "kind": "item",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain with TLD"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "active",
+          "key": "active",
+          "type": "boolean",
+          "description": "Whether the credential works",
+          "read": true
+        },
+        {
+          "name": "allow_ipv4",
+          "key": "allow_ipv4",
+          "type": "boolean",
+          "description": "May update the A record (default true)",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "allow_ipv6",
+          "key": "allow_ipv6",
+          "type": "boolean",
+          "description": "May update the AAAA record (default true)",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "When the credential was created (ISO 8601)",
+          "read": true
+        },
+        {
+          "name": "force_wildcard",
+          "key": "force_wildcard",
+          "type": "boolean",
+          "description": "Always update the * record, whatever hostname the client sends (default false)",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "fqdn",
+          "key": "fqdn",
+          "type": "string",
+          "description": "Full hostname to send in the update",
+          "read": true
+        },
+        {
+          "name": "hostname",
+          "key": "hostname",
+          "type": "string",
+          "description": "Hostname to update: @ or empty for the domain itself, a label such as home, or the full hostname. Default @",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "label",
+          "key": "label",
+          "type": "string",
+          "description": "Your note for the credential (at most 190 characters)",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "last_ipv4",
+          "key": "last_ipv4",
+          "type": "string",
+          "description": "Last IPv4 address set",
+          "read": true
+        },
+        {
+          "name": "last_ipv6",
+          "key": "last_ipv6",
+          "type": "string",
+          "description": "Last IPv6 address set",
+          "read": true
+        },
+        {
+          "name": "last_status",
+          "key": "last_status",
+          "type": "string",
+          "description": "dyndns2 answer to the last update (good, nochg, ...)",
+          "read": true
+        },
+        {
+          "name": "last_update_at",
+          "key": "last_update_at",
+          "type": "string",
+          "description": "Last update (ISO 8601)",
+          "read": true
+        },
+        {
+          "name": "password",
+          "key": "password",
+          "type": "string",
+          "description": "Password for the update. Only in this response; it cannot be shown again",
+          "sensitive": true,
+          "created": true
+        },
+        {
+          "name": "update_url",
+          "key": "update_url",
+          "type": "string",
+          "description": "dyndns2 update URL, with PASSWORD in place of the password",
+          "read": true
+        },
+        {
+          "name": "username",
+          "key": "username",
+          "type": "string",
+          "description": "Username for the update",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "id"
+        ],
+        "key": "id"
+      },
+      "create": {
+        "id": "postDomainsByDomainDnsDynamic",
+        "method": "POST",
+        "path": "/domains/{domain}/dns/dynamic"
+      },
+      "read": {
+        "id": "getDomainsByDomainDnsDynamic",
+        "method": "GET",
+        "path": "/domains/{domain}/dns/dynamic",
+        "list": [
+          "data",
+          "credentials"
+        ]
+      },
+      "delete": {
+        "id": "deleteDomainsByDomainDnsDynamicById",
+        "method": "DELETE",
+        "path": "/domains/{domain}/dns/dynamic/{id}"
+      }
+    },
+    {
+      "name": "domain_dns_record",
+      "description": "Add single DNS record.\n\nBuilt from the API description: uses `POST /domains/{domain}/dns`, `GET /domains/{domain}/dns`, `PATCH /domains/{domain}/dns`, `DELETE /domains/{domain}/dns`.\n\nImport it with `domain/name/type/value`.",
+      "kind": "entry",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "The `domain` in `/domains/{domain}/dns`."
+        }
+      ],
+      "attributes": [
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true,
+          "identity": true,
+          "rules": [
+            "dns_name:domain"
+          ]
+        },
+        {
+          "name": "ttl",
+          "key": "ttl",
+          "type": "integer",
+          "description": "TTL in seconds; left out, the set keeps its TTL (3600 for a new set)",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "required": true,
+          "type": "string",
+          "description": "Record type: A, AAAA, ALIAS, CAA, CNAME, DS, HTTPS, MX, NS, SRV, SSHFP, SVCB, TLSA, TXT. An ALIAS value must be a hostname that has an A or AAAA record. Only those address types are published.",
+          "create": true,
+          "update": true,
+          "read": true,
+          "identity": true
+        },
+        {
+          "name": "value",
+          "key": "value",
+          "required": true,
+          "type": "string",
+          "create": true,
+          "update": true,
+          "read": true,
+          "identity": true,
+          "previous": "old_value",
+          "rules": [
+            "dns_value:type"
+          ]
+        }
+      ],
+      "create": {
+        "id": "postDomainsByDomainDns",
+        "method": "POST",
+        "path": "/domains/{domain}/dns",
+        "wrap": "record"
+      },
+      "read": {
+        "id": "getDomainsByDomainDns",
+        "method": "GET",
+        "path": "/domains/{domain}/dns",
+        "list": [
+          "data",
+          "records"
+        ]
+      },
+      "update": {
+        "id": "patchDomainsByDomainDns",
+        "method": "PATCH",
+        "path": "/domains/{domain}/dns",
+        "wrap": "record"
+      },
+      "delete": {
+        "id": "deleteDomainsByDomainDns",
+        "method": "DELETE",
+        "path": "/domains/{domain}/dns",
+        "wrap": "record"
+      }
+    },
+    {
+      "name": "domain_dns_template",
+      "description": "Create template.\n\nBuilt from the API description: uses `POST /domains/dns-templates`, `GET /domains/dns-templates/{id}`, `PUT /domains/dns-templates/{id}`, `DELETE /domains/dns-templates/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "alias",
+          "key": "alias",
+          "required": true,
+          "type": "string",
+          "description": "Name of template given by customer",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "default",
+          "key": "default",
+          "required": true,
+          "type": "boolean",
+          "description": "Default template for new domain orders",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "records",
+          "key": "records",
+          "required": true,
+          "type": "list",
+          "description": "The DNS records data",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "name",
+                "key": "name",
+                "type": "string",
+                "description": "DNS record name"
+              },
+              {
+                "name": "priority",
+                "key": "priority",
+                "type": "integer",
+                "description": "DNS record priority"
+              },
+              {
+                "name": "ttl",
+                "key": "ttl",
+                "type": "integer",
+                "description": "DNS record TTL"
+              },
+              {
+                "name": "type",
+                "key": "type",
+                "required": true,
+                "type": "string",
+                "description": "DNS record type"
+              },
+              {
+                "name": "value",
+                "key": "value",
+                "required": true,
+                "type": "string",
+                "description": "DNS record value"
+              }
+            ]
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "string",
+        "answer": [
+          "data",
+          "id"
+        ]
+      },
+      "create": {
+        "id": "postDomainsDnsTemplates",
+        "method": "POST",
+        "path": "/domains/dns-templates"
+      },
+      "read": {
+        "id": "getDomainsDnsTemplatesById",
+        "method": "GET",
+        "path": "/domains/dns-templates/{id}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putDomainsDnsTemplatesById",
+        "method": "PUT",
+        "path": "/domains/dns-templates/{id}"
+      },
+      "delete": {
+        "id": "deleteDomainsDnsTemplatesById",
+        "method": "DELETE",
+        "path": "/domains/dns-templates/{id}"
+      }
+    },
+    {
+      "name": "domain_nameserver",
+      "description": "Create profile.\n\nBuilt from the API description: uses `POST /domains/nameservers`, `GET /domains/nameservers/{alias}`, `PUT /domains/nameservers/{alias}`, `DELETE /domains/nameservers/{alias}`.\n\nImport it with `alias`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "alias",
+          "key": "alias",
+          "required": true,
+          "type": "string",
+          "description": "Profile name",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "nameservers",
+          "key": "nameservers",
+          "required": true,
+          "type": "list",
+          "description": "Nameservers array",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "hostname",
+                "key": "hostname",
+                "required": true,
+                "type": "string",
+                "description": "Nameserver hostname"
+              },
+              {
+                "name": "ipv4",
+                "key": "ipv4",
+                "required": true,
+                "type": "string",
+                "description": "IPv4 address of nameserver"
+              },
+              {
+                "name": "ipv6",
+                "key": "ipv6",
+                "type": "string",
+                "description": "IPv6 address of nameserver"
+              }
+            ]
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "set_as_default",
+          "key": "set_as_default",
+          "type": "boolean",
+          "description": "Set this profile as default profile for new domain orders",
+          "create": true,
+          "update": true
+        }
+      ],
+      "id": {
+        "name": "alias",
+        "param": "alias",
+        "type": "string"
+      },
+      "create": {
+        "id": "postDomainsNameservers",
+        "method": "POST",
+        "path": "/domains/nameservers"
+      },
+      "read": {
+        "id": "getDomainsNameserversByAlias",
+        "method": "GET",
+        "path": "/domains/nameservers/{alias}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putDomainsNameserversByAlias",
+        "method": "PUT",
+        "path": "/domains/nameservers/{alias}"
+      },
+      "delete": {
+        "id": "deleteDomainsNameserversByAlias",
+        "method": "DELETE",
+        "path": "/domains/nameservers/{alias}"
+      }
+    },
+    {
+      "name": "hosting_app",
+      "description": "Create app.\n\nBuilt from the API description: uses `POST /hosting/{id}/apps`, `GET /hosting/{id}/apps`, `PUT /hosting/{id}/apps`, `DELETE /hosting/{id}/apps`.\n\nImport it with `id/app_root/type`.",
+      "kind": "entry",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "app_root",
+          "key": "app_root",
+          "required": true,
+          "type": "string",
+          "description": "Folder for the app, relative to the home directory: letters, digits, dots, hyphens, underscores and slashes",
+          "create": true,
+          "update": true,
+          "read": true,
+          "identity": true
+        },
+        {
+          "name": "domain",
+          "key": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain of the package the app answers on",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "entry_point",
+          "key": "entry_point",
+          "type": "string",
+          "description": "WSGI callable; Python only",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "environment",
+          "key": "environment",
+          "type": "map",
+          "description": "Environment variables: name and value. At most 50; a name is letters, digits and underscores, a value at most 1024 characters.",
+          "elem": {
+            "type": "string"
+          },
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "environment_variables",
+          "key": "environment_variables",
+          "type": "list",
+          "description": "Names of the environment variables; their values are never returned",
+          "elem": {
+            "type": "string"
+          },
+          "read": true
+        },
+        {
+          "name": "mode",
+          "key": "mode",
+          "type": "string",
+          "description": "`production` or `development`; Node.js only",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "skip_web_check",
+          "key": "skip_web_check",
+          "type": "boolean",
+          "description": "Change the version without first checking that the app answers on its address; for an app whose domain does not point to the package yet",
+          "update": true
+        },
+        {
+          "name": "startup_file",
+          "key": "startup_file",
+          "type": "string",
+          "description": "File that starts the app, relative to app_root",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "`started` or `stopped`",
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "required": true,
+          "type": "string",
+          "description": "`nodejs` or `python`",
+          "create": true,
+          "update": true,
+          "read": true,
+          "identity": true
+        },
+        {
+          "name": "uri",
+          "key": "uri",
+          "type": "string",
+          "description": "Path below the domain, without leading slash; leave out to serve the domain itself",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "version",
+          "key": "version",
+          "required": true,
+          "type": "string",
+          "description": "Node.js or Python version, one of `versions` in List apps (`20.20.2`), or its first number when that names one version (`20`)",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "create": {
+        "id": "postHostingByIdApps",
+        "method": "POST",
+        "path": "/hosting/{id}/apps"
+      },
+      "read": {
+        "id": "getHostingByIdApps",
+        "method": "GET",
+        "path": "/hosting/{id}/apps",
+        "list": [
+          "data",
+          "apps"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdApps",
+        "method": "PUT",
+        "path": "/hosting/{id}/apps"
+      },
+      "delete": {
+        "id": "deleteHostingByIdApps",
+        "method": "DELETE",
+        "path": "/hosting/{id}/apps",
+        "query": true
+      }
+    },
+    {
+      "name": "hosting_database_user_privileges",
+      "description": "Change database privileges.\n\nBuilt from the API description: uses `GET /hosting/{id}/databases/{name}/users/{user}/privileges`, `PUT /hosting/{id}/databases/{name}/users/{user}/privileges`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id/name/user`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        },
+        {
+          "name": "name",
+          "param": "name",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Full database name, with the account prefix"
+        },
+        {
+          "name": "user",
+          "param": "user",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Full user name, with the account prefix"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "alter",
+          "key": "alter",
+          "type": "boolean",
+          "description": "Change tables",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "create",
+          "key": "create",
+          "type": "boolean",
+          "description": "Create tables",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "create_temporary_tables",
+          "key": "create_temporary_tables",
+          "type": "boolean",
+          "description": "Create temporary tables",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "delete",
+          "key": "delete",
+          "type": "boolean",
+          "description": "Delete rows",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "drop",
+          "key": "drop",
+          "type": "boolean",
+          "description": "Drop tables",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "grant",
+          "key": "grant",
+          "type": "boolean",
+          "description": "Pass its own rights on to other users",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "index",
+          "key": "index",
+          "type": "boolean",
+          "description": "Create and drop indexes",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "insert",
+          "key": "insert",
+          "type": "boolean",
+          "description": "Add rows",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "lock_tables",
+          "key": "lock_tables",
+          "type": "boolean",
+          "description": "Lock tables",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "references",
+          "key": "references",
+          "type": "boolean",
+          "description": "Create foreign keys",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "select",
+          "key": "select",
+          "type": "boolean",
+          "description": "Read rows",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "update",
+          "key": "update",
+          "type": "boolean",
+          "description": "Change rows",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdDatabasesByNameUsersByUserPrivileges",
+        "method": "GET",
+        "path": "/hosting/{id}/databases/{name}/users/{user}/privileges",
+        "answer": [
+          "data",
+          "privileges"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdDatabasesByNameUsersByUserPrivileges",
+        "method": "PUT",
+        "path": "/hosting/{id}/databases/{name}/users/{user}/privileges"
+      }
+    },
+    {
+      "name": "hosting_domain",
+      "description": "Add domain.\n\nBuilt from the API description: uses `POST /hosting/{id}/domains`, `GET /hosting/{id}/domains`, `DELETE /hosting/{id}/domains/{domain}`.\n\nImport it with `id/domain`.",
+      "kind": "item",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "domain",
+          "key": "domain",
+          "required": true,
+          "type": "string",
+          "description": "Domain name",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "main",
+          "key": "main",
+          "type": "boolean",
+          "description": "Whether it is the main domain of the account",
+          "read": true
+        },
+        {
+          "name": "pointers",
+          "key": "pointers",
+          "type": "list",
+          "description": "Pointers and aliases, each with domain and type (alias or pointer)",
+          "elem": {
+            "type": "json"
+          },
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "domain",
+        "param": "domain",
+        "type": "string",
+        "key": "domain"
+      },
+      "create": {
+        "id": "postHostingByIdDomains",
+        "method": "POST",
+        "path": "/hosting/{id}/domains"
+      },
+      "read": {
+        "id": "getHostingByIdDomains",
+        "method": "GET",
+        "path": "/hosting/{id}/domains",
+        "list": [
+          "data",
+          "domains"
+        ]
+      },
+      "delete": {
+        "id": "deleteHostingByIdDomainsByDomain",
+        "method": "DELETE",
+        "path": "/hosting/{id}/domains/{domain}"
+      }
+    },
+    {
+      "name": "hosting_domain_catch_all",
+      "description": "Set catch-all.\n\nBuilt from the API description: uses `GET /hosting/{id}/domains/{domain}/catch-all`, `PUT /hosting/{id}/domains/{domain}/catch-all`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `domain/id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "action",
+          "key": "action",
+          "required": true,
+          "type": "string",
+          "description": "fail, blackhole or forward",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "address",
+          "key": "address",
+          "type": "string",
+          "description": "E-mail address to forward to; required with forward, not allowed otherwise",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdDomainsByDomainCatchAll",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/catch-all",
+        "answer": [
+          "data",
+          "catch_all"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdDomainsByDomainCatchAll",
+        "method": "PUT",
+        "path": "/hosting/{id}/domains/{domain}/catch-all"
+      }
+    },
+    {
+      "name": "hosting_domain_dns_record",
+      "description": "Add DNS record.\n\nBuilt from the API description: uses `POST /hosting/{id}/domains/{domain}/dns`, `GET /hosting/{id}/domains/{domain}/dns`, `DELETE /hosting/{id}/domains/{domain}/dns`.\n\nImport it with `domain/id/name/type/value`.",
+      "kind": "entry",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain on the package"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name the record is for: the domain itself (`example.nl.` or `@`) or a name below it (`www` or `www.example.nl.`)",
+          "create": true,
+          "read": true,
+          "identity": true,
+          "rules": [
+            "dns_name:domain"
+          ]
+        },
+        {
+          "name": "ttl",
+          "key": "ttl",
+          "type": "integer",
+          "description": "Time to live in seconds; leave out for the default of the zone",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "required": true,
+          "type": "string",
+          "description": "Record type",
+          "create": true,
+          "read": true,
+          "identity": true
+        },
+        {
+          "name": "value",
+          "key": "value",
+          "required": true,
+          "type": "string",
+          "description": "An IP address for A and AAAA, a host name for CNAME, `priority host` for MX (`10 mail.example.nl.`), the text for TXT, `priority weight port host` for SRV, `flags tag \"value\"` for CAA",
+          "create": true,
+          "read": true,
+          "identity": true,
+          "rules": [
+            "dns_value:type"
+          ]
+        }
+      ],
+      "create": {
+        "id": "postHostingByIdDomainsByDomainDns",
+        "method": "POST",
+        "path": "/hosting/{id}/domains/{domain}/dns",
+        "wrap": "record"
+      },
+      "read": {
+        "id": "getHostingByIdDomainsByDomainDns",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/dns",
+        "list": [
+          "data",
+          "records"
+        ]
+      },
+      "delete": {
+        "id": "deleteHostingByIdDomainsByDomainDns",
+        "method": "DELETE",
+        "path": "/hosting/{id}/domains/{domain}/dns",
+        "wrap": "record"
+      }
+    },
+    {
+      "name": "hosting_domain_hotlink_protection",
+      "description": "Change hotlink protection.\n\nBuilt from the API description: uses `GET /hosting/{id}/domains/{domain}/hotlink-protection`, `PUT /hosting/{id}/domains/{domain}/hotlink-protection`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `domain/id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "allow_blank_referer",
+          "key": "allow_blank_referer",
+          "type": "boolean",
+          "description": "Give the files to requests that do not say where they come from",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "allowed_urls",
+          "key": "allowed_urls",
+          "type": "list",
+          "description": "Addresses that may show the files, each starting with http:// or https://; at most 100. The list you send replaces the current one",
+          "elem": {
+            "type": "string"
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "enabled",
+          "key": "enabled",
+          "type": "boolean",
+          "description": "Turn it on or off",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "file_types",
+          "key": "file_types",
+          "type": "list",
+          "description": "File extensions to protect, without the dot; at most 50. Cannot be empty while protection is on",
+          "elem": {
+            "type": "string"
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdDomainsByDomainHotlinkProtection",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/hotlink-protection",
+        "answer": [
+          "data",
+          "hotlink_protection"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdDomainsByDomainHotlinkProtection",
+        "method": "PUT",
+        "path": "/hosting/{id}/domains/{domain}/hotlink-protection"
+      }
+    },
+    {
+      "name": "hosting_domain_https",
+      "description": "Turn HTTPS redirect on or off.\n\nBuilt from the API description: uses `GET /hosting/{id}/domains/{domain}/https`, `PUT /hosting/{id}/domains/{domain}/https`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `domain/id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain on the package"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "force_https",
+          "key": "force_https",
+          "required": true,
+          "type": "boolean",
+          "description": "Whether http:// redirects to https://",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdDomainsByDomainHttps",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/https",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdDomainsByDomainHttps",
+        "method": "PUT",
+        "path": "/hosting/{id}/domains/{domain}/https"
+      }
+    },
+    {
+      "name": "hosting_domain_mail",
+      "description": "Change mail settings.\n\nBuilt from the API description: uses `GET /hosting/{id}/domains/{domain}/mail`, `PUT /hosting/{id}/domains/{domain}/mail`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `domain/id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "local_delivery",
+          "key": "local_delivery",
+          "required": true,
+          "type": "boolean",
+          "description": "Whether the hosting server delivers the mail of the domain itself",
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdDomainsByDomainMail",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/mail",
+        "answer": [
+          "data",
+          "mail"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdDomainsByDomainMail",
+        "method": "PUT",
+        "path": "/hosting/{id}/domains/{domain}/mail"
+      }
+    },
+    {
+      "name": "hosting_domain_redirect",
+      "description": "Add redirect.\n\nBuilt from the API description: uses `POST /hosting/{id}/domains/{domain}/redirects`, `GET /hosting/{id}/domains/{domain}/redirects`, `DELETE /hosting/{id}/domains/{domain}/redirects`.\n\nImport it with `domain/id/path`.",
+      "kind": "entry",
+      "params": [
+        {
+          "name": "domain",
+          "param": "domain",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Domain name"
+        },
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "path",
+          "key": "path",
+          "required": true,
+          "type": "string",
+          "description": "Path on the domain, starting with /. Letters, digits and . _ ~ % + - /, at most 255 characters",
+          "create": true,
+          "read": true,
+          "identity": true
+        },
+        {
+          "name": "target",
+          "key": "target",
+          "required": true,
+          "type": "string",
+          "description": "Address to send visitors to, starting with http:// or https://, at most 2000 characters",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "type": "integer",
+          "description": "301 (permanent, the default), 302 (temporary) or 303 (replaced)",
+          "create": true,
+          "read": true
+        }
+      ],
+      "create": {
+        "id": "postHostingByIdDomainsByDomainRedirects",
+        "method": "POST",
+        "path": "/hosting/{id}/domains/{domain}/redirects"
+      },
+      "read": {
+        "id": "getHostingByIdDomainsByDomainRedirects",
+        "method": "GET",
+        "path": "/hosting/{id}/domains/{domain}/redirects",
+        "list": [
+          "data",
+          "redirects"
+        ]
+      },
+      "delete": {
+        "id": "deleteHostingByIdDomainsByDomainRedirects",
+        "method": "DELETE",
+        "path": "/hosting/{id}/domains/{domain}/redirects",
+        "query": true
+      }
+    },
+    {
+      "name": "hosting_file_content",
+      "description": "Write file.\n\nBuilt from the API description: uses `GET /hosting/{id}/files/content`, `PUT /hosting/{id}/files/content`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id/path`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        },
+        {
+          "name": "path",
+          "param": "path",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "description": "File to read"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "content",
+          "key": "content",
+          "required": true,
+          "type": "string",
+          "description": "The content, as text or base64-encoded; an empty string for an empty file",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "encoding",
+          "key": "encoding",
+          "type": "string",
+          "description": "utf-8 (default) or base64",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "modified_at",
+          "key": "modified_at",
+          "type": "string",
+          "description": "Last change, ISO 8601",
+          "read": true
+        },
+        {
+          "name": "overwrite",
+          "key": "overwrite",
+          "type": "boolean",
+          "description": "Whether an existing file may be replaced. Default true.",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "permissions",
+          "key": "permissions",
+          "type": "string",
+          "description": "Permissions as octal digits",
+          "read": true
+        },
+        {
+          "name": "sha256",
+          "key": "sha256",
+          "type": "string",
+          "description": "SHA-256 of the file, as 64 hexadecimal characters: compare it with the hash of your own copy to see that the file arrived whole",
+          "read": true
+        },
+        {
+          "name": "size",
+          "key": "size",
+          "type": "integer",
+          "description": "Size in bytes",
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdFilesContent",
+        "method": "GET",
+        "path": "/hosting/{id}/files/content",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdFilesContent",
+        "method": "PUT",
+        "path": "/hosting/{id}/files/content",
+        "params": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "hosting_file_protection",
+      "description": "Set folder protection.\n\nBuilt from the API description: uses `GET /hosting/{id}/files/protection`, `PUT /hosting/{id}/files/protection`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id/path`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        },
+        {
+          "name": "path",
+          "param": "path",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "description": "Folder"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "enabled",
+          "key": "enabled",
+          "required": true,
+          "type": "boolean",
+          "description": "Whether visitors must log in. `false` also removes the users of the folder",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "type": "string",
+          "description": "The text the browser shows in the login window, at most 100 characters, without quotes or backslashes",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "password",
+          "key": "password",
+          "type": "string",
+          "description": "Password of that user, 8 to 128 characters",
+          "sensitive": true,
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "username",
+          "key": "username",
+          "type": "string",
+          "description": "User to add or change: letters, digits, dot, dash and underscore, at most 64",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "users",
+          "key": "users",
+          "type": "list",
+          "description": "Usernames that can log in",
+          "elem": {
+            "type": "string"
+          },
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdFilesProtection",
+        "method": "GET",
+        "path": "/hosting/{id}/files/protection",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdFilesProtection",
+        "method": "PUT",
+        "path": "/hosting/{id}/files/protection",
+        "params": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "hosting_mailbox",
+      "description": "Create mailbox.\n\nBuilt from the API description: uses `POST /hosting/{id}/mailboxes`, `GET /hosting/{id}/mailboxes/{address}`, `PUT /hosting/{id}/mailboxes/{address}`, `DELETE /hosting/{id}/mailboxes/{address}`.\n\nImport it with `id/address`.",
+      "kind": "item",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "address",
+          "key": "address",
+          "required": true,
+          "type": "string",
+          "description": "E-mail address on a domain of the package",
+          "create": true
+        },
+        {
+          "name": "mailbox",
+          "key": "mailbox",
+          "type": "json",
+          "description": "The mailbox, as in the list, plus `settings`: username, host, alternative_host (the server, for when mail.domain does not point to the package) and the imap, pop3 and smtp port and security JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "read": true
+        },
+        {
+          "name": "password",
+          "key": "password",
+          "required": true,
+          "type": "string",
+          "description": "Password, 8 to 128 characters",
+          "sensitive": true,
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "quota_mb",
+          "key": "quota_mb",
+          "type": "integer",
+          "description": "Maximum size in MB; 0 or left out is unlimited (within the package's disk space)",
+          "create": true,
+          "update": true
+        }
+      ],
+      "id": {
+        "name": "address",
+        "param": "address",
+        "type": "string"
+      },
+      "create": {
+        "id": "postHostingByIdMailboxes",
+        "method": "POST",
+        "path": "/hosting/{id}/mailboxes"
+      },
+      "read": {
+        "id": "getHostingByIdMailboxesByAddress",
+        "method": "GET",
+        "path": "/hosting/{id}/mailboxes/{address}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdMailboxesByAddress",
+        "method": "PUT",
+        "path": "/hosting/{id}/mailboxes/{address}"
+      },
+      "delete": {
+        "id": "deleteHostingByIdMailboxesByAddress",
+        "method": "DELETE",
+        "path": "/hosting/{id}/mailboxes/{address}"
+      }
+    },
+    {
+      "name": "hosting_php",
+      "description": "Change PHP settings.\n\nBuilt from the API description: uses `GET /hosting/{id}/php`, `PUT /hosting/{id}/php`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "current",
+          "key": "current",
+          "type": "string",
+          "description": "Version in use",
+          "read": true
+        },
+        {
+          "name": "extensions",
+          "key": "extensions",
+          "type": "json",
+          "description": "Extension name => true to enable or false to disable JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "options",
+          "key": "options",
+          "type": "json",
+          "description": "Option name => value, such as {\"memory_limit\": \"512M\", \"display_errors\": false}; null restores the server's default JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "reset_extensions",
+          "key": "reset_extensions",
+          "type": "boolean",
+          "description": "Go back to the default extensions first",
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "version",
+          "key": "version",
+          "type": "string",
+          "description": "Switch to this version",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "versions",
+          "key": "versions",
+          "type": "list",
+          "description": "Versions to choose from",
+          "elem": {
+            "type": "string"
+          },
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdPhp",
+        "method": "GET",
+        "path": "/hosting/{id}/php",
+        "answer": [
+          "data",
+          "php"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdPhp",
+        "method": "PUT",
+        "path": "/hosting/{id}/php"
+      }
+    },
+    {
+      "name": "hosting_redis",
+      "description": "Turn Redis on or off.\n\nBuilt from the API description: uses `GET /hosting/{id}/redis`, `PUT /hosting/{id}/redis`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Package ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "enabled",
+          "key": "enabled",
+          "required": true,
+          "type": "boolean",
+          "description": "Whether Redis runs",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "socket",
+          "key": "socket",
+          "type": "string",
+          "description": "Path of the socket a website connects to",
+          "read": true
+        },
+        {
+          "name": "version",
+          "key": "version",
+          "type": "string",
+          "description": "Redis version on the hosting server",
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getHostingByIdRedis",
+        "method": "GET",
+        "path": "/hosting/{id}/redis",
+        "answer": [
+          "data",
+          "redis"
+        ]
+      },
+      "update": {
+        "id": "putHostingByIdRedis",
+        "method": "PUT",
+        "path": "/hosting/{id}/redis"
+      }
+    },
+    {
+      "name": "supabase",
+      "description": "Rename project.\n\nBuilt from the API description: uses `GET /supabase/{id}`, `PUT /supabase/{id}`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Project ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "auth",
+          "key": "auth",
+          "type": "json",
+          "description": "`site_url`, and `sends_mail`: `false` until a mail server is set (`PATCH /supabase/{id}/settings` or `POST /supabase/{id}/smtp`), so no confirmation or password mail goes out. `null` while the server cannot be asked JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "read": true
+        },
+        {
+          "name": "billing",
+          "key": "billing",
+          "type": "string",
+          "description": "`hourly`, `trial` during the free trial, or `included` when an App Hosting package includes the project",
+          "read": true
+        },
+        {
+          "name": "busy",
+          "key": "busy",
+          "type": "object",
+          "description": "What the server is doing with the project right now; else null",
+          "fields": [
+            {
+              "name": "action",
+              "key": "action",
+              "type": "string",
+              "description": "What it is doing, such as `backup`, `restore`, `pause` or `apply`"
+            },
+            {
+              "name": "progress",
+              "key": "progress",
+              "type": "string",
+              "description": "The step it is at, as text"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "cancelled",
+          "key": "cancelled",
+          "type": "boolean",
+          "description": "Whether it is cancelled and being removed",
+          "read": true
+        },
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "When it was ordered",
+          "read": true
+        },
+        {
+          "name": "custom_domain",
+          "key": "custom_domain",
+          "type": "object",
+          "description": "The custom domain of the project, or `null`",
+          "fields": [
+            {
+              "name": "dns",
+              "key": "dns",
+              "type": "string",
+              "description": "`ours`: we made its CNAME record; `yours`: you did"
+            },
+            {
+              "name": "domain",
+              "key": "domain",
+              "type": "string",
+              "description": "The domain"
+            },
+            {
+              "name": "url",
+              "key": "url",
+              "type": "string",
+              "description": "The address of the project on it"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "database",
+          "key": "database",
+          "type": "object",
+          "description": "Where its Postgres database is reached. The password is in `GET /supabase/{id}/keys`",
+          "fields": [
+            {
+              "name": "host",
+              "key": "host",
+              "type": "string",
+              "description": "Host name of the database"
+            },
+            {
+              "name": "name",
+              "key": "name",
+              "type": "string",
+              "description": "Database name"
+            },
+            {
+              "name": "pooler_port",
+              "key": "pooler_port",
+              "type": "integer",
+              "description": "Port of the connection pooler"
+            },
+            {
+              "name": "port",
+              "key": "port",
+              "type": "integer",
+              "description": "Port for a direct connection"
+            },
+            {
+              "name": "user",
+              "key": "user",
+              "type": "string",
+              "description": "Database user"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "disk",
+          "key": "disk",
+          "type": "object",
+          "description": "Disk use; null when the server of the project could not be asked",
+          "fields": [
+            {
+              "name": "database_mb",
+              "key": "database_mb",
+              "type": "integer",
+              "description": "Part of it the database uses, in MB"
+            },
+            {
+              "name": "limit_mb",
+              "key": "limit_mb",
+              "type": "integer",
+              "description": "Disk of the plan in MB"
+            },
+            {
+              "name": "percent",
+              "key": "percent",
+              "type": "number",
+              "description": "Share of the disk in use"
+            },
+            {
+              "name": "state",
+              "key": "state",
+              "type": "string",
+              "description": "`ok`, `warning` or `full`. When `full` the database only reads"
+            },
+            {
+              "name": "storage_mb",
+              "key": "storage_mb",
+              "type": "integer",
+              "description": "Part of it the stored files use, in MB"
+            },
+            {
+              "name": "used_mb",
+              "key": "used_mb",
+              "type": "integer",
+              "description": "Disk in use in MB; null when not measured yet"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "disk_gb",
+          "key": "disk_gb",
+          "type": "integer",
+          "description": "All its storage in GB: the plan's and the extra",
+          "read": true
+        },
+        {
+          "name": "endpoints",
+          "key": "endpoints",
+          "type": "object",
+          "description": "Addresses of the APIs of the project and of Studio. Left out when the server of the project could not be asked",
+          "fields": [
+            {
+              "name": "api",
+              "key": "api",
+              "type": "string",
+              "description": "Base address"
+            },
+            {
+              "name": "auth",
+              "key": "auth",
+              "type": "string",
+              "description": "Auth"
+            },
+            {
+              "name": "functions",
+              "key": "functions",
+              "type": "string",
+              "description": "Edge functions"
+            },
+            {
+              "name": "graphql",
+              "key": "graphql",
+              "type": "string",
+              "description": "GraphQL"
+            },
+            {
+              "name": "realtime",
+              "key": "realtime",
+              "type": "string",
+              "description": "Realtime (WebSocket)"
+            },
+            {
+              "name": "rest",
+              "key": "rest",
+              "type": "string",
+              "description": "Data API (REST)"
+            },
+            {
+              "name": "storage",
+              "key": "storage",
+              "type": "string",
+              "description": "Storage"
+            },
+            {
+              "name": "studio",
+              "key": "studio",
+              "type": "string",
+              "description": "Supabase Studio"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "extra_storage_gb",
+          "key": "extra_storage_gb",
+          "type": "integer",
+          "description": "Storage on top of the plan's, in GB",
+          "read": true
+        },
+        {
+          "name": "features",
+          "key": "features",
+          "type": "json",
+          "description": "Which parts of Supabase the project has, each `true` or `false`: `auth`, `data_api`, `graphql`, `realtime`, `storage`, `storage_image_transformations` (`/storage/v1/render/image`), `storage_s3`, `edge_functions`, `connection_pooler` and `studio` JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "read": true
+        },
+        {
+          "name": "health",
+          "key": "health",
+          "type": "object",
+          "description": "Only with `health=1`, and not for a paused project",
+          "fields": [
+            {
+              "name": "healthy",
+              "key": "healthy",
+              "type": "boolean",
+              "description": "Whether all services are healthy"
+            },
+            {
+              "name": "services",
+              "key": "services",
+              "type": "list",
+              "description": "One entry per service",
+              "elem": {
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "detail",
+                    "key": "detail",
+                    "type": "string",
+                    "description": "What the server says about it"
+                  },
+                  {
+                    "name": "service",
+                    "key": "service",
+                    "type": "string",
+                    "description": "Name of the service"
+                  },
+                  {
+                    "name": "state",
+                    "key": "state",
+                    "type": "string",
+                    "description": "`healthy`, `starting`, `unhealthy` or `stopped`"
+                  }
+                ]
+              }
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "included_in",
+          "key": "included_in",
+          "type": "object",
+          "description": "The App Hosting package that includes the project, or `null`. When the package stopped including it, `hosting_id` is `null` and `ended_at` says when: the project runs on per hour until you keep it (`DELETE /supabase/{id}/package`) or cancel it",
+          "fields": [
+            {
+              "name": "ended_at",
+              "key": "ended_at",
+              "type": "string",
+              "description": "When the package stopped including the project"
+            },
+            {
+              "name": "hosting_id",
+              "key": "hosting_id",
+              "type": "integer",
+              "description": "The package"
+            },
+            {
+              "name": "plan",
+              "key": "plan",
+              "type": "string",
+              "description": "The plan the package pays for"
+            },
+            {
+              "name": "price",
+              "key": "price",
+              "type": "number",
+              "description": "Its price per month, in euros excluding VAT"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "New name, 1 to 63 characters, without quotes, backticks, backslashes, `$`, `#`, `<` or `>`",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "plan",
+          "key": "plan",
+          "type": "object",
+          "description": "Its plan, as in `GET /supabase/plans` without `product_id`; null when that plan is no longer offered",
+          "fields": [
+            {
+              "name": "disk_gb",
+              "key": "disk_gb",
+              "type": "integer",
+              "description": "Disk for the database, stored files and edge functions in GB"
+            },
+            {
+              "name": "name",
+              "key": "name",
+              "type": "string",
+              "description": "Display name"
+            },
+            {
+              "name": "plan",
+              "key": "plan",
+              "type": "string",
+              "description": "Name of the plan: `xs`, `s`, `m`, `l`, `xl` or `xxl`"
+            },
+            {
+              "name": "price",
+              "key": "price",
+              "type": "number",
+              "description": "Most a project costs per calendar month, in euros excluding VAT"
+            },
+            {
+              "name": "price_hourly",
+              "key": "price_hourly",
+              "type": "number",
+              "description": "Price per started hour, in euros excluding VAT"
+            },
+            {
+              "name": "ram_gb",
+              "key": "ram_gb",
+              "type": "integer",
+              "description": "Memory of the database in GB"
+            },
+            {
+              "name": "vcpu",
+              "key": "vcpu",
+              "type": "integer",
+              "description": "vCPUs of the database"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "public_keys",
+          "key": "public_keys",
+          "type": "json",
+          "description": "`anon_key` (legacy JWT) and `publishable_key` (`sb_publishable_...`): the API keys for a browser or app, which only give what row level security allows. `null` while the server cannot be asked JSON text, for `jsondecode`: the API description does not say what is in it.",
+          "read": true
+        },
+        {
+          "name": "ref",
+          "key": "ref",
+          "type": "string",
+          "description": "Project ref: the first label of its address",
+          "read": true
+        },
+        {
+          "name": "region",
+          "key": "region",
+          "type": "string",
+          "description": "Where it runs",
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "`creating`, `active`, `paused`, `error` or `suspended`",
+          "read": true
+        },
+        {
+          "name": "status_reason",
+          "key": "status_reason",
+          "type": "string",
+          "description": "Why it is in `error`, or why its server could not be asked; else null",
+          "read": true
+        },
+        {
+          "name": "studio_url",
+          "key": "studio_url",
+          "type": "string",
+          "description": "Address of Supabase Studio",
+          "read": true
+        },
+        {
+          "name": "suspension_reason",
+          "key": "suspension_reason",
+          "type": "string",
+          "description": "Only when `status` is `suspended`: why",
+          "read": true
+        },
+        {
+          "name": "trial",
+          "key": "trial",
+          "type": "object",
+          "description": "The free trial of the project, or `null` for a project that is paid for. Choose a plan with `PUT /supabase/{id}/plan` to keep it.",
+          "fields": [
+            {
+              "name": "ended",
+              "key": "ended",
+              "type": "boolean",
+              "description": "Whether it has ended: the project is then paused until a plan is chosen"
+            },
+            {
+              "name": "ends_at",
+              "key": "ends_at",
+              "type": "string",
+              "description": "When the trial ends (ISO 8601)"
+            },
+            {
+              "name": "removed_at",
+              "key": "removed_at",
+              "type": "string",
+              "description": "When the project is removed if no plan is chosen by then (ISO 8601)"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "url",
+          "key": "url",
+          "type": "string",
+          "description": "Address of the project's API",
+          "read": true
+        },
+        {
+          "name": "version",
+          "key": "version",
+          "type": "object",
+          "description": "Null when the server of the project could not be asked",
+          "fields": [
+            {
+              "name": "supabase",
+              "key": "supabase",
+              "type": "string",
+              "description": "The Supabase release it runs"
+            },
+            {
+              "name": "upgrade_available",
+              "key": "upgrade_available",
+              "type": "boolean",
+              "description": "Whether `POST /supabase/{id}/upgrade` has a newer release"
+            }
+          ],
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getSupabaseById",
+        "method": "GET",
+        "path": "/supabase/{id}",
+        "answer": [
+          "data",
+          "project"
+        ]
+      },
+      "update": {
+        "id": "putSupabaseById",
+        "method": "PUT",
+        "path": "/supabase/{id}"
+      }
+    },
+    {
+      "name": "supabase_backup",
+      "description": "Create backup.\n\nBuilt from the API description: uses `POST /supabase/{id}/backups`, `GET /supabase/{id}/backups`, `DELETE /supabase/{id}/backups/{backup_id}`.\n\nImport it with `id/backup_id`.",
+      "kind": "item",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Project ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "When it was made",
+          "read": true
+        },
+        {
+          "name": "expires_at",
+          "key": "expires_at",
+          "type": "string",
+          "description": "When it is removed; null for a backup that is kept until you delete it",
+          "read": true
+        },
+        {
+          "name": "kind",
+          "key": "kind",
+          "type": "string",
+          "description": "`automatic` (made every night) or `manual` (made through this API or the control panel)",
+          "read": true
+        },
+        {
+          "name": "note",
+          "key": "note",
+          "type": "string",
+          "description": "Note to recognise the backup by, at most 200 characters",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "size_mb",
+          "key": "size_mb",
+          "type": "number",
+          "description": "Size in MB",
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "`running`, `done` or `failed`",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "backup_id",
+        "param": "backup_id",
+        "type": "string",
+        "answer": [
+          "data",
+          "backup",
+          "id"
+        ],
+        "key": "id"
+      },
+      "create": {
+        "id": "postSupabaseByIdBackups",
+        "method": "POST",
+        "path": "/supabase/{id}/backups"
+      },
+      "read": {
+        "id": "getSupabaseByIdBackups",
+        "method": "GET",
+        "path": "/supabase/{id}/backups",
+        "list": [
+          "data",
+          "backups"
+        ]
+      },
+      "delete": {
+        "id": "deleteSupabaseByIdBackupsByBackupId",
+        "method": "DELETE",
+        "path": "/supabase/{id}/backups/{backup_id}"
+      }
+    },
+    {
+      "name": "supabase_domain",
+      "description": "Set custom domain.\n\nBuilt from the API description: uses `GET /supabase/{id}/domain`, `PUT /supabase/{id}/domain`, `DELETE /supabase/{id}/domain`. This exists already: creating the resource starts managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Project ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "check",
+          "key": "check",
+          "type": "object",
+          "description": "With `?domain=`: what its DNS needs",
+          "fields": [
+            {
+              "name": "automatic",
+              "key": "automatic",
+              "type": "boolean",
+              "description": "Whether we make the record for you"
+            },
+            {
+              "name": "domain",
+              "key": "domain",
+              "type": "string",
+              "description": "The name that was checked"
+            },
+            {
+              "name": "found",
+              "key": "found",
+              "type": "string",
+              "description": "What the name points to now"
+            },
+            {
+              "name": "ok",
+              "key": "ok",
+              "type": "boolean",
+              "description": "Whether the name points to the project now (always true when automatic)"
+            },
+            {
+              "name": "record",
+              "key": "record",
+              "type": "object",
+              "description": "The record the name needs",
+              "fields": [
+                {
+                  "name": "name",
+                  "key": "name",
+                  "type": "string",
+                  "description": "The name"
+                },
+                {
+                  "name": "type",
+                  "key": "type",
+                  "type": "string",
+                  "description": "Always `CNAME`"
+                },
+                {
+                  "name": "value",
+                  "key": "value",
+                  "type": "string",
+                  "description": "The project's own host name"
+                }
+              ]
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "domain",
+          "key": "domain",
+          "required": true,
+          "type": "string",
+          "description": "The domain, such as `api.example.com`",
+          "create": true,
+          "update": true
+        }
+      ],
+      "read": {
+        "id": "getSupabaseByIdDomain",
+        "method": "GET",
+        "path": "/supabase/{id}/domain",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putSupabaseByIdDomain",
+        "method": "PUT",
+        "path": "/supabase/{id}/domain"
+      },
+      "delete": {
+        "id": "deleteSupabaseByIdDomain",
+        "method": "DELETE",
+        "path": "/supabase/{id}/domain"
+      }
+    },
+    {
+      "name": "supabase_function",
+      "description": "Deploy edge function.\n\nBuilt from the API description: uses `GET /supabase/{id}/functions/{name}`, `PUT /supabase/{id}/functions/{name}`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id/name`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Project ID"
+        },
+        {
+          "name": "name",
+          "param": "name",
+          "in": "path",
+          "type": "string",
+          "required": true,
+          "description": "Name of the function"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "files",
+          "key": "files",
+          "required": true,
+          "type": "list",
+          "description": "All files of the function: at most 200, and 10 MB together",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "content",
+                "key": "content",
+                "required": true,
+                "type": "string",
+                "description": "Content, as text"
+              },
+              {
+                "name": "path",
+                "key": "path",
+                "required": true,
+                "type": "string",
+                "description": "Path within the function, such as `index.ts` or `lib/util.ts`"
+              }
+            ]
+          },
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "url",
+          "key": "url",
+          "type": "string",
+          "description": "Address the function is called on",
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getSupabaseByIdFunctionsByName",
+        "method": "GET",
+        "path": "/supabase/{id}/functions/{name}",
+        "answer": [
+          "data",
+          "function"
+        ]
+      },
+      "update": {
+        "id": "putSupabaseByIdFunctionsByName",
+        "method": "PUT",
+        "path": "/supabase/{id}/functions/{name}"
+      }
+    },
+    {
+      "name": "supabase_settings",
+      "description": "Change settings.\n\nBuilt from the API description: uses `GET /supabase/{id}/settings`, `PATCH /supabase/{id}/settings`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "Project ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "api",
+          "key": "api",
+          "type": "object",
+          "description": "Data API",
+          "fields": [
+            {
+              "name": "db_schemas",
+              "key": "db_schemas",
+              "type": "string",
+              "description": "Schemas the Data API exposes, separated by commas"
+            },
+            {
+              "name": "extra_search_path",
+              "key": "extra_search_path",
+              "type": "string",
+              "description": "Schemas added to the search path of the Data API, separated by commas"
+            },
+            {
+              "name": "max_rows",
+              "key": "max_rows",
+              "type": "integer",
+              "description": "Most rows one request to the Data API returns, 1 to 1000000"
+            }
+          ],
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "auth",
+          "key": "auth",
+          "type": "object",
+          "description": "Auth",
+          "fields": [
+            {
+              "name": "additional_redirect_urls",
+              "key": "additional_redirect_urls",
+              "type": "list",
+              "description": "Other addresses Auth may send users back to; at most 50. Replaces the whole list",
+              "elem": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "disable_signup",
+              "key": "disable_signup",
+              "type": "boolean",
+              "description": "Whether new users are refused"
+            },
+            {
+              "name": "enable_anonymous_users",
+              "key": "enable_anonymous_users",
+              "type": "boolean",
+              "description": "Whether anonymous sign-ins are allowed"
+            },
+            {
+              "name": "enable_email_autoconfirm",
+              "key": "enable_email_autoconfirm",
+              "type": "boolean",
+              "description": "Whether a new e-mail address counts as confirmed without a mail. null: yes, as long as no SMTP server is set"
+            },
+            {
+              "name": "enable_email_signup",
+              "key": "enable_email_signup",
+              "type": "boolean",
+              "description": "Whether users can sign up with an e-mail address"
+            },
+            {
+              "name": "enable_phone_autoconfirm",
+              "key": "enable_phone_autoconfirm",
+              "type": "boolean",
+              "description": "Whether a new phone number counts as confirmed without a text message"
+            },
+            {
+              "name": "enable_phone_signup",
+              "key": "enable_phone_signup",
+              "type": "boolean",
+              "description": "Whether users can sign up with a phone number"
+            },
+            {
+              "name": "external",
+              "key": "external",
+              "type": "map",
+              "description": "Sign-in providers, by name: apple, azure, bitbucket, discord, facebook, figma, fly, github, gitlab, google, kakao, keycloak, linkedin_oidc, notion, slack_oidc, spotify, twitch, twitter, workos or zoom. null removes a provider",
+              "elem": {
+                "type": "object",
+                "fields": [
+                  {
+                    "name": "client_id",
+                    "key": "client_id",
+                    "type": "string",
+                    "description": "Client ID at the provider"
+                  },
+                  {
+                    "name": "enabled",
+                    "key": "enabled",
+                    "type": "boolean",
+                    "description": "Whether users can sign in with it"
+                  },
+                  {
+                    "name": "secret",
+                    "key": "secret",
+                    "type": "string",
+                    "description": "Client secret at the provider",
+                    "sensitive": true
+                  },
+                  {
+                    "name": "url",
+                    "key": "url",
+                    "type": "string",
+                    "description": "Address of the provider, for providers that have their own"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "extra_env",
+              "key": "extra_env",
+              "type": "map",
+              "description": "Extra variables for Auth, by name; a name starts with `GOTRUE_`. Those sent are added or replaced, null removes one. At most 100",
+              "elem": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "jwt_expiry",
+              "key": "jwt_expiry",
+              "type": "integer",
+              "description": "Seconds an access token is valid, 60 to 604800"
+            },
+            {
+              "name": "site_url",
+              "key": "site_url",
+              "type": "string",
+              "description": "Address of your application, where Auth sends users back to"
+            },
+            {
+              "name": "smtp",
+              "key": "smtp",
+              "type": "object",
+              "description": "The mail server Auth sends its mails through. Send only the fields that change",
+              "fields": [
+                {
+                  "name": "admin_email",
+                  "key": "admin_email",
+                  "type": "string",
+                  "description": "Address the mail comes from; required with a `host`"
+                },
+                {
+                  "name": "host",
+                  "key": "host",
+                  "type": "string",
+                  "description": "Mail server; empty to send no mail"
+                },
+                {
+                  "name": "pass",
+                  "key": "pass",
+                  "type": "string",
+                  "description": "Password"
+                },
+                {
+                  "name": "port",
+                  "key": "port",
+                  "type": "integer",
+                  "description": "Port: 587 or 465. Port 25 is closed"
+                },
+                {
+                  "name": "sender_name",
+                  "key": "sender_name",
+                  "type": "string",
+                  "description": "Name the mail comes from"
+                },
+                {
+                  "name": "user",
+                  "key": "user",
+                  "type": "string",
+                  "description": "User name"
+                }
+              ]
+            }
+          ],
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "functions",
+          "key": "functions",
+          "type": "object",
+          "description": "Edge functions",
+          "fields": [
+            {
+              "name": "verify_jwt",
+              "key": "verify_jwt",
+              "type": "boolean",
+              "description": "Whether edge functions refuse a request without a valid JWT of the project"
+            }
+          ],
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "storage",
+          "key": "storage",
+          "type": "object",
+          "description": "Storage",
+          "fields": [
+            {
+              "name": "file_size_limit_mb",
+              "key": "file_size_limit_mb",
+              "type": "integer",
+              "description": "Largest file Storage accepts, in MB, 1 to 5000"
+            }
+          ],
+          "create": true,
+          "update": true,
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getSupabaseByIdSettings",
+        "method": "GET",
+        "path": "/supabase/{id}/settings",
+        "answer": [
+          "data",
+          "settings"
+        ]
+      },
+      "update": {
+        "id": "patchSupabaseByIdSettings",
+        "method": "PATCH",
+        "path": "/supabase/{id}/settings"
+      }
+    },
+    {
+      "name": "vps",
+      "description": "Update VPS.\n\nBuilt from the API description: uses `GET /vps/{id}`, `PUT /vps/{id}`. This exists already: creating the resource starts managing it. Destroying the resource only stops managing it.\n\nImport it with `id`.",
+      "kind": "settings",
+      "params": [
+        {
+          "name": "id",
+          "param": "id",
+          "in": "path",
+          "type": "integer",
+          "required": true,
+          "description": "VPS product ID"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "billing",
+          "key": "billing",
+          "type": "string",
+          "description": "monthly: paid per month in advance. hourly: billed afterwards for the hours it existed",
+          "read": true
+        },
+        {
+          "name": "end_date",
+          "key": "end_date",
+          "type": "string",
+          "description": "End date of the paid period (yyyy-mm-dd). null for an hourly VPS, which has no period",
+          "read": true
+        },
+        {
+          "name": "ip_addresses",
+          "key": "ip-addresses",
+          "type": "list",
+          "description": "List of IP address and reverse DNS (PTR) pairs to update. Each IP must belong to this VPS.",
+          "elem": {
+            "type": "object",
+            "fields": [
+              {
+                "name": "ip",
+                "key": "ip",
+                "required": true,
+                "type": "string",
+                "description": "IP address (IPv4 or IPv6) belonging to this VPS"
+              },
+              {
+                "name": "reverse",
+                "key": "reverse",
+                "required": true,
+                "type": "string",
+                "description": "Hostname for the PTR record (e.g. hostname.example.com)"
+              }
+            ]
+          },
+          "create": true,
+          "update": true
+        },
+        {
+          "name": "locked",
+          "key": "locked",
+          "type": "object",
+          "description": "Set while the VPS rejects operations, or null if the VPS is not locked",
+          "fields": [
+            {
+              "name": "reason",
+              "key": "reason",
+              "type": "string"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "type": "string",
+          "description": "Hostname",
+          "read": true
+        },
+        {
+          "name": "specifications",
+          "key": "specifications",
+          "type": "object",
+          "description": "Network, OS, CPU, memory, diskspace, bandwidth, power_status",
+          "fields": [
+            {
+              "name": "bandwidth",
+              "key": "bandwidth",
+              "type": "number"
+            },
+            {
+              "name": "cpu",
+              "key": "cpu",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "total",
+                  "key": "total",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "name": "diskspace",
+              "key": "diskspace",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "total",
+                  "key": "total",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "name": "memory",
+              "key": "memory",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "total",
+                  "key": "total",
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "name": "network",
+              "key": "network",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "v4",
+                  "key": "v4",
+                  "type": "object",
+                  "fields": [
+                    {
+                      "name": "ip",
+                      "key": "ip",
+                      "type": "list",
+                      "elem": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "v6",
+                  "key": "v6",
+                  "type": "object",
+                  "fields": [
+                    {
+                      "name": "ip",
+                      "key": "ip",
+                      "type": "list",
+                      "elem": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "os",
+              "key": "os",
+              "type": "string"
+            },
+            {
+              "name": "power_status",
+              "key": "power_status",
+              "type": "string",
+              "description": "e.g. Running, Stopped"
+            },
+            {
+              "name": "used_bandwidth",
+              "key": "used_bandwidth",
+              "type": "number"
+            }
+          ],
+          "read": true
+        },
+        {
+          "name": "status",
+          "key": "status",
+          "type": "string",
+          "description": "Status label (Active / Active, cancelled)",
+          "read": true
+        },
+        {
+          "name": "status_id",
+          "key": "status_id",
+          "type": "integer",
+          "description": "1 = active, 3 = cancelled",
+          "read": true
+        },
+        {
+          "name": "task",
+          "key": "task",
+          "type": "object",
+          "description": "Most recent long-running task (create, rebuild/reinstall, backup, restore), or null if none",
+          "fields": [
+            {
+              "name": "actid",
+              "key": "actid",
+              "type": "integer",
+              "description": "Task ID"
+            },
+            {
+              "name": "action",
+              "key": "action",
+              "type": "string",
+              "description": "Task type, e.g. Rebuilding VPS, Backing up VPS"
+            },
+            {
+              "name": "progress",
+              "key": "progress",
+              "type": "string"
+            },
+            {
+              "name": "status_text",
+              "key": "status_text",
+              "type": "string"
+            }
+          ],
+          "read": true
+        }
+      ],
+      "read": {
+        "id": "getVpsById",
+        "method": "GET",
+        "path": "/vps/{id}",
+        "answer": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "putVpsById",
+        "method": "PUT",
+        "path": "/vps/{id}"
+      }
+    },
+    {
+      "name": "vps_floating_ip",
+      "description": "Reserve floating IP.\n\nBuilt from the API description: uses `POST /vps/floating-ips`, `GET /vps/floating-ips`, `DELETE /vps/floating-ips/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "attached_vps_id",
+          "key": "attached_vps_id",
+          "type": "integer",
+          "description": "VPS id when attached",
+          "read": true
+        },
+        {
+          "name": "attached_vps_name",
+          "key": "attached_vps_name",
+          "type": "string",
+          "description": "Hostname of the attached VPS",
+          "read": true
+        },
+        {
+          "name": "cancelled",
+          "key": "cancelled",
+          "type": "boolean",
+          "description": "Legacy: true only for rows cancelled before immediate delete",
+          "read": true
+        },
+        {
+          "name": "ip",
+          "key": "ip",
+          "type": "string",
+          "description": "IPv4 address or IPv6 /64",
+          "read": true
+        },
+        {
+          "name": "location",
+          "key": "location",
+          "required": true,
+          "type": "string",
+          "description": "Zone slug from GET /vps/floating-ips (locations).",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "reserved",
+          "key": "reserved",
+          "type": "boolean",
+          "description": "True when the address is not attached",
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "type": "string",
+          "description": "ipv4 (billed) or ipv6 (free /64). Defaults to ipv4.",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "vps_id",
+          "key": "vps_id",
+          "type": "integer",
+          "description": "VPS id in the same zone to attach immediately.",
+          "create": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "id"
+        ],
+        "key": "id"
+      },
+      "create": {
+        "id": "postVpsFloatingIps",
+        "method": "POST",
+        "path": "/vps/floating-ips"
+      },
+      "read": {
+        "id": "getVpsFloatingIps",
+        "method": "GET",
+        "path": "/vps/floating-ips",
+        "list": [
+          "data",
+          "floating_ips"
+        ]
+      },
+      "delete": {
+        "id": "deleteVpsFloatingIpsById",
+        "method": "DELETE",
+        "path": "/vps/floating-ips/{id}"
+      }
+    },
+    {
+      "name": "vps_ssh_key",
+      "description": "Add SSH key.\n\nBuilt from the API description: uses `POST /vps/ssh-keys`, `GET /vps/ssh-keys`, `DELETE /vps/ssh-keys/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "created_at",
+          "key": "created_at",
+          "type": "string",
+          "description": "Date the key was added",
+          "read": true
+        },
+        {
+          "name": "fingerprint",
+          "key": "fingerprint",
+          "type": "string",
+          "description": "SHA256 fingerprint, matching ssh-keygen -lf",
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "Name for this key",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "public_key",
+          "key": "public_key",
+          "required": true,
+          "type": "string",
+          "description": "The OpenSSH public key",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "type",
+          "key": "type",
+          "type": "string",
+          "description": "Key algorithm, for example ssh-ed25519",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "id"
+        ],
+        "key": "id"
+      },
+      "create": {
+        "id": "postVpsSshKeys",
+        "method": "POST",
+        "path": "/vps/ssh-keys"
+      },
+      "read": {
+        "id": "getVpsSshKeys",
+        "method": "GET",
+        "path": "/vps/ssh-keys",
+        "list": [
+          "data",
+          "ssh_keys"
+        ]
+      },
+      "delete": {
+        "id": "deleteVpsSshKeysById",
+        "method": "DELETE",
+        "path": "/vps/ssh-keys/{id}"
+      }
+    },
+    {
+      "name": "vps_volume",
+      "description": "Create volume.\n\nBuilt from the API description: uses `POST /vps/volumes`, `GET /vps/volumes`, `PATCH /vps/volumes/{id}`, `DELETE /vps/volumes/{id}`.\n\nImport it with `id`.",
+      "kind": "item",
+      "attributes": [
+        {
+          "name": "attached",
+          "key": "attached",
+          "type": "boolean",
+          "description": "Whether the volume is attached to a VPS",
+          "read": true
+        },
+        {
+          "name": "hypervisor_id",
+          "key": "hypervisor_id",
+          "type": "integer",
+          "description": "Hypervisor the volume lives on. It can only be attached to a VPS on this hypervisor.",
+          "read": true
+        },
+        {
+          "name": "name",
+          "key": "name",
+          "required": true,
+          "type": "string",
+          "description": "Lowercase letters, digits and dashes, 2 to 32 characters.",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "size",
+          "key": "size",
+          "required": true,
+          "type": "integer",
+          "description": "Size in GB, from 10 to 2000 in steps of 10.",
+          "create": true,
+          "update": true,
+          "read": true
+        },
+        {
+          "name": "vps_id",
+          "key": "vps_id",
+          "required": true,
+          "type": "integer",
+          "description": "VPS to create the volume for, from GET /vps/.",
+          "create": true,
+          "read": true
+        },
+        {
+          "name": "vps_name",
+          "key": "vps_name",
+          "type": "string",
+          "description": "Hostname of that VPS. Absent when the volume is detached.",
+          "read": true
+        }
+      ],
+      "id": {
+        "name": "id",
+        "param": "id",
+        "type": "integer",
+        "answer": [
+          "data",
+          "id"
+        ],
+        "key": "id"
+      },
+      "create": {
+        "id": "postVpsVolumes",
+        "method": "POST",
+        "path": "/vps/volumes"
+      },
+      "read": {
+        "id": "getVpsVolumes",
+        "method": "GET",
+        "path": "/vps/volumes",
+        "list": [
+          "data"
+        ]
+      },
+      "update": {
+        "id": "patchVpsVolumesById",
+        "method": "PATCH",
+        "path": "/vps/volumes/{id}"
+      },
+      "delete": {
+        "id": "deleteVpsVolumesById",
+        "method": "DELETE",
+        "path": "/vps/volumes/{id}"
+      }
     }
   ]
 }

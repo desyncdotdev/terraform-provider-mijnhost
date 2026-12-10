@@ -2,6 +2,6 @@ data "mijnhost_domain" "example" {
   domain = "example.nl"
 }
 
-output "nameservers" {
-  value = data.mijnhost_domain.example.nameservers
+output "renewal_date" {
+  value = data.mijnhost_domain.example.renewal_date
 }

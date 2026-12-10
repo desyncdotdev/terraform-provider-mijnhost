@@ -1,16 +1,20 @@
 {
-  "handwritten": {
-    "data_sources": {
-      "domain": ["getDomainsByDomain"]
+  "skip": {
+    "/apps/{id}/files": "the PUT is a command that edits files, not a setting that can be read back",
+    "/domains/{domain}/dns/zone": "the zone file the API returns is never the one that was sent, so it would always show a change",
+    "/orders/{order_id}": "the PUT completes an order, and ordering is not in the provider"
+  },
+  "rules": {
+    "domain": {
+      "nameservers": ["set", "hostname"]
     },
-    "resources": {
-      "dns_record_set": [
-        "getDomainsByDomainDns",
-        "postDomainsByDomainDns",
-        "patchDomainsByDomainDns",
-        "deleteDomainsByDomainDns"
-      ],
-      "domain": ["getDomainsByDomain", "putDomainsByDomain"]
+    "domain_dns_record": {
+      "name": ["dns_name:domain"],
+      "value": ["dns_value:type"]
+    },
+    "hosting_domain_dns_record": {
+      "name": ["dns_name:domain"],
+      "value": ["dns_value:type"]
     }
   },
   "wrong_types": [

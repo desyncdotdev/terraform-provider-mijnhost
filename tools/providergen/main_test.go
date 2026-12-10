@@ -87,6 +87,7 @@ const testSpec = `{
       "post": {"operationId": "postThings", "responses": {"200": {"content": {"application/json": {"schema": {"type": "object", "properties": {"status": {"type": "integer"}}}}}}}}
     },
     "/things/{thing}": {
+      "delete": {"operationId": "deleteThingsByThing", "responses": {"200": {"content": {"application/json": {"schema": {"type": "object", "properties": {"status": {"type": "integer"}}}}}}}},
       "get": {
         "operationId": "getThingsByThing",
         "parameters": [{"name": "thing", "in": "path", "required": true, "schema": {"type": "string"}}],
@@ -132,7 +133,6 @@ func testGenerate(t *testing.T, cfg config) *result {
 
 func TestGenerate(t *testing.T) {
 	var cfg config
-	cfg.Handwritten.DataSources = map[string][]string{"domain": {"getDomainsByDomain"}}
 	cfg.WrongTypes = []wrongType{{Operation: "getThings", Field: "data.count", Spec: "integer", API: "string"}}
 	res := testGenerate(t, cfg)
 
@@ -143,8 +143,8 @@ func TestGenerate(t *testing.T) {
 		names = append(names, ds.Name)
 	}
 	// /thing and /things/{thing} would both be thing; the one that is not an
-	// item gets _list. domain is hand-written and the PDF is not JSON.
-	if got, want := strings.Join(names, " "), "thing thing_list thing_rules things"; got != want {
+	// item gets _list. The PDF is not JSON.
+	if got, want := strings.Join(names, " "), "domain thing thing_list thing_rules things"; got != want {
 		t.Fatalf("data sources: got %s, want %s", got, want)
 	}
 
@@ -198,11 +198,10 @@ func TestGenerate(t *testing.T) {
 
 	coverage := res.coverage()
 	for _, want := range []string{
-		"The API has 7 operations. 4 are a generated data source and 1 are used by hand-written code.",
+		"The API has 8 operations. 5 are a data source, 0 are used by a resource and 3 are not in the provider.",
 		"| GET | `/things` | data source `mijnhost_things` |",
-		"| POST | `/things` | — |",
+		"| POST | `/things` | — (no resource: the answer of POST /things does not say which item was made) |",
 		"| GET | `/things/{thing}/pdf` | — (the answer is application/pdf, not JSON) |",
-		"| GET | `/domains/{domain}` | data source `mijnhost_domain` (hand-written) |",
 	} {
 		if !strings.Contains(coverage, want) {
 			t.Errorf("coverage misses %q:\n%s", want, coverage)
@@ -223,15 +222,19 @@ func TestGenerate(t *testing.T) {
 	}
 }
 
-func TestGenerateRejectsUnknownOperation(t *testing.T) {
+func TestGenerateRejectsUnknownNames(t *testing.T) {
 	var spec map[string]any
 	if err := json.Unmarshal([]byte(testSpec), &spec); err != nil {
 		t.Fatal(err)
 	}
-	var cfg config
-	cfg.Handwritten.Resources = map[string][]string{"domain": {"putNothing"}}
-	if _, err := generate(spec, cfg); err == nil || !strings.Contains(err.Error(), "putNothing") {
-		t.Errorf("got %v", err)
+	for want, cfg := range map[string]config{
+		"getNothing":        {WrongTypes: []wrongType{{Operation: "getNothing"}}},
+		"/nothing":          {Skip: map[string]string{"/nothing": "why"}},
+		"rules for nothing": {Rules: map[string]map[string][]string{"nothing": {"color": {"set"}}}},
+	} {
+		if _, err := generate(spec, cfg); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: got %v", want, err)
+		}
 	}
 }
 
