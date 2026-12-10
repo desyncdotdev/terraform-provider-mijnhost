@@ -4570,6 +4570,33 @@
                                 "description": "Whether the package is suspended: its apps can be viewed but not changed",
                                 "example": false,
                                 "type": "boolean"
+                              },
+                              "trial": {
+                                "description": "The free trial of the package, or `null`. Keep it with `POST /hosting/{id}/upgrade` (with `duration`)",
+                                "nullable": true,
+                                "properties": {
+                                  "days_left": {
+                                    "description": "Days until it ends",
+                                    "example": 14,
+                                    "type": "integer"
+                                  },
+                                  "ended": {
+                                    "description": "Whether it ended: the package and its Supabase project are paused until a plan is chosen",
+                                    "example": false,
+                                    "type": "boolean"
+                                  },
+                                  "ends_at": {
+                                    "description": "When the trial ends (ISO 8601)",
+                                    "example": "2026-12-24T12:00:00+01:00",
+                                    "type": "string"
+                                  },
+                                  "removed_at": {
+                                    "description": "When a trial that ended without a plan is removed (ISO 8601)",
+                                    "example": "2027-01-07T12:00:00+01:00",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
                               }
                             },
                             "required": [
@@ -46346,6 +46373,15 @@
                     "description": "The quoted amount incl. VAT",
                     "type": "number"
                   },
+                  "duration": {
+                    "description": "For a package in its free trial (`trial` in `GET /apps`): the term in months of the plan it moves to, 1 or 12. Default 1.",
+                    "enum": [
+                      1,
+                      12
+                    ],
+                    "example": 12,
+                    "type": "integer"
+                  },
                   "product_id": {
                     "description": "Product from `GET /hosting/products`",
                     "type": "integer"
@@ -46564,6 +46600,15 @@
               },
               "schema": {
                 "properties": {
+                  "duration": {
+                    "description": "For a package in its free trial (`trial` in `GET /apps`): the term in months of the plan it moves to, 1 or 12. Default 1.",
+                    "enum": [
+                      1,
+                      12
+                    ],
+                    "example": 12,
+                    "type": "integer"
+                  },
                   "product_id": {
                     "description": "Product from `GET /hosting/products`",
                     "type": "integer"
