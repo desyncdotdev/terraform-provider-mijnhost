@@ -40,7 +40,7 @@ func (p *mijnhostProvider) Metadata(_ context.Context, _ provider.MetadataReques
 
 func (p *mijnhostProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manage your [my.host](https://my.host) (mijn.host) domains and DNS records.",
+		MarkdownDescription: "Manage what you have at [my.host](https://my.host) (mijn.host): domains, DNS records, hosting packages, VPS and more.",
 		Attributes: map[string]schema.Attribute{
 			"token": schema.StringAttribute{
 				MarkdownDescription: "Personal access token (`mh_pat_...`), created in the control panel under **My account → API access**. Can also be set with the `MIJNHOST_TOKEN` environment variable.",
@@ -90,17 +90,12 @@ func (p *mijnhostProvider) Configure(ctx context.Context, req provider.Configure
 	resp.ResourceData = client
 }
 
+// Every resource and data source is built from the API description: see
+// generated_resource.go and generated_data_source.go.
 func (p *mijnhostProvider) Resources(context.Context) []func() resource.Resource {
-	return []func() resource.Resource{
-		NewDNSRecordSetResource,
-		NewDomainResource,
-	}
+	return generatedResources()
 }
 
 func (p *mijnhostProvider) DataSources(context.Context) []func() datasource.DataSource {
-	// The hand-written data sources, then one for every other GET operation
-	// of the API, built from its description.
-	return append([]func() datasource.DataSource{
-		NewDomainDataSource,
-	}, generatedDataSources()...)
+	return generatedDataSources()
 }

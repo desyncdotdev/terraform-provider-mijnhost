@@ -3,12 +3,15 @@
 page_title: "mijnhost_domain Data Source - mijnhost"
 subcategory: ""
 description: |-
-  Details of a domain in your account.
+  Get domain.
+  Built from the API description: reads GET /domains/{domain}.
 ---
 
 # mijnhost_domain (Data Source)
 
-Details of a domain in your account.
+Get domain.
+
+Built from the API description: reads `GET /domains/{domain}`.
 
 ## Example Usage
 
@@ -17,8 +20,8 @@ data "mijnhost_domain" "example" {
   domain = "example.nl"
 }
 
-output "nameservers" {
-  value = data.mijnhost_domain.example.nameservers
+output "renewal_date" {
+  value = data.mijnhost_domain.example.renewal_date
 }
 ```
 
@@ -27,14 +30,102 @@ output "nameservers" {
 
 ### Required
 
-- `domain` (String) Domain name, such as `example.nl`.
+- `domain` (String) The `domain` in `/domains/{domain}`.
 
 ### Read-Only
 
-- `dnssec_enabled` (Boolean) Whether DNSSEC is on.
-- `is_locked` (Boolean) Whether the domain is locked against transfers.
-- `managed_dns` (Boolean) Whether my.host runs the DNS of the domain.
-- `nameservers` (List of String) Nameservers of the domain.
-- `renewal_date` (String) Renewal date, `YYYY-MM-DD`.
-- `status` (String) Status, such as `Active` or `Cancelled`.
-- `tags` (List of String) Tags of the domain.
+- `dnssec_ds` (Attributes List) DNSSEC DS records; populated for DS-only registrars such as Internetstiftelsen (.se/.nu), empty otherwise (see [below for nested schema](#nestedatt--dnssec_ds))
+- `dnssec_enabled` (Number) DNSSEC enabled
+- `dnssec_keys` (Attributes List) DNSSEC keys (see [below for nested schema](#nestedatt--dnssec_keys))
+- `forwarder` (Attributes) Single site-wide redirect when the forwarder is enabled and configured; `null` when disabled or not set (see [below for nested schema](#nestedatt--forwarder))
+- `forwarder_blocked_by_hosting` (Boolean) True when regular hosting is active so the URL forwarder cannot be managed via this API
+- `forwarder_enabled` (Boolean) Whether the URL forwarder (DirectAdmin redirect) product is active for this domain
+- `handles` (Attributes) Domain profile handles (see [below for nested schema](#nestedatt--handles))
+- `is_lockable` (Boolean) Domain lock possible
+- `is_locked` (Boolean) Domain lock status
+- `managed_dns` (Boolean) DNS managed by my.host
+- `messages` (List of String) Optional messages regarding the domain status
+- `nameservers` (List of String) Domain nameservers
+- `renewal_date` (String) Renewal date (yyyy-mm-dd)
+- `status` (String) Domain status. `Active`, `Cancelled`, `Incoming transfer`, or `Registration pending validation` when the registration is waiting for mandatory contact validation.
+- `tags` (List of String) Domain tags (same format as `GET /domains/` list items)
+- `whitelabel_ns` (Boolean) Whitelabel nameservers active
+
+<a id="nestedatt--dnssec_ds"></a>
+### Nested Schema for `dnssec_ds`
+
+Read-Only:
+
+- `alg` (Number)
+- `digest` (String)
+- `digest_type` (Number)
+- `keytag` (Number)
+
+
+<a id="nestedatt--dnssec_keys"></a>
+### Nested Schema for `dnssec_keys`
+
+Read-Only:
+
+- `alg` (String)
+- `flags` (String)
+- `pub_key` (String)
+
+
+<a id="nestedatt--forwarder"></a>
+### Nested Schema for `forwarder`
+
+Read-Only:
+
+- `type` (Number) HTTP redirect status
+- `url` (String) Redirect target URL
+
+
+<a id="nestedatt--handles"></a>
+### Nested Schema for `handles`
+
+Read-Only:
+
+- `admin` (Attributes) (see [below for nested schema](#nestedatt--handles--admin))
+- `owner` (Attributes) (see [below for nested schema](#nestedatt--handles--owner))
+- `reseller` (Attributes) (see [below for nested schema](#nestedatt--handles--reseller))
+- `tech` (Attributes) (see [below for nested schema](#nestedatt--handles--tech))
+
+<a id="nestedatt--handles--admin"></a>
+### Nested Schema for `handles.admin`
+
+Read-Only:
+
+- `handle_id` (Number)
+- `name` (String)
+- `type` (String)
+
+
+<a id="nestedatt--handles--owner"></a>
+### Nested Schema for `handles.owner`
+
+Read-Only:
+
+- `handle_id` (Number)
+- `name` (String)
+- `type` (String)
+
+
+<a id="nestedatt--handles--reseller"></a>
+### Nested Schema for `handles.reseller`
+
+Read-Only:
+
+- `handle_id` (Number)
+- `name` (String)
+- `type` (String)
+
+
+<a id="nestedatt--handles--tech"></a>
+### Nested Schema for `handles.tech`
+
+Read-Only:
+
+- `handle_id` (Number)
+- `name` (String)
+- `type` (String)

@@ -36,7 +36,8 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       # Rebuilds the spec from the saved copies (no request to my.host), the
-      # API client and the docs, and fails when they differ from the commit.
+      # resources and data sources, and the docs, and fails when they differ
+      # from the commit.
       - run: mise run generate
       - run: |
           if [ -n "$(git status --porcelain)" ]; then

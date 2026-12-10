@@ -1,23 +1,22 @@
-// Package mijnhost wraps the generated API client with what every call needs:
-// the token, a User-Agent, waiting on the rate limit, readable errors and one
-// write at a time per domain.
+// Package mijnhost is the client for the my.host API. It adds what every
+// call needs: the token, a User-Agent, waiting on the rate limit, readable
+// errors, one write at a time per collection and one read of a list for
+// everything that needs it.
 package mijnhost
 
 import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math/rand/v2"
 	"net/http"
 	"net/url"
 	"strconv"
-	"strings"
 	"sync"
 	"time"
-
-	"github.com/desyncdotdev/terraform-provider-mijnhost/internal/apiclient"
 )
 
 // DefaultBaseURL is the address of the my.host API.
@@ -25,14 +24,13 @@ const DefaultBaseURL = "https://mijn.host/api/v2"
 
 // Client is safe for use by many resources at once.
 type Client struct {
-	API *apiclient.ClientWithResponses
-
 	http    *http.Client
 	baseURL string
-	prepare func(*http.Request)
+	token   string
+	agent   string
 
-	locks sync.Map // domain -> *sync.Mutex
-	zones sync.Map // domain -> *zone
+	locks sync.Map // key -> *sync.Mutex
+	lists sync.Map // address -> *list
 }
 
 // Config holds what New needs.
@@ -52,63 +50,137 @@ func New(cfg Config) (*Client, error) {
 	if cfg.BaseURL == "" {
 		cfg.BaseURL = DefaultBaseURL
 	}
+	if _, err := url.Parse(cfg.BaseURL); err != nil {
+		return nil, err
+	}
 	base := cfg.HTTPClient
 	if base == nil {
 		base = &http.Client{Timeout: 2 * time.Minute}
 	}
-	hc := &http.Client{
-		Timeout:   base.Timeout,
-		Transport: &retryTransport{next: transportOf(base), max: cfg.MaxRetries},
-	}
-	prepare := func(req *http.Request) {
-		req.Header.Set("Authorization", "Bearer "+cfg.Token)
-		req.Header.Set("Accept", "application/json")
-		if cfg.UserAgent != "" {
-			req.Header.Set("User-Agent", cfg.UserAgent)
-		}
-	}
-	api, err := apiclient.NewClientWithResponses(cfg.BaseURL,
-		apiclient.WithHTTPClient(hc),
-		apiclient.WithRequestEditorFn(func(_ context.Context, req *http.Request) error {
-			prepare(req)
-			return nil
-		}),
-	)
-	if err != nil {
-		return nil, err
-	}
-	return &Client{API: api, http: hc, baseURL: strings.TrimRight(cfg.BaseURL, "/"), prepare: prepare}, nil
+	return &Client{
+		http: &http.Client{
+			Timeout:   base.Timeout,
+			Transport: &retryTransport{next: transportOf(base), max: cfg.MaxRetries},
+		},
+		baseURL: trimSlash(cfg.BaseURL),
+		token:   cfg.Token,
+		agent:   cfg.UserAgent,
+	}, nil
 }
 
-// Get reads a path of the API, such as /domains/contacts/12, and returns the
-// answer, which is JSON. The generated data sources use it: they know the
-// path and the fields of the answer from the API description.
-func (c *Client) Get(ctx context.Context, path string, query url.Values) ([]byte, error) {
+func trimSlash(s string) string {
+	for len(s) > 0 && s[len(s)-1] == '/' {
+		s = s[:len(s)-1]
+	}
+	return s
+}
+
+// Do sends a request to a path of the API, such as /domains/contacts/12,
+// and returns the answer, which is JSON or empty. body is sent as JSON; nil
+// sends none. The provider knows the paths and the fields from the API
+// description.
+func (c *Client) Do(ctx context.Context, method, path string, query url.Values, body any) ([]byte, error) {
 	u := c.baseURL + path
 	if len(query) > 0 {
 		u += "?" + query.Encode()
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+	var in io.Reader
+	if body != nil {
+		b, err := json.Marshal(body)
+		if err != nil {
+			return nil, err
+		}
+		in = bytes.NewReader(b)
+	}
+	req, err := http.NewRequestWithContext(ctx, method, u, in)
 	if err != nil {
 		return nil, err
 	}
-	c.prepare(req)
+	req.Header.Set("Authorization", "Bearer "+c.token)
+	req.Header.Set("Accept", "application/json")
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	if c.agent != "" {
+		req.Header.Set("User-Agent", c.agent)
+	}
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, err
 	}
-	body, err := io.ReadAll(resp.Body)
+	out, err := io.ReadAll(resp.Body)
 	_ = resp.Body.Close()
 	if err != nil {
 		return nil, err
 	}
-	if err := Check(resp, body); err != nil {
+	if err := Check(resp, out); err != nil {
 		return nil, err
 	}
-	if !json.Valid(body) {
-		return nil, errUnreadable(resp.Header.Get("Content-Type"))
+	if len(bytes.TrimSpace(out)) > 0 && !json.Valid(out) {
+		return nil, errors.New("my.host API: the answer could not be read (content type " + resp.Header.Get("Content-Type") + "); try again later")
 	}
+	return out, nil
+}
+
+// Get reads a path of the API.
+func (c *Client) Get(ctx context.Context, path string, query url.Values) ([]byte, error) {
+	return c.Do(ctx, http.MethodGet, path, query, nil)
+}
+
+// listTime is how long the answer of List is reused. A plan reads every
+// DNS record of a domain at about the same moment; with this that is one
+// request per domain instead of one per record.
+const listTime = 30 * time.Second
+
+type list struct {
+	mu   sync.Mutex
+	body []byte
+	at   time.Time
+}
+
+// List reads a path like Get, and reuses the answer for a short time. It is
+// for a list that many resources each look up one thing in. Every write
+// through Lock makes the next List ask the API again.
+func (c *Client) List(ctx context.Context, path string) ([]byte, error) {
+	v, _ := c.lists.LoadOrStore(path, &list{})
+	l := v.(*list)
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.body != nil && time.Since(l.at) < listTime {
+		return l.body, nil
+	}
+	body, err := c.Get(ctx, path, nil)
+	if err != nil {
+		return nil, err
+	}
+	l.body, l.at = body, time.Now()
 	return body, nil
+}
+
+// Forget drops the saved answer of List for path, so the next read asks
+// the API.
+func (c *Client) Forget(path string) {
+	if v, ok := c.lists.Load(path); ok {
+		l := v.(*list)
+		l.mu.Lock()
+		l.body = nil
+		l.mu.Unlock()
+	}
+}
+
+// Lock makes the writes to one collection, such as the DNS records of a
+// domain, run one after another: two changes at once could overwrite each
+// other. It also drops the saved answer of List for the path, now and when
+// the returned function is called to unlock.
+func (c *Client) Lock(path string) func() {
+	m, _ := c.locks.LoadOrStore(path, &sync.Mutex{})
+	mu := m.(*sync.Mutex)
+	mu.Lock()
+	c.Forget(path)
+	return func() {
+		c.Forget(path)
+		mu.Unlock()
+	}
 }
 
 func transportOf(c *http.Client) http.RoundTripper {
@@ -116,16 +188,6 @@ func transportOf(c *http.Client) http.RoundTripper {
 		return c.Transport
 	}
 	return http.DefaultTransport
-}
-
-// LockDomain makes writes to one domain run one after another. The DNS
-// endpoints change one record set at a time, and two changes at once could
-// overwrite each other. Call the returned function to unlock.
-func (c *Client) LockDomain(domain string) func() {
-	m, _ := c.locks.LoadOrStore(strings.ToLower(domain), &sync.Mutex{})
-	mu := m.(*sync.Mutex)
-	mu.Lock()
-	return mu.Unlock
 }
 
 // Error is an answer from the API that is not 200.
@@ -149,10 +211,9 @@ func IsNotFound(err error) bool {
 	return ok && e.Status == http.StatusNotFound
 }
 
-// Check turns a response into an error unless it is 200. Pass the generated
-// response's HTTPResponse and Body.
+// Check turns a response into an error unless it says the request worked.
 func Check(resp *http.Response, body []byte) error {
-	if resp.StatusCode == http.StatusOK {
+	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 		return nil
 	}
 	e := &Error{Status: resp.StatusCode, RequestID: resp.Header.Get("X-Request-Id")}

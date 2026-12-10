@@ -139,10 +139,14 @@ func nodeType(n *catalog.Node) attr.Type {
 	return types.StringType
 }
 
+// fieldTypes leaves out the fields with one fixed value: they are sent, and
+// are no attribute.
 func fieldTypes(fields []catalog.Field) map[string]attr.Type {
 	out := map[string]attr.Type{}
 	for _, f := range fields {
-		out[f.Name] = nodeType(&f.Node)
+		if f.Const == nil {
+			out[f.Name] = nodeType(&f.Node)
+		}
 	}
 	return out
 }
@@ -421,7 +425,9 @@ func (c *converter) value(n *catalog.Node, v any, where string) attr.Value {
 		}
 		fields := map[string]attr.Value{}
 		for _, f := range n.Fields {
-			fields[f.Name] = c.value(&f.Node, m[f.Key], join(where, f.Key))
+			if f.Const == nil {
+				fields[f.Name] = c.value(&f.Node, m[f.Key], join(where, f.Key))
+			}
 		}
 		return types.ObjectValueMust(fieldTypes(n.Fields), fields)
 	}

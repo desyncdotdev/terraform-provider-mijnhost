@@ -1,12 +1,16 @@
-// Command providergen turns spec/mijnhost.json into the catalog of data
-// sources the provider serves, so every GET operation of the API is a data
-// source without hand-written code.
+// Command providergen turns spec/mijnhost.json into the catalog of
+// resources and data sources the provider serves, so the provider follows
+// the API without hand-written code.
 //
 //	go run ./tools/providergen
 //
+// Every GET operation is a data source. Operations that together manage one
+// thing are a resource; resources.go says which ones.
+//
 // It writes three files:
 //
-//   - internal/provider/catalog.gen.json: the data sources and their attributes.
+//   - internal/provider/catalog.gen.json: the resources and data sources
+//     with their attributes.
 //   - spec/coverage.md: what each operation of the API is in the provider.
 //   - spec/feedback.md: where the API description is incomplete or wrong.
 //
@@ -72,13 +76,12 @@ func run(specPath, configPath, out, coverage, feedback string) error {
 
 // config is config.json.
 type config struct {
-	// Handwritten lists the data sources and resources in internal/provider
-	// that are written by hand, each with the operations it calls. A
-	// generated data source with the name of a hand-written one is left out.
-	Handwritten struct {
-		DataSources map[string][]string `json:"data_sources"`
-		Resources   map[string][]string `json:"resources"`
-	} `json:"handwritten"`
+	// Skip lists the paths that are no resource although their operations
+	// look like one, each with the reason.
+	Skip map[string]string `json:"skip"`
+	// Rules gives attributes of resources the rules of
+	// internal/provider/rules.go, by resource and attribute name.
+	Rules map[string]map[string][]string `json:"rules"`
 	// WrongTypes lists fields the API sends with another type than the spec
 	// says. They go into the feedback; the provider reads either type.
 	WrongTypes []wrongType `json:"wrong_types"`
@@ -97,8 +100,8 @@ type operation struct {
 	// dataSource is the name of the generated data source; skipped says why
 	// there is none.
 	dataSource, skipped string
-	// handwritten names the hand-written data sources and resources that call it.
-	handwritten []string
+	// resource is the name of the generated resource that calls it.
+	resource string
 }
 
 // gap is a place where the spec does not say what the API sends.
@@ -117,11 +120,11 @@ type result struct {
 var methods = []string{"get", "post", "put", "patch", "delete"}
 
 func generate(spec map[string]any, cfg config) (*result, error) {
-	g := &generator{spec: spec}
-	res := &result{catalog: catalog.Catalog{DataSources: []catalog.DataSource{}}}
+	paths, _ := spec["paths"].(map[string]any)
+	g := &generator{spec: spec, paths: paths, ops: map[string]*operation{}}
+	res := &result{catalog: catalog.Catalog{DataSources: []catalog.DataSource{}, Resources: []catalog.Resource{}}}
 	byID := map[string]*operation{}
 
-	paths, _ := spec["paths"].(map[string]any)
 	type candidate struct {
 		op *operation
 		ds catalog.DataSource
@@ -140,6 +143,7 @@ func generate(spec map[string]any, cfg config) (*result, error) {
 			}
 			res.ops = append(res.ops, op)
 			byID[op.id] = op
+			g.ops[m+" "+p] = op
 
 			g.op = op
 			schema, notJSON := g.answer(raw)
@@ -181,9 +185,6 @@ func generate(spec map[string]any, cfg config) (*result, error) {
 		}
 		seen[c.ds.Name] = c.ds.Path
 
-		if _, hand := cfg.Handwritten.DataSources[c.ds.Name]; hand {
-			continue
-		}
 		settle(&c.ds)
 		c.op.dataSource = c.ds.Name
 		res.catalog.DataSources = append(res.catalog.DataSources, c.ds)
@@ -192,35 +193,37 @@ func generate(spec map[string]any, cfg config) (*result, error) {
 		return res.catalog.DataSources[i].Name < res.catalog.DataSources[j].Name
 	})
 
-	for kind, list := range map[string]map[string][]string{"data source": cfg.Handwritten.DataSources, "resource": cfg.Handwritten.Resources} {
-		for _, name := range sortedKeys(list) {
-			for _, id := range list[name] {
-				op, ok := byID[id]
-				if !ok {
-					return nil, fmt.Errorf("config.json: %s %s uses %s, which is not in the spec", kind, name, id)
-				}
-				op.handwritten = append(op.handwritten, fmt.Sprintf("%s `mijnhost_%s`", kind, name))
-			}
-		}
+	resources, err := g.resources(cfg)
+	if err != nil {
+		return nil, err
 	}
+	res.catalog.Resources = resources
+
 	for _, w := range cfg.WrongTypes {
 		if _, ok := byID[w.Operation]; !ok {
 			return nil, fmt.Errorf("config.json: wrong_types names %s, which is not in the spec", w.Operation)
 		}
 	}
-	for _, op := range res.ops {
-		sort.Strings(op.handwritten)
-	}
 	return res, nil
 }
 
 type generator struct {
-	spec map[string]any
-	op   *operation
-	gaps []gap
+	spec  map[string]any
+	paths map[string]any
+	ops   map[string]*operation // by method and path, as "get /domains"
+	op    *operation
+	gaps  []gap
+	// request is set while a request is read instead of an answer: its
+	// fields can be required, and what it leaves out is no gap.
+	request bool
+	// quiet is set while an answer is read a second time, for a resource.
+	quiet bool
 }
 
 func (g *generator) gap(field, what string) {
+	if g.request || g.quiet {
+		return
+	}
 	g.gaps = append(g.gaps, gap{op: g.op, field: field, what: what})
 }
 
@@ -289,7 +292,11 @@ func (g *generator) attributes(schema map[string]any) (attrs []catalog.Field, fl
 		}
 		return rootFields([]catalog.Field{{Name: snake(keys[0]), Key: keys[0], Node: n}}), ""
 	}
-	return rootFields(g.fields(props, "")), ""
+	rest := map[string]any{}
+	for _, k := range keys {
+		rest[k] = props[k]
+	}
+	return rootFields(g.fields(map[string]any{"properties": rest}, "")), ""
 }
 
 // node turns a JSON schema into the type of a value. key is the name of the
@@ -359,7 +366,7 @@ func (g *generator) node(raw any, key, where string) catalog.Node {
 		n.Type, n.Elem = catalog.List, &elem
 	case "object":
 		if len(props) > 0 {
-			n.Type, n.Fields = catalog.Object, g.fields(props, where)
+			n.Type, n.Fields = catalog.Object, g.fields(s, where)
 			break
 		}
 		if extra, ok := s["additionalProperties"].(map[string]any); ok && len(extra) > 0 {
@@ -380,8 +387,15 @@ func (g *generator) node(raw any, key, where string) catalog.Node {
 	return n
 }
 
-// fields returns the fields of an object, sorted by name.
-func (g *generator) fields(props map[string]any, where string) []catalog.Field {
+// fields returns the fields of an object with this schema, sorted by name.
+func (g *generator) fields(schema map[string]any, where string) []catalog.Field {
+	props, _ := schema["properties"].(map[string]any)
+	required := map[string]bool{}
+	if list, ok := schema["required"].([]any); ok && g.request {
+		for _, k := range list {
+			required[str(k)] = true
+		}
+	}
 	var out []catalog.Field
 	used := map[string]bool{}
 	for _, k := range sortedKeys(props) {
@@ -394,7 +408,12 @@ func (g *generator) fields(props map[string]any, where string) []catalog.Field {
 		if where != "" {
 			w = where + "." + k
 		}
-		out = append(out, catalog.Field{Name: name, Key: k, Node: g.node(props[k], k, w)})
+		f := catalog.Field{Name: name, Key: k, Required: required[k], Node: g.node(props[k], k, w)}
+		// A field of a request that takes one value only is sent as that value.
+		if enum, ok := g.resolve(props[k])["enum"].([]any); ok && len(enum) == 1 && g.request && where != "" {
+			f.Const, f.Required = enum[0], false
+		}
+		out = append(out, f)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
@@ -652,32 +671,35 @@ func sensitive(key string) bool {
 
 func (r *result) coverage() string {
 	var b strings.Builder
-	generated, hand := 0, 0
+	dataSources, resources, none := 0, 0, 0
 	rows := make([]string, 0, len(r.ops))
 	for _, op := range r.ops {
 		var in []string
 		if op.dataSource != "" {
 			in = append(in, fmt.Sprintf("data source `mijnhost_%s`", op.dataSource))
-			generated++
+			dataSources++
 		}
-		for _, h := range op.handwritten {
-			in = append(in, h+" (hand-written)")
-		}
-		if len(op.handwritten) > 0 {
-			hand++
+		if op.resource != "" {
+			in = append(in, fmt.Sprintf("resource `mijnhost_%s`", op.resource))
+			resources++
 		}
 		cell := strings.Join(in, ", ")
 		if cell == "" {
+			none++
 			cell = "—"
-			if op.skipped != "" {
-				cell += " (" + op.skipped + ")"
+		}
+		if op.skipped != "" {
+			cell += " (no resource: " + op.skipped + ")"
+			if op.method == "get" && op.dataSource == "" {
+				cell = "— (" + op.skipped + ")"
 			}
 		}
 		rows = append(rows, fmt.Sprintf("| %s | `%s` | %s |\n", strings.ToUpper(op.method), op.path, cell))
 	}
 	b.WriteString("# Coverage\n\n")
 	b.WriteString("Generated by `tools/providergen` from `spec/mijnhost.json`. Do not edit.\n\n")
-	fmt.Fprintf(&b, "The API has %d operations. %d are a generated data source and %d are used by hand-written code.\n\n", len(r.ops), generated, hand)
+	fmt.Fprintf(&b, "The API has %d operations. %d are a data source, %d are used by a resource and %d are not in the provider.\n\n", len(r.ops), dataSources, resources, none)
+	b.WriteString("An operation that looks like part of a resource but is not one says why. Most of those wait for the API description to say more; see `spec/feedback.md`.\n\n")
 	b.WriteString("| Method | Path | In the provider |\n|---|---|---|\n")
 	for _, row := range rows {
 		b.WriteString(row)

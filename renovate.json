@@ -9,10 +9,10 @@
       "groupName": "Go modules"
     },
     {
-      "description": "The code generators are tools in go.mod, so they are listed as indirect; update them too",
+      "description": "The docs generator is a tool in go.mod, so it is listed as indirect; update it too",
       "matchManagers": ["gomod"],
       "matchDepTypes": ["indirect"],
-      "matchPackageNames": ["github.com/hashicorp/terraform-plugin-docs", "github.com/oapi-codegen/oapi-codegen/v2"],
+      "matchPackageNames": ["github.com/hashicorp/terraform-plugin-docs"],
       "enabled": true
     }
   ]

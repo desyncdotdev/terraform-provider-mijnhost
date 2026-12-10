@@ -9,8 +9,8 @@ import (
 	"testing"
 )
 
-// fakeAPI behaves like the DNS part of the my.host API, closely enough for
-// the provider tests. It follows the descriptions in spec/mijnhost.json.
+// fakeAPI behaves like the domain and DNS part of the my.host API, closely
+// enough for the provider tests. It follows the descriptions in spec/mijnhost.json.
 type fakeAPI struct {
 	mu       sync.Mutex
 	domains  map[string][]fakeRecord // domain -> records
@@ -18,9 +18,6 @@ type fakeAPI struct {
 	calls    []string
 	puts     []map[string]any // bodies of PUT /domains/{domain}
 
-	// failPost makes the POST with this number (1 is the first) answer 500.
-	failPost int
-	posts    int
 	// html makes every GET answer 200 with an HTML page, as a maintenance
 	// page would.
 	html bool
@@ -144,11 +141,6 @@ func (f *fakeAPI) dns(w http.ResponseWriter, r *http.Request, domain string, rec
 
 	switch r.Method {
 	case http.MethodPost:
-		f.posts++
-		if f.posts == f.failPost {
-			reply(w, http.StatusInternalServerError, nil)
-			return
-		}
 		for _, rec := range records {
 			if same(rec) && rec.Value == in.Value {
 				reply(w, http.StatusOK, nil) // "DNS record already exists"

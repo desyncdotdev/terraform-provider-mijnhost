@@ -1,8 +1,9 @@
 name: spec-sync
 
-# Once a day, download the my.host spec. When it changed, update the client,
-# the data sources and the docs and open (or update) one pull request. Its title follows Conventional
-# Commits, so merging it leads to the next release.
+# Once a day, download the my.host spec. When it changed, update the
+# resources, the data sources and the docs and open (or update) one pull
+# request. Its title follows Conventional Commits, so merging it leads to the
+# next release.
 #
 # Polite to my.host: one conditional request for the published spec (answered
 # with 304 when nothing changed) and one for the documentation export.
@@ -34,7 +35,7 @@ jobs:
           cp spec/mijnhost.json "$RUNNER_TEMP/before.json"
           mise run spec
 
-      - name: Update the client, the data sources and the docs
+      - name: Update the resources, the data sources and the docs
         run: go generate ./...
 
       - name: Describe the change
@@ -61,9 +62,9 @@ jobs:
             | sed '/^# API Changelog/d' | cat -s > "$RUNNER_TEMP/changelog.md" || true
 
           if [ "$breaking" = true ]; then
-            title="feat(api): update the my.host API client (has breaking API changes)"
+            title="feat(api): follow the my.host API (has breaking API changes)"
           elif ! oasdiff diff "$RUNNER_TEMP/before.json" spec/mijnhost.json --exclude-elements description,summary,title,examples --fail-on-diff > /dev/null; then
-            title="feat(api): update the my.host API client"
+            title="feat(api): follow the my.host API"
           else
             title="docs(api): update the my.host API descriptions"
           fi
@@ -72,9 +73,8 @@ jobs:
           {
             echo "The daily check found changes in the my.host API spec."
             echo
-            echo "The data sources follow the spec by themselves: see \`spec/coverage.md\` and \`docs/data-sources\` in this pull request for what changed in the provider. A data source or attribute that is gone breaks configurations that use it."
+            echo "The resources and data sources follow the spec by themselves: see \`spec/coverage.md\` and \`docs/\` in this pull request for what changed in the provider. A resource, data source or attribute that is gone breaks configurations that use it."
             echo
-            echo "Before merging, check whether a hand-written resource or data source should use the new or changed fields."
             echo "The [changelog of the API](https://mijn.host/api/doc/doc-374281) explains what changed."
             echo
             if [ "$breaking" = true ]; then
