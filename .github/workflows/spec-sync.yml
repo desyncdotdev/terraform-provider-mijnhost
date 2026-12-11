@@ -71,24 +71,68 @@ jobs:
           fi
           echo "title=$title" >> "$GITHUB_OUTPUT"
 
+          list_docs() {
+            local dir="$1" pat="$2"
+            git status --porcelain -- "$dir" | awk -v d="$dir/" -v pat="$pat" '
+              $0 ~ pat {
+                f = $2
+                sub("^" d, "", f)
+                sub(/\.md$/, "", f)
+                printf "%s`mijnhost_%s`", (n++ ? ", " : ""), f
+              }
+            '
+          }
+          res_added=$(list_docs docs/resources '^(\?\?|A ) ')
+          res_removed=$(list_docs docs/resources '^ ?D ')
+          res_updated=$(list_docs docs/resources '^ ?M ')
+          ds_added=$(list_docs docs/data-sources '^(\?\?|A ) ')
+          ds_removed=$(list_docs docs/data-sources '^ ?D ')
+          ds_updated=$(list_docs docs/data-sources '^ ?M ')
+
           {
-            echo "The daily check found changes in the my.host API spec."
+            echo "The spec sync found changes in the my.host API spec. See the [API changelog](https://mijn.host/api/doc/doc-374281) for upstream details."
             echo
-            echo "The resources and data sources follow the spec by themselves: see \`spec/coverage.md\` and \`docs/\` in this pull request for what changed in the provider. A resource, data source or attribute that is gone breaks configurations that use it."
+            echo "## Provider changes"
             echo
-            echo "The [changelog of the API](https://mijn.host/api/doc/doc-374281) explains what changed."
+            any=false
+            if [ -n "$res_added" ]; then echo "- **Resources added**: $res_added"; any=true; fi
+            if [ -n "$res_removed" ]; then echo "- **Resources removed**: $res_removed"; any=true; fi
+            if [ -n "$res_updated" ]; then echo "- **Resources updated**: $res_updated"; any=true; fi
+            if [ -n "$ds_added" ]; then echo "- **Data sources added**: $ds_added"; any=true; fi
+            if [ -n "$ds_removed" ]; then echo "- **Data sources removed**: $ds_removed"; any=true; fi
+            if [ -n "$ds_updated" ]; then echo "- **Data sources updated**: $ds_updated"; any=true; fi
+            if ! git diff --quiet -- tools/providergen/config.json; then
+              echo "- Pruned stale entries from \`tools/providergen/config.json\`."
+              any=true
+            fi
+            if [ "$any" = false ]; then
+              echo "No changes to provider resources or data sources."
+            fi
             echo
             if [ "$breaking" = true ]; then
-              echo "## Breaking API changes"
+              echo "<details>"
+              echo "<summary>Breaking API changes</summary>"
               echo
               echo '```'
               head -c 20000 "$RUNNER_TEMP/breaking.txt"
               echo '```'
+              if [ "$(wc -c < "$RUNNER_TEMP/breaking.txt")" -gt 20000 ]; then
+                echo
+                echo "_Truncated at 20 KB._"
+              fi
+              echo "</details>"
               echo
             fi
-            echo "## Changes"
+            echo "<details>"
+            echo "<summary>Full API changelog</summary>"
             echo
             head -c 40000 "$RUNNER_TEMP/changelog.md"
+            echo
+            if [ "$(wc -c < "$RUNNER_TEMP/changelog.md")" -gt 40000 ]; then
+              echo
+              echo "_Truncated at 40 KB._"
+            fi
+            echo "</details>"
           } > "$RUNNER_TEMP/body.md"
           cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
 
