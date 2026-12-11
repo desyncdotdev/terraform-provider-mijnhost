@@ -40,6 +40,7 @@ jobs:
 
       - name: Describe the change
         id: change
+        shell: bash
         run: |
           if git diff --quiet -- spec/mijnhost.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
