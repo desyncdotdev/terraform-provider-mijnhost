@@ -24,4 +24,17 @@ Built from the API description: reads `GET /hosting/{id}/ssl`.
 
 ### Read-Only
 
-- `certificates` (List of String) Per domain: domain, active, lets_encrypt, issuer, valid_from, valid_until, hosts
+- `certificates` (Attributes List) Per domain: domain, active, lets_encrypt, issuer, valid_from, valid_until, hosts (see [below for nested schema](#nestedatt--certificates))
+
+<a id="nestedatt--certificates"></a>
+### Nested Schema for `certificates`
+
+Read-Only:
+
+- `active` (Boolean) Whether the domain has a signed certificate in use; false without a certificate or with SSL switched off for the domain
+- `domain` (String) Domain name
+- `hosts` (List of String) Host names the certificate was requested for; empty when unknown
+- `issuer` (String) Issuer of the certificate as the hosting server reports it; null when unknown
+- `lets_encrypt` (Boolean) Whether the active certificate was issued by Let's Encrypt
+- `valid_from` (String) Start of validity (ISO 8601); null when unknown
+- `valid_until` (String) End of validity (ISO 8601); null when unknown

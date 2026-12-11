@@ -24,4 +24,13 @@ Built from the API description: reads `GET /hosting/{id}/cron`.
 
 ### Read-Only
 
-- `cron_jobs` (List of String) id, schedule (five cron fields) and command
+- `cron_jobs` (Attributes List) id, schedule (five cron fields) and command (see [below for nested schema](#nestedatt--cron_jobs))
+
+<a id="nestedatt--cron_jobs"></a>
+### Nested Schema for `cron_jobs`
+
+Read-Only:
+
+- `command` (String) Command that runs
+- `id` (String) Cron job ID: 12 hexadecimal characters derived from the schedule and command, with `-2`, `-3`, … for identical jobs. It changes when the job changes
+- `schedule` (String) The five cron fields: minute, hour, day of month, month and day of week

@@ -36,7 +36,28 @@ Built from the API description: reads `GET /hosting/{id}/php`.
 Read-Only:
 
 - `current` (String) Version in use
-- `extensions` (List of String) name and enabled
-- `options` (List of String) name, value, default, type (bool, list or value), allowed (for a list) and description
+- `extensions` (Attributes List) name and enabled (see [below for nested schema](#nestedatt--php--extensions))
+- `options` (Attributes List) name, value, default, type (bool, list or value), allowed (for a list) and description (see [below for nested schema](#nestedatt--php--options))
 - `version` (String) Version the extensions and options below belong to
 - `versions` (List of String) Versions to choose from
+
+<a id="nestedatt--php--extensions"></a>
+### Nested Schema for `php.extensions`
+
+Read-Only:
+
+- `enabled` (Boolean) Whether the extension is enabled
+- `name` (String) Extension name
+
+
+<a id="nestedatt--php--options"></a>
+### Nested Schema for `php.options`
+
+Read-Only:
+
+- `allowed` (List of String) The values to choose from for type `list`; null for other types
+- `default` (String) Default value: a boolean for an option of type `bool`, otherwise a string
+- `description` (String) Explanation of the option; null when there is none
+- `name` (String) Option name
+- `type` (String) `bool` (on or off), `list` (one of `allowed`) or `value` (free text)
+- `value` (String) Current value: a boolean for an option of type `bool`, otherwise a string ("" when set empty)

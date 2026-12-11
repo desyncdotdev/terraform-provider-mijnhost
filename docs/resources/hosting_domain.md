@@ -29,4 +29,12 @@ Import it with `id/domain`.
 ### Read-Only
 
 - `main` (Boolean) Whether it is the main domain of the account
-- `pointers` (List of String) Pointers and aliases, each with domain and type (alias or pointer)
+- `pointers` (Attributes List) Pointers and aliases, each with domain and type (alias or pointer) (see [below for nested schema](#nestedatt--pointers))
+
+<a id="nestedatt--pointers"></a>
+### Nested Schema for `pointers`
+
+Read-Only:
+
+- `domain` (String) The other domain name
+- `type` (String) `alias` shows the same website under the other name; `pointer` redirects the other name to the domain

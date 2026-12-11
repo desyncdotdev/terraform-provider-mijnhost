@@ -28,16 +28,67 @@ Built from the API description: reads `GET /hosting/{id}/usage/resources`.
 
 ### Read-Only
 
-- `faults_total` (String) The faults over the whole period, per limit JSON text, for `jsondecode`: the API description does not say what is in it.
-- `limits` (String) The limits of the package: cpu_percent (100 = one processor core), memory_mb, entry_processes, processes, io_kb_per_second, iops; null where there is no limit JSON text, for `jsondecode`: the API description does not say what is in it.
+- `faults_total` (Attributes) How often each limit was hit over the whole period (see [below for nested schema](#nestedatt--faults_total))
+- `limits` (Attributes) The limits of the package; null where there is no limit or none was reported in the period (see [below for nested schema](#nestedatt--limits))
 - `samples` (Attributes List) Usage per interval, oldest first; intervals without any activity can be left out (see [below for nested schema](#nestedatt--samples))
+
+<a id="nestedatt--faults_total"></a>
+### Nested Schema for `faults_total`
+
+Read-Only:
+
+- `cpu` (Number) How often the processor limit was hit
+- `entry_processes` (Number) How often the entry processes limit was hit
+- `io` (Number) How often the disk throughput limit was hit
+- `iops` (Number) How often the disk operations limit was hit
+- `memory` (Number) How often the memory limit was hit
+- `processes` (Number) How often the processes limit was hit
+
+
+<a id="nestedatt--limits"></a>
+### Nested Schema for `limits`
+
+Read-Only:
+
+- `cpu_percent` (Number) Processor use in percent; 100 = one processor core limit
+- `entry_processes` (Number) Simultaneous entry processes (requests being handled at once) limit
+- `io_kb_per_second` (Number) Disk throughput in KB per second limit
+- `iops` (Number) Disk operations per second limit
+- `memory_mb` (Number) Memory in MB limit
+- `processes` (Number) Number of processes limit
+
 
 <a id="nestedatt--samples"></a>
 ### Nested Schema for `samples`
 
 Read-Only:
 
-- `faults` (String) How often each limit was hit in the interval: cpu, memory, entry_processes, processes, io, iops JSON text, for `jsondecode`: the API description does not say what is in it.
+- `faults` (Attributes) How often each limit was hit in the interval (see [below for nested schema](#nestedatt--samples--faults))
 - `from` (String) Start of the interval (UTC, ISO 8601)
 - `to` (String) End of the interval
-- `usage` (String) Average use in the interval: cpu_percent, memory_mb, entry_processes, processes, io_kb_per_second, iops JSON text, for `jsondecode`: the API description does not say what is in it.
+- `usage` (Attributes) Average use in the interval; a value is null when it was not reported (see [below for nested schema](#nestedatt--samples--usage))
+
+<a id="nestedatt--samples--faults"></a>
+### Nested Schema for `samples.faults`
+
+Read-Only:
+
+- `cpu` (Number) How often the processor limit was hit
+- `entry_processes` (Number) How often the entry processes limit was hit
+- `io` (Number) How often the disk throughput limit was hit
+- `iops` (Number) How often the disk operations limit was hit
+- `memory` (Number) How often the memory limit was hit
+- `processes` (Number) How often the processes limit was hit
+
+
+<a id="nestedatt--samples--usage"></a>
+### Nested Schema for `samples.usage`
+
+Read-Only:
+
+- `cpu_percent` (Number) Processor use in percent; 100 = one processor core, average
+- `entry_processes` (Number) Simultaneous entry processes (requests being handled at once), average
+- `io_kb_per_second` (Number) Disk throughput in KB per second, average
+- `iops` (Number) Disk operations per second, average
+- `memory_mb` (Number) Memory in MB, average
+- `processes` (Number) Number of processes, average

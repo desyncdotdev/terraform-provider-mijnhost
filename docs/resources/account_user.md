@@ -34,6 +34,7 @@ Import it with `id`.
 ### Read-Only
 
 - `is_main_user` (Boolean)
+- `status` (String) invited until the user accepts the emailed link, then active.
 - `two_factor` (Boolean)
 - `username` (String)
 

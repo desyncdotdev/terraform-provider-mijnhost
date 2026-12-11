@@ -24,4 +24,33 @@ Built from the API description: reads `GET /hosting/{id}/reseller/users`.
 
 ### Read-Only
 
-- `users` (List of String) username, domain, package, suspended, disk ({used_mb, limit_mb}) and resources ({cpu, ram_gb})
+- `users` (Attributes List) username, domain, package, suspended, disk ({used_mb, limit_mb}) and resources ({cpu, ram_gb}) (see [below for nested schema](#nestedatt--users))
+
+<a id="nestedatt--users"></a>
+### Nested Schema for `users`
+
+Read-Only:
+
+- `disk` (Attributes) Disk space of the account (see [below for nested schema](#nestedatt--users--disk))
+- `domain` (String) Main domain of the account; null when not known
+- `package` (String) Reseller package the account is on; null when not known
+- `resources` (Attributes) CPU and memory the account gets (see [below for nested schema](#nestedatt--users--resources))
+- `suspended` (Boolean) Whether the account is suspended
+- `username` (String) User name of the account
+
+<a id="nestedatt--users--disk"></a>
+### Nested Schema for `users.disk`
+
+Read-Only:
+
+- `limit_mb` (Number) Disk space allowed, in MB; null for unlimited
+- `used_mb` (Number) Disk space in use, in MB
+
+
+<a id="nestedatt--users--resources"></a>
+### Nested Schema for `users.resources`
+
+Read-Only:
+
+- `cpu` (Number) CPU cores
+- `ram_gb` (Number) Memory in GB

@@ -24,4 +24,50 @@ Built from the API description: reads `GET /hosting/{id}/reseller/packages`.
 
 ### Read-Only
 
-- `packages` (List of String) name, limits (disk_mb, bandwidth_mb, inodes, domains, subdomains, mailboxes, forwarders, mailing_lists, autoresponders, databases, domain_pointers, ftp_accounts), features and skin
+- `packages` (Attributes List) name, limits (disk_mb, bandwidth_mb, inodes, domains, subdomains, mailboxes, forwarders, mailing_lists, autoresponders, databases, domain_pointers, ftp_accounts), features and skin (see [below for nested schema](#nestedatt--packages))
+
+<a id="nestedatt--packages"></a>
+### Nested Schema for `packages`
+
+Read-Only:
+
+- `features` (Attributes) Features of the package: true when on (see [below for nested schema](#nestedatt--packages--features))
+- `limits` (Attributes) Limits of the package; null is unlimited (see [below for nested schema](#nestedatt--packages--limits))
+- `name` (String) Package name
+- `skin` (String) Skin of the hosting control panel for users on this package; null when not set
+
+<a id="nestedatt--packages--features"></a>
+### Nested Schema for `packages.features`
+
+Read-Only:
+
+- `catchall` (Boolean) Catch-all e-mail address
+- `cgi` (Boolean) CGI scripts
+- `cron` (Boolean) Cron jobs
+- `dns_control` (Boolean) Managing DNS
+- `jail` (Boolean) SSH in a jailed shell
+- `login_keys` (Boolean) Login keys
+- `php` (Boolean) PHP
+- `spam` (Boolean) Spam filter
+- `ssh` (Boolean) SSH access
+- `ssl` (Boolean) SSL
+- `suspend_at_limit` (Boolean) Suspend the account when it passes its bandwidth limit
+
+
+<a id="nestedatt--packages--limits"></a>
+### Nested Schema for `packages.limits`
+
+Read-Only:
+
+- `autoresponders` (Number) Autoresponders; null for unlimited
+- `bandwidth_mb` (Number) Bandwidth per month in MB; null for unlimited
+- `databases` (Number) Databases; null for unlimited
+- `disk_mb` (Number) Disk space in MB; null for unlimited
+- `domain_pointers` (Number) Domain pointers (aliases); null for unlimited
+- `domains` (Number) Domains; null for unlimited
+- `forwarders` (Number) E-mail forwarders; null for unlimited
+- `ftp_accounts` (Number) FTP accounts; null for unlimited
+- `inodes` (Number) Number of files and folders; null for unlimited
+- `mailboxes` (Number) Mailboxes; null for unlimited
+- `mailing_lists` (Number) Mailing lists; null for unlimited
+- `subdomains` (Number) Subdomains; null for unlimited

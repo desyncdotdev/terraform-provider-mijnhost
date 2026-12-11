@@ -28,6 +28,7 @@ Built from the API description: reads `GET /account/users/{id}`.
 - `is_main_user` (Boolean)
 - `lastname` (String)
 - `permissions` (Attributes) Allowed flags; typically a subset of keys below. Additional stored slugs may appear. (see [below for nested schema](#nestedatt--permissions))
+- `status` (String) invited until the user accepts the emailed link, then active.
 - `two_factor` (Boolean)
 - `username` (String)
 

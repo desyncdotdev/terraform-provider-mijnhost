@@ -30,4 +30,13 @@ Built from the API description: reads `GET /hosting/{id}/forwarders`.
 
 ### Read-Only
 
-- `forwarders` (List of String) Forwarders, each with address, domain and destinations
+- `forwarders` (Attributes List) Forwarders, each with address, domain and destinations (see [below for nested schema](#nestedatt--forwarders))
+
+<a id="nestedatt--forwarders"></a>
+### Nested Schema for `forwarders`
+
+Read-Only:
+
+- `address` (String) Forwarder address
+- `destinations` (List of String) Addresses the mail is forwarded to
+- `domain` (String) Domain of the address

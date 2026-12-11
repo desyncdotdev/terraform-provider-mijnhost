@@ -20,8 +20,50 @@ Built from the API description: reads `GET /vps/{id}/vpc`.
 
 ### Required
 
-- `id` (Number) The `id` in `/vps/{id}/vpc`.
+- `id` (Number) VPS ID
 
 ### Read-Only
 
-- `json` (String) The answer of the API as JSON text, for `jsondecode`. The API description does not say what is in it.
+- `attachments` (Attributes List) (see [below for nested schema](#nestedatt--attachments))
+- `subnets` (Attributes List) (see [below for nested schema](#nestedatt--subnets))
+- `vpc` (Attributes) Account VPC, or null (see [below for nested schema](#nestedatt--vpc))
+
+<a id="nestedatt--attachments"></a>
+### Nested Schema for `attachments`
+
+Read-Only:
+
+- `id` (Number) Attachment id
+- `ip` (String) Private IPv4 address on this VPS
+- `subnet_cidr` (String)
+- `subnet_id` (Number)
+- `subnet_name` (String)
+
+
+<a id="nestedatt--subnets"></a>
+### Nested Schema for `subnets`
+
+Read-Only:
+
+- `cidr` (String)
+- `created` (String) Created at (dd-mm-yyyy hh:mm)
+- `dhcp_end` (String)
+- `dhcp_start` (String)
+- `gateway` (String)
+- `id` (Number) Subnet id (use as subnet_id when attaching)
+- `name` (String)
+
+
+<a id="nestedatt--vpc"></a>
+### Nested Schema for `vpc`
+
+Read-Only:
+
+- `cidr` (String) IPv4 CIDR
+- `created` (String) Created at (dd-mm-yyyy hh:mm)
+- `description` (String) Optional description
+- `dns1` (String) Primary DNS
+- `dns2` (String) Secondary DNS
+- `gateway` (String) Gateway IPv4 address
+- `id` (Number) VPC id
+- `name` (String) Display name

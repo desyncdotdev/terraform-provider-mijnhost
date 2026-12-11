@@ -23,8 +23,8 @@ Import it with `id`.
 
 ### Required
 
-- `name` (String) Name for this key Changing this replaces the resource.
-- `public_key` (String) The OpenSSH public key Changing this replaces the resource.
+- `name` (String) Name for this key. Changing this replaces the resource.
+- `public_key` (String) The OpenSSH public key. Changing this replaces the resource.
 
 ### Read-Only
 

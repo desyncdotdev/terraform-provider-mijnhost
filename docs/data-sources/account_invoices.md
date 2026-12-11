@@ -26,8 +26,22 @@ Built from the API description: reads `GET /account/invoices`.
 
 ### Read-Only
 
-- `invoices` (List of String)
+- `invoices` (Attributes List) (see [below for nested schema](#nestedatt--invoices))
 - `pagination` (Attributes) (see [below for nested schema](#nestedatt--pagination))
+
+<a id="nestedatt--invoices"></a>
+### Nested Schema for `invoices`
+
+Read-Only:
+
+- `id` (Number) Internal invoice ID
+- `invoice_date` (String) Invoice date (YYYY-MM-DD)
+- `invoice_nr` (Number) Invoice number, as on the invoice; use it in `GET /account/invoices/{invoice_nr}`
+- `paid` (Boolean) Whether the invoice is paid (`payment_status` is `paid`)
+- `payment_status` (String) `paid`, `pending` (a payment is being processed) or `unpaid`
+- `payment_url` (String) Address where the invoice can be paid; only when `payment_status` is `unpaid`, else null
+- `total_price` (Number) Total amount of the invoice including VAT, in euros
+
 
 <a id="nestedatt--pagination"></a>
 ### Nested Schema for `pagination`

@@ -27,7 +27,7 @@ Built from the API description: reads `GET /domains/availability/{domain}`.
 - `has_trustee_available` (Boolean) Whether the trustee service can be ordered for this extension
 - `is_premium` (Boolean) Whether the domain carries a premium (non-standard) price
 - `premium_price` (Attributes) Premium pricing, only present (non-null) when is_premium is true. All amounts exclude VAT. (see [below for nested schema](#nestedatt--premium_price))
-- `status` (String) Domain availability
+- `status` (String) Domain availability: available, taken, or unavailable
 - `trustee_price` (Attributes) Trustee pricing, only present (non-null) when has_trustee_available is true. Excludes VAT. (see [below for nested schema](#nestedatt--trustee_price))
 
 <a id="nestedatt--premium_price"></a>

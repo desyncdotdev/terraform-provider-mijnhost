@@ -25,4 +25,65 @@ Built from the API description: reads `GET /hosting/{id}/wordpress/{installation
 
 ### Read-Only
 
-- `site` (String) The site as in the list, plus settings, update ({available, version, checked, reason}) and staging_sites. update.checked is false when the app installer could not be asked whether it has an update; available false then does not mean the site is up to date, and reason holds what the app installer said JSON text, for `jsondecode`: the API description does not say what is in it.
+- `site` (Attributes) The site as in the list, plus settings, update and staging_sites (see [below for nested schema](#nestedatt--site))
+
+<a id="nestedatt--site"></a>
+### Nested Schema for `site`
+
+Read-Only:
+
+- `admin_url` (String) Address of the WordPress dashboard; null when the site's address is unknown
+- `admin_username` (String) WordPress administrator set at installation; null when unknown
+- `database` (String) Name of the site's MySQL database; null when unknown
+- `directory` (String) Folder below public_html the site is in; empty when it is at the root of the domain
+- `domain` (String) Domain the site is on
+- `id` (String) Site ID, used as `installation_id` in the other WordPress endpoints
+- `installed_at` (String) When the site was installed; null when unknown
+- `settings` (Attributes) The site's settings (see [below for nested schema](#nestedatt--site--settings))
+- `site_name` (String) Site title; null when unknown
+- `staging_of` (String) For a staging site: the ID of its live site; null for a live site
+- `staging_sites` (Attributes List) The staging sites of this site, as in the list; empty when it has none (see [below for nested schema](#nestedatt--site--staging_sites))
+- `update` (Attributes) Whether a WordPress update is available for the site (see [below for nested schema](#nestedatt--site--update))
+- `url` (String) Address of the site, without a trailing slash; empty when unknown
+- `version` (String) WordPress version; null when unknown
+
+<a id="nestedatt--site--settings"></a>
+### Nested Schema for `site.settings`
+
+Read-Only:
+
+- `auto_update_core` (Boolean) WordPress itself is updated automatically
+- `auto_update_plugins` (Boolean) Plugins are updated automatically
+- `auto_update_themes` (Boolean) Themes are updated automatically
+- `debug` (Boolean) WP_DEBUG is on
+- `search_engine_visible` (Boolean) Search engines may index the site
+- `wp_cron` (Boolean) WP-Cron runs on page views (false when a server cron job runs it)
+
+
+<a id="nestedatt--site--staging_sites"></a>
+### Nested Schema for `site.staging_sites`
+
+Read-Only:
+
+- `admin_url` (String) Address of the WordPress dashboard; null when the site's address is unknown
+- `admin_username` (String) WordPress administrator set at installation; null when unknown
+- `database` (String) Name of the site's MySQL database; null when unknown
+- `directory` (String) Folder below public_html the site is in; empty when it is at the root of the domain
+- `domain` (String) Domain the site is on
+- `id` (String) Site ID, used as `installation_id` in the other WordPress endpoints
+- `installed_at` (String) When the site was installed; null when unknown
+- `site_name` (String) Site title; null when unknown
+- `staging_of` (String) For a staging site: the ID of its live site; null for a live site
+- `url` (String) Address of the site, without a trailing slash; empty when unknown
+- `version` (String) WordPress version; null when unknown
+
+
+<a id="nestedatt--site--update"></a>
+### Nested Schema for `site.update`
+
+Read-Only:
+
+- `available` (Boolean) Whether an update of WordPress is available for this site. When `checked` is false this is false as well, which then does not mean the site is up to date
+- `checked` (Boolean) false when the app installer could not be asked whether it has an update
+- `reason` (String) With `checked` false: what the app installer said; null otherwise
+- `version` (String) The version it would update to; null when unknown or when no update is available

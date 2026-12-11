@@ -46,5 +46,6 @@ Read-Only:
 Read-Only:
 
 - `id` (Number)
+- `status` (String) invited until the user accepts the emailed link, then active.
 - `two_factor` (Boolean)
 - `username` (String)

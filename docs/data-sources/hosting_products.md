@@ -20,13 +20,32 @@ Built from the API description: reads `GET /hosting/products`.
 
 ### Optional
 
-- `type` (String) Only products of this type
+- `type` (String) Only products of this type One of: regular, wordpress, email, website_builder, reseller.
 
 ### Read-Only
 
-- `extra_storage` (String) Extra disk space for a package: product_id, gb_per_unit and price per unit per month JSON text, for `jsondecode`: the API description does not say what is in it.
-- `locations` (List of String) Datacentres: id and country
+- `extra_storage` (Attributes) Extra disk space for a package: product_id, gb_per_unit and price per unit per month; null when it cannot be ordered at the moment (see [below for nested schema](#nestedatt--extra_storage))
+- `locations` (Attributes List) Datacentres: id and country (see [below for nested schema](#nestedatt--locations))
 - `products` (Attributes List) Products (see [below for nested schema](#nestedatt--products))
+
+<a id="nestedatt--extra_storage"></a>
+### Nested Schema for `extra_storage`
+
+Read-Only:
+
+- `gb_per_unit` (Number) GB per unit
+- `price` (Number) Price per unit per month, excluding VAT
+- `product_id` (Number) Product ID of extra disk space
+
+
+<a id="nestedatt--locations"></a>
+### Nested Schema for `locations`
+
+Read-Only:
+
+- `country` (String) Country of the datacentre, in Dutch
+- `id` (String) Datacentre ID, to send as `location`
+
 
 <a id="nestedatt--products"></a>
 ### Nested Schema for `products`

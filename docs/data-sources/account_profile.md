@@ -31,6 +31,6 @@ Built from the API description: reads `GET /account/profile`.
 - `firstname` (String)
 - `house_number` (String)
 - `lastname` (String)
-- `phone` (String)
+- `phone` (String) Phone national number (e.g. '0612345678')
 - `phone_country_code` (String) Phone international dialing code as digits (e.g. '31'); empty when not set
 - `zipcode` (String)

@@ -26,8 +26,17 @@ Built from the API description: reads `GET /hosting/{id}/logs/{domain}`.
 ### Optional
 
 - `lines` (Number) Number of lines, at most 1000
-- `type` (String) Log type
+- `type` (String) Log type One of: error, access.
 
 ### Read-Only
 
-- `log` (String) domain, type and lines (strings, newest first) JSON text, for `jsondecode`: the API description does not say what is in it.
+- `log` (Attributes) The log (see [below for nested schema](#nestedatt--log))
+
+<a id="nestedatt--log"></a>
+### Nested Schema for `log`
+
+Read-Only:
+
+- `domain` (String) Domain
+- `lines` (List of String) Log lines, newest first, at most the number asked for
+- `type` (String) Log type

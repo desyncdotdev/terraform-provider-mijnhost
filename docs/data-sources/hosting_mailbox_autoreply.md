@@ -25,4 +25,16 @@ Built from the API description: reads `GET /hosting/{id}/mailboxes/{address}/aut
 
 ### Read-Only
 
-- `autoreply` (String) enabled, type (always or scheduled), message, cc, starts_on and ends_on JSON text, for `jsondecode`: the API description does not say what is in it.
+- `autoreply` (Attributes) The automatic reply of the mailbox; with no autoreply `enabled` is false and the other fields are null (see [below for nested schema](#nestedatt--autoreply))
+
+<a id="nestedatt--autoreply"></a>
+### Nested Schema for `autoreply`
+
+Read-Only:
+
+- `cc` (String) Address that gets a copy of every message that was answered (only for type `always`); null when none
+- `enabled` (Boolean) Whether the mailbox has an automatic reply
+- `ends_on` (String) Last day, yyyy-mm-dd, for type `scheduled`; null otherwise
+- `message` (String) Reply text; null when there is no autoreply
+- `starts_on` (String) First day, yyyy-mm-dd, for type `scheduled`; null otherwise
+- `type` (String) `always` answers every message; `scheduled` answers only from starts_on to ends_on. Null when there is no autoreply

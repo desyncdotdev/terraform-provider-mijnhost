@@ -24,4 +24,13 @@ Built from the API description: reads `GET /hosting/{id}/databases`.
 
 ### Read-Only
 
-- `databases` (List of String) name, size_mb and users
+- `databases` (Attributes List) name, size_mb and users (see [below for nested schema](#nestedatt--databases))
+
+<a id="nestedatt--databases"></a>
+### Nested Schema for `databases`
+
+Read-Only:
+
+- `name` (String) Full database name, with the account name as prefix
+- `size_mb` (Number) Size of the database in MB, rounded to 2 decimals
+- `users` (List of String) Names of the database users that have access to it, with prefix
