@@ -45,7 +45,7 @@ resource "mijnhost_domain_dns_record" "mail" {
 
 - `domain` (String) The `domain` in `/domains/{domain}/dns`. Changing this replaces the resource.
 - `name` (String) `@` is the domain itself; a label such as `www` and the full name both work. Changing this replaces the resource.
-- `type` (String) Record type: A, AAAA, ALIAS, CAA, CNAME, DS, HTTPS, MX, NS, SRV, SSHFP, SVCB, TLSA, TXT. An ALIAS value must be a hostname that has an A or AAAA record. Only those address types are published. Changing this replaces the resource.
+- `type` (String) Changing this replaces the resource.
 - `value` (String) A hostname in the value of a `CNAME`, `ALIAS`, `NS`, `MX` or `SRV` record ends in a dot.
 
 ### Optional

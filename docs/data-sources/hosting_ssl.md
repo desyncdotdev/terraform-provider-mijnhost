@@ -25,4 +25,18 @@ Built from the API description: reads `GET /hosting/{id}/ssl/{domain}`.
 
 ### Read-Only
 
-- `certificate` (String) domain, active, lets_encrypt, issuer, valid_from, valid_until, hosts and certificate (the public PEM) JSON text, for `jsondecode`: the API description does not say what is in it.
+- `certificate` (Attributes) SSL status of the domain, with the public certificate (see [below for nested schema](#nestedatt--certificate))
+
+<a id="nestedatt--certificate"></a>
+### Nested Schema for `certificate`
+
+Read-Only:
+
+- `active` (Boolean) Whether the domain has a signed certificate in use; false without a certificate or with SSL switched off for the domain
+- `certificate` (String) The certificate and its chain (public PEM); never the private key. Null when there is no certificate
+- `domain` (String) Domain name
+- `hosts` (List of String) Host names the certificate was requested for; empty when unknown
+- `issuer` (String) Issuer of the certificate as the hosting server reports it; null when unknown
+- `lets_encrypt` (Boolean) Whether the active certificate was issued by Let's Encrypt
+- `valid_from` (String) Start of validity (ISO 8601); null when unknown
+- `valid_until` (String) End of validity (ISO 8601); null when unknown

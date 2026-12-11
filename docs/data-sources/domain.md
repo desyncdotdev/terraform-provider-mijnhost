@@ -36,7 +36,7 @@ output "renewal_date" {
 
 - `dnssec_ds` (Attributes List) DNSSEC DS records; populated for DS-only registrars such as Internetstiftelsen (.se/.nu), empty otherwise (see [below for nested schema](#nestedatt--dnssec_ds))
 - `dnssec_enabled` (Number) DNSSEC enabled
-- `dnssec_keys` (Attributes List) DNSSEC keys (see [below for nested schema](#nestedatt--dnssec_keys))
+- `dnssec_keys` (Attributes List) DNSSEC keys (DNSKEY data; empty for DS-only registrars such as Internetstiftelsen) (see [below for nested schema](#nestedatt--dnssec_keys))
 - `forwarder` (Attributes) Single site-wide redirect when the forwarder is enabled and configured; `null` when disabled or not set (see [below for nested schema](#nestedatt--forwarder))
 - `forwarder_blocked_by_hosting` (Boolean) True when regular hosting is active so the URL forwarder cannot be managed via this API
 - `forwarder_enabled` (Boolean) Whether the URL forwarder (DirectAdmin redirect) product is active for this domain
@@ -67,8 +67,8 @@ Read-Only:
 
 Read-Only:
 
-- `alg` (String)
-- `flags` (String)
+- `alg` (Number)
+- `flags` (Number)
 - `pub_key` (String)
 
 

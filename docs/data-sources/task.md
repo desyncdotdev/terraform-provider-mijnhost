@@ -37,7 +37,7 @@ Built from the API description: reads `GET /tasks/{task_id}`.
 
 Read-Only:
 
-- `action` (String) What the task does, such as `wordpress_install`, `ssl_letsencrypt`, `vps_reinstall`, `vps_backup`, `vps_restore`, `supabase_backup`, `supabase_restore` or `supabase_pause`
+- `action` (String) What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`
 - `created_at` (String) When the task was created
 - `error` (String) Why the task failed, once `status` is `failed`
 - `finished_at` (String) When the task ended
@@ -45,7 +45,7 @@ Read-Only:
 - `poll_url` (String) Path of `GET /tasks/{task_id}` for this task
 - `progress` (Number) How far the task is, 0-100, when known
 - `resource` (Attributes) What the task works on (see [below for nested schema](#nestedatt--task--resource))
-- `result` (String) The outcome, once `status` is `done`. Its fields depend on the action, such as `installation_id` and `url` for a WordPress install. JSON text, for `jsondecode`: the API description does not say what is in it.
+- `result` (Attributes) The outcome, once `status` is `done`; null until then, and null as well for an action that reports nothing (the Supabase actions other than `supabase_backup`, `supabase_restore` and `supabase_import`). Its fields depend on the action: `wordpress_install` gives installation_id, url, admin_url and warnings; `wordpress_staging` and `wordpress_clone` installation_id and url; `wordpress_update` installation_id and version; `wordpress_push_to_live` installation_id; `ssl_letsencrypt` domain, hosts and force_https; `backup_restore` backup_id and restored; `app_install_modules` type and app_root; `app_deploy` app_id, deployment_id, url, live and app_url; `vps_reinstall` vps_id and image_id; `vps_backup` vps_id; `vps_restore` vps_id and key; `supabase_backup` backup_id and size_mb; `supabase_restore` backup_id and restored; `supabase_import` tables, users, buckets, files, keys_kept, warnings and backup_id. (see [below for nested schema](#nestedatt--task--result))
 - `started_at` (String) When the task started
 - `status` (String) queued, running, done or failed
 
@@ -56,3 +56,66 @@ Read-Only:
 
 - `id` (Number) Package, VPS or project ID
 - `type` (String) `hosting` (a package from `GET /hosting`), `vps` (from `GET /vps`) or `supabase` (a project from `GET /supabase`)
+
+
+<a id="nestedatt--task--result"></a>
+### Nested Schema for `task.result`
+
+Read-Only:
+
+- `admin_url` (String) Address of the new site's WordPress dashboard (`wordpress_install`)
+- `app_id` (Number) ID of the app (`app_deploy`)
+- `app_root` (String) Folder of the app (`app_install_modules`)
+- `app_url` (String) Address of the app, when the deployment was put live; null otherwise (`app_deploy`)
+- `backup` (Attributes) `vps_backup`: The new backup, as in `GET /vps/{id}/backups`: pass its `key` and `type` to restore or delete it. `null` when the VPS server did not show which backup was made. (see [below for nested schema](#nestedatt--task--result--backup))
+- `backup_id` (String) ID of the backup: the backup restored (`backup_restore`, `supabase_restore`), made (`supabase_backup`), or made of the project before an import (`supabase_import`; empty when none was made) (`backup_restore`, `supabase_backup`, `supabase_restore`, `supabase_import`)
+- `buckets` (Number) Number of Storage buckets imported (`supabase_import`)
+- `deployment_id` (Number) ID of the deployment that was built (`app_deploy`)
+- `domain` (String) Domain the certificate is for (`ssl_letsencrypt`)
+- `files` (Attributes) The Storage files of the import (`supabase_import`) (see [below for nested schema](#nestedatt--task--result--files))
+- `force_https` (Boolean) Whether http:// now redirects to https:// (`ssl_letsencrypt`)
+- `hosts` (List of String) Host names on the certificate (`ssl_letsencrypt`)
+- `image_id` (Number) OS image `id` from `GET /vps/images` the VPS was reinstalled with (`vps_reinstall`)
+- `installation_id` (String) ID of the WordPress site: the new site for an install, staging copy or clone, the updated site for an update, the staging site that was pushed for push to live (`wordpress_install`, `wordpress_staging`, `wordpress_clone`, `wordpress_update`, `wordpress_push_to_live`)
+- `key` (Number) `key` of the backup that was restored (`vps_restore`)
+- `keys_kept` (Boolean) Whether the project kept the API keys of the imported project (`supabase_import`)
+- `live` (Boolean) Whether the deployment was put live on the address of the app (`app_deploy`)
+- `restored` (String) What was restored. For `backup_restore` a string: `paths` (chosen files and folders), `everything` or `items` (chosen parts of the backup). For `supabase_restore` the boolean `true` (`backup_restore`, `supabase_restore`)
+- `size_mb` (Number) Size of the backup in MB (`supabase_backup`)
+- `tables` (Number) Number of tables imported (`supabase_import`)
+- `type` (String) Kind of app the modules were installed for (`app_install_modules`)
+- `url` (String) Address of the new WordPress site; for an app deployment its own test address (`wordpress_install`, `wordpress_staging`, `wordpress_clone`, `app_deploy`)
+- `users` (Number) Number of Auth users imported (`supabase_import`)
+- `version` (String) WordPress version after the update; null when it could not be read (`wordpress_update`)
+- `vps_id` (Number) VPS ID, as in `/vps/{id}` (`vps_reinstall`, `vps_backup`, `vps_restore`)
+- `warnings` (List of String) Problems that did not stop the action, such as a plugin that could not be installed or a part of an import that went wrong; can be empty. At most 50 for an import (`wordpress_install`, `supabase_import`)
+
+<a id="nestedatt--task--result--backup"></a>
+### Nested Schema for `task.result.backup`
+
+Read-Only:
+
+- `date` (String) Backup date (yyyy-mm-dd or yyyy-mm-dd HH:mm)
+- `date_internal` (String) Internal date
+- `key` (Number) Backup key
+- `size` (Number) Size in GB
+- `type` (String) Manual or incremental
+
+
+<a id="nestedatt--task--result--files"></a>
+### Nested Schema for `task.result.files`
+
+Read-Only:
+
+- `bytes` (Number) Bytes copied
+- `copied` (Number) Number of files copied
+- `failed` (Attributes List) Files that could not be copied, at most 50 (see [below for nested schema](#nestedatt--task--result--files--failed))
+
+<a id="nestedatt--task--result--files--failed"></a>
+### Nested Schema for `task.result.files.failed`
+
+Read-Only:
+
+- `bucket` (String) Bucket of the file
+- `error` (String) Why it could not be copied
+- `name` (String) Name of the file

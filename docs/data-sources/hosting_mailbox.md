@@ -25,4 +25,55 @@ Built from the API description: reads `GET /hosting/{id}/mailboxes/{address}`.
 
 ### Read-Only
 
-- `mailbox` (String) The mailbox, as in the list, plus `settings`: username, host, alternative_host (the server, for when mail.domain does not point to the package) and the imap, pop3 and smtp port and security JSON text, for `jsondecode`: the API description does not say what is in it.
+- `mailbox` (Attributes) The mailbox, with the settings for a mail app (see [below for nested schema](#nestedatt--mailbox))
+
+<a id="nestedatt--mailbox"></a>
+### Nested Schema for `mailbox`
+
+Read-Only:
+
+- `address` (String) E-mail address
+- `domain` (String) Domain
+- `quota_mb` (Number) Maximum size in MB, `null` when unlimited
+- `send_limit` (Number) Maximum messages sent per day, `null` for the package default
+- `settings` (Attributes) Server settings for a mail app (see [below for nested schema](#nestedatt--mailbox--settings))
+- `suspended` (Boolean) Whether the mailbox is suspended
+- `usage_mb` (Number) Space in use, in MB
+
+<a id="nestedatt--mailbox--settings"></a>
+### Nested Schema for `mailbox.settings`
+
+Read-Only:
+
+- `alternative_host` (String) Host name of the hosting server, for when mail.<domain> does not point to the package; null when unknown
+- `host` (String) Mail server for IMAP, POP3 and SMTP
+- `imap` (Attributes) IMAP (see [below for nested schema](#nestedatt--mailbox--settings--imap))
+- `pop3` (Attributes) POP3 (see [below for nested schema](#nestedatt--mailbox--settings--pop3))
+- `smtp` (Attributes) SMTP (sending) (see [below for nested schema](#nestedatt--mailbox--settings--smtp))
+- `username` (String) Username: the e-mail address
+
+<a id="nestedatt--mailbox--settings--imap"></a>
+### Nested Schema for `mailbox.settings.imap`
+
+Read-Only:
+
+- `port` (Number) Port
+- `security` (String) Encryption: SSL/TLS from the start
+
+
+<a id="nestedatt--mailbox--settings--pop3"></a>
+### Nested Schema for `mailbox.settings.pop3`
+
+Read-Only:
+
+- `port` (Number) Port
+- `security` (String) Encryption: SSL/TLS from the start
+
+
+<a id="nestedatt--mailbox--settings--smtp"></a>
+### Nested Schema for `mailbox.settings.smtp`
+
+Read-Only:
+
+- `port` (Number) Port
+- `security` (String) Encryption: SSL/TLS from the start

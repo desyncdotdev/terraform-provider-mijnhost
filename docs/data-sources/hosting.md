@@ -31,9 +31,136 @@ Built from the API description: reads `GET /hosting/{id}`.
 
 Read-Only:
 
+- `domain` (String) Main domain, or null
+- `end_date` (String) End date
 - `extra_storage_gb` (Number) Extra storage bought on top of the package
 - `features` (List of String) Features of this package type
+- `id` (Number) Package ID
 - `ips` (List of String) IP addresses of the account
+- `name` (String) Product name
 - `nameservers` (List of String) Nameservers to point domains to
-- `server` (String) Host name, IP address and location of the hosting server JSON text, for `jsondecode`: the API description does not say what is in it.
-- `usage` (String) disk_mb, bandwidth_mb, domains, subdomains, mailboxes, forwarders, databases, ftp_accounts and domain_pointers, each with used, limit and percent JSON text, for `jsondecode`: the API description does not say what is in it.
+- `product_id` (Number) Product ID
+- `server` (Attributes) Host name, IP address and location of the hosting server; null while the package has no server yet (see [below for nested schema](#nestedatt--hosting--server))
+- `start_date` (String) Start date
+- `status` (String) Active, Active, cancelled or Suspended
+- `status_id` (Number) 1 = active, 3 = cancelled (runs until the end date)
+- `suspended` (Boolean) Whether the package is suspended (read-only)
+- `type` (String) regular, wordpress, email, website_builder, reseller or app (App Hosting, see Apps)
+- `usage` (Attributes) disk_mb, bandwidth_mb, domains, subdomains, mailboxes, forwarders, databases, ftp_accounts and domain_pointers, each with used, limit and percent. A reseller package gives the totals over all its users. Null while the package is not set up yet, or when the hosting server did not answer (then `usage_error` says why) (see [below for nested schema](#nestedatt--hosting--usage))
+- `usage_error` (String) Why `usage` is missing: only present when the hosting server did not answer
+- `username` (String) Account name on the hosting server, or null while it is being set up
+
+<a id="nestedatt--hosting--server"></a>
+### Nested Schema for `hosting.server`
+
+Read-Only:
+
+- `hostname` (String) Host name of the hosting server
+- `ip` (String) IP address of the hosting server
+- `location` (String) Datacentre of the hosting server; null when not known
+- `ssh_port` (Number) SSH port of the hosting server
+
+
+<a id="nestedatt--hosting--usage"></a>
+### Nested Schema for `hosting.usage`
+
+Read-Only:
+
+- `bandwidth_mb` (Attributes) Bandwidth this month in MB (see [below for nested schema](#nestedatt--hosting--usage--bandwidth_mb))
+- `databases` (Attributes) Databases (see [below for nested schema](#nestedatt--hosting--usage--databases))
+- `disk_mb` (Attributes) Disk space in MB (see [below for nested schema](#nestedatt--hosting--usage--disk_mb))
+- `domain_pointers` (Attributes) Domain pointers (aliases) (see [below for nested schema](#nestedatt--hosting--usage--domain_pointers))
+- `domains` (Attributes) Domains (see [below for nested schema](#nestedatt--hosting--usage--domains))
+- `forwarders` (Attributes) E-mail forwarders (see [below for nested schema](#nestedatt--hosting--usage--forwarders))
+- `ftp_accounts` (Attributes) FTP accounts (see [below for nested schema](#nestedatt--hosting--usage--ftp_accounts))
+- `mailboxes` (Attributes) Mailboxes (see [below for nested schema](#nestedatt--hosting--usage--mailboxes))
+- `subdomains` (Attributes) Subdomains (see [below for nested schema](#nestedatt--hosting--usage--subdomains))
+
+<a id="nestedatt--hosting--usage--bandwidth_mb"></a>
+### Nested Schema for `hosting.usage.bandwidth_mb`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--databases"></a>
+### Nested Schema for `hosting.usage.databases`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--disk_mb"></a>
+### Nested Schema for `hosting.usage.disk_mb`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--domain_pointers"></a>
+### Nested Schema for `hosting.usage.domain_pointers`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--domains"></a>
+### Nested Schema for `hosting.usage.domains`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--forwarders"></a>
+### Nested Schema for `hosting.usage.forwarders`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--ftp_accounts"></a>
+### Nested Schema for `hosting.usage.ftp_accounts`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--mailboxes"></a>
+### Nested Schema for `hosting.usage.mailboxes`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals
+
+
+<a id="nestedatt--hosting--usage--subdomains"></a>
+### Nested Schema for `hosting.usage.subdomains`
+
+Read-Only:
+
+- `limit` (Number) Allowed; null for unlimited
+- `percent` (Number) Percentage of the limit in use, 0-100; null when the limit is unlimited or 0
+- `used` (Number) In use, rounded to 2 decimals

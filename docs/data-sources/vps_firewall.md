@@ -20,8 +20,30 @@ Built from the API description: reads `GET /vps/{id}/firewall`.
 
 ### Required
 
-- `id` (Number) The `id` in `/vps/{id}/firewall`.
+- `id` (Number) VPS ID
 
 ### Read-Only
 
-- `json` (String) The answer of the API as JSON text, for `jsondecode`. The API description does not say what is in it.
+- `default_policy` (String) DROP or ACCEPT
+- `enabled` (Boolean) Whether the plan is applied to the VPS
+- `locked` (Attributes) Set while the VPS rejects operations, or null if the VPS is not locked (see [below for nested schema](#nestedatt--locked))
+- `rules` (Attributes List) IPv4 firewall rules (see [below for nested schema](#nestedatt--rules))
+
+<a id="nestedatt--locked"></a>
+### Nested Schema for `locked`
+
+Read-Only:
+
+- `reason` (String)
+
+
+<a id="nestedatt--rules"></a>
+### Nested Schema for `rules`
+
+Read-Only:
+
+- `decision` (String)
+- `direction` (String)
+- `port` (String) ALL, a port, a comma-separated list, or a range (4081:4085)
+- `protocol` (String)
+- `source_ip` (String) IPv4 address or CIDR

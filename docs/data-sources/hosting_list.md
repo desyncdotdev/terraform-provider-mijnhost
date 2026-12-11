@@ -23,7 +23,7 @@ Built from the API description: reads `GET /hosting`.
 - `domain` (String) Only packages that host this domain.
 - `limit` (Number) Results per page (1-100)
 - `page` (Number) Page number
-- `type` (String) Only packages of this type.
+- `type` (String) Only packages of this type. One of: regular, wordpress, email, website_builder, reseller, app.
 
 ### Read-Only
 

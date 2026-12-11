@@ -28,11 +28,21 @@ Built from the API description: reads `GET /vps/{id}/stats`.
 
 ### Read-Only
 
-- `latest` (String) Newest measurement: time, cpu, ram JSON text, for `jsondecode`: the API description does not say what is in it.
+- `latest` (Attributes) Newest measurement of the month (the last entry of `samples`), with only its time, CPU and RAM; null when there are no samples (see [below for nested schema](#nestedatt--latest))
 - `next_month` (String) Next month (YYYY-MM), or null when this is the current month
 - `previous_month` (String) Previous month (YYYY-MM)
 - `samples` (Attributes List) Measurements, oldest first (see [below for nested schema](#nestedatt--samples))
 - `units` (Attributes) (see [below for nested schema](#nestedatt--units))
+
+<a id="nestedatt--latest"></a>
+### Nested Schema for `latest`
+
+Read-Only:
+
+- `cpu` (Number) CPU use (%)
+- `ram` (Number) RAM in use (MB)
+- `time` (String) Time of the measurement (ISO 8601)
+
 
 <a id="nestedatt--samples"></a>
 ### Nested Schema for `samples`

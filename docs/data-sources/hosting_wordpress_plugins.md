@@ -25,4 +25,15 @@ Built from the API description: reads `GET /hosting/{id}/wordpress/{installation
 
 ### Read-Only
 
-- `plugins` (List of String) slug, name, version, author and active
+- `plugins` (Attributes List) slug, name, version, author and active (see [below for nested schema](#nestedatt--plugins))
+
+<a id="nestedatt--plugins"></a>
+### Nested Schema for `plugins`
+
+Read-Only:
+
+- `active` (Boolean) Whether the plugin is active
+- `author` (String) Author; null when unknown
+- `name` (String) Name of the plugin
+- `slug` (String) The plugin's slug, as on wordpress.org; use it in the URL to change or delete it
+- `version` (String) Installed version; null when unknown

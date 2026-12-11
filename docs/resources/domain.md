@@ -51,16 +51,16 @@ resource "mijnhost_domain" "other" {
 - `dnssec` (Attributes) Set or clear DNSSEC keys at the registry (`enabled`: false turns DNSSEC off). (see [below for nested schema](#nestedatt--dnssec))
 - `forwarder` (Attributes) URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`. (see [below for nested schema](#nestedatt--forwarder))
 - `is_locked` (Boolean) Set domain lock status (if supported for TLD)
-- `nameserver` (String) Set nameserver profile (use alias). To set nameservers back to my.host use global profile `default-myhost`, `default-mijnhost` or `default-webhost-company` for resellers
+- `nameserver` (String) Set nameserver profile (use alias). To set nameservers back to my.host use global profile `default-myhost`, `default-mijnhost` or `default-webhost-company` for resellers. Mutually exclusive with `nameservers`.
 - `nameservers` (List of String) Delegate the domain to this exact nameserver list. Each entry is a hostname string (e.g. `ns1.example.com`) or an object with `hostname` and optional `ipv4`/`ipv6` glue (glue is only used for in-bailiwick hosts, e.g. `ns1.example.nl` for `example.nl`). Our own `nsX.my.host`/`nsX.mijn.host`/`nsX.webhost.company` hostnames are rejected here; use the `default-myhost`, `default-mijnhost` or `default-webhost-company` profile via `nameserver` instead. Mutually exclusive with `nameserver`. The order makes no difference. Capitals and a dot at the end make no difference.
 - `profile` (Attributes) Optional nested profile object (see [below for nested schema](#nestedatt--profile))
-- `tags` (List of String) When the `tags` key is present, replaces the full tag set for the domain (`[]` clears all). Omit the key to leave tags unchanged. Normalized like the control panel: lowercase; allowed characters are letters, digits, `.`, `-`, `_`.
+- `tags` (List of String) When the `tags` key is present, replaces the full tag set for the domain (`[]` clears all). Omit the key to leave tags unchanged. Normalized like the control panel: lowercase; allowed characters are letters, digits, `.`, `-`, `_`. A tag longer than 20 characters after that normalization is rejected.
 
 ### Read-Only
 
 - `dnssec_ds` (Attributes List) DNSSEC DS records; populated for DS-only registrars such as Internetstiftelsen (.se/.nu), empty otherwise (see [below for nested schema](#nestedatt--dnssec_ds))
 - `dnssec_enabled` (Number) DNSSEC enabled
-- `dnssec_keys` (Attributes List) DNSSEC keys (see [below for nested schema](#nestedatt--dnssec_keys))
+- `dnssec_keys` (Attributes List) DNSSEC keys (DNSKEY data; empty for DS-only registrars such as Internetstiftelsen) (see [below for nested schema](#nestedatt--dnssec_keys))
 - `forwarder_blocked_by_hosting` (Boolean) True when regular hosting is active so the URL forwarder cannot be managed via this API
 - `forwarder_enabled` (Boolean) Whether the URL forwarder (DirectAdmin redirect) product is active for this domain
 - `handles` (Attributes) Domain profile handles (see [below for nested schema](#nestedatt--handles))
@@ -123,8 +123,8 @@ Read-Only:
 
 Read-Only:
 
-- `alg` (String)
-- `flags` (String)
+- `alg` (Number)
+- `flags` (Number)
 - `pub_key` (String)
 
 

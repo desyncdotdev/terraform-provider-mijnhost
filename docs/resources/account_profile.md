@@ -26,11 +26,11 @@ Import it with ``.
 - `address` (String)
 - `city` (String)
 - `country_code` (String)
-- `email` (String) Usually current email from GET; if changed, verification is sent. Must be unique among active customers.
+- `email` (String) Usually the current email from GET. A new address must not already be an active account or a sign-in, including an extra user. Only the main user can change it. Opening the confirmation link does not change the address by itself: the holder has to be logged in and enter the current password. That confirmation renames the sign-in as well, including when that login is used by another customer, and the previous address is notified.
 - `firstname` (String)
 - `house_number` (String)
 - `lastname` (String)
-- `phone` (String)
+- `phone` (String) Required non-empty. National-format number (e.g. '0612345678') when sent with `phone_country_code`, or a full international number (e.g. '+31612345678') when sent alone — the latter is parsed server-side using `country_code` as the region hint.
 - `zipcode` (String)
 
 ### Optional

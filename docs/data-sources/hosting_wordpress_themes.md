@@ -25,4 +25,15 @@ Built from the API description: reads `GET /hosting/{id}/wordpress/{installation
 
 ### Read-Only
 
-- `themes` (List of String) slug, name, version, author and active
+- `themes` (Attributes List) slug, name, version, author and active (see [below for nested schema](#nestedatt--themes))
+
+<a id="nestedatt--themes"></a>
+### Nested Schema for `themes`
+
+Read-Only:
+
+- `active` (Boolean) Whether the theme is active (a site has one active theme)
+- `author` (String) Author; null when unknown
+- `name` (String) Name of the theme
+- `slug` (String) The theme's slug, as on wordpress.org; use it in the URL to change or delete it
+- `version` (String) Installed version; null when unknown

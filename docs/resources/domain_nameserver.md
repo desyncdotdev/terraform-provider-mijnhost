@@ -35,7 +35,7 @@ Import it with `alias`.
 
 Required:
 
-- `hostname` (String) Nameserver hostname
+- `hostname` (String) Nameserver hostname. Our own nameservers (nsX.my.host / nsX.mijn.host / nsX.webhost.company) can't be used.
 - `ipv4` (String) IPv4 address of nameserver
 
 Optional:

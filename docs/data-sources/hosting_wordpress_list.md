@@ -24,4 +24,21 @@ Built from the API description: reads `GET /hosting/{id}/wordpress`.
 
 ### Read-Only
 
-- `sites` (List of String) id, domain, directory, url, admin_url, version, site_name, admin_username, database, installed_at and staging_of (the id of the live site, for a staging site)
+- `sites` (Attributes List) id, domain, directory, url, admin_url, version, site_name, admin_username, database, installed_at and staging_of (the id of the live site, for a staging site) (see [below for nested schema](#nestedatt--sites))
+
+<a id="nestedatt--sites"></a>
+### Nested Schema for `sites`
+
+Read-Only:
+
+- `admin_url` (String) Address of the WordPress dashboard; null when the site's address is unknown
+- `admin_username` (String) WordPress administrator set at installation; null when unknown
+- `database` (String) Name of the site's MySQL database; null when unknown
+- `directory` (String) Folder below public_html the site is in; empty when it is at the root of the domain
+- `domain` (String) Domain the site is on
+- `id` (String) Site ID, used as `installation_id` in the other WordPress endpoints
+- `installed_at` (String) When the site was installed; null when unknown
+- `site_name` (String) Site title; null when unknown
+- `staging_of` (String) For a staging site: the ID of its live site; null for a live site
+- `url` (String) Address of the site, without a trailing slash; empty when unknown
+- `version` (String) WordPress version; null when unknown

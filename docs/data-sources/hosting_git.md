@@ -25,4 +25,21 @@ Built from the API description: reads `GET /hosting/{id}/git/{repository_id}`.
 
 ### Read-Only
 
-- `repository` (String) The repository, as in List Git repositories JSON text, for `jsondecode`: the API description does not say what is in it.
+- `repository` (Attributes) The repository, as in List Git repositories (see [below for nested schema](#nestedatt--repository))
+
+<a id="nestedatt--repository"></a>
+### Nested Schema for `repository`
+
+Read-Only:
+
+- `branches` (List of String) Branches
+- `clone_url` (String) Address to clone from or push to the repository on the hosting server, over SSH
+- `deploy_branch` (String) Branch that is deployed; null when not set
+- `deploy_folder` (String) Folder it is deployed into, from the home directory; null when not set, or when what is set is not a website folder of the domain
+- `domain` (String) Domain it belongs to
+- `id` (String) Repository ID
+- `key_file` (String) Private key file used to reach the remote, from the home directory; null when none
+- `name` (String) Name; null when the hosting server gives none
+- `remote` (String) Address it was cloned from and fetches from; null for a repository that started empty. A password in it is shown as `***`
+- `valid` (Boolean) Whether the repository on the hosting server is in order
+- `webhook_url` (String) Address that fetches and deploys when it is called; treat it as a secret; null when none

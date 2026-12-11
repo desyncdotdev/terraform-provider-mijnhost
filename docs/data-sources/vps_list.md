@@ -20,8 +20,8 @@ Built from the API description: reads `GET /vps`.
 
 ### Optional
 
-- `limit` (Number) Items per page. Default 50, max 100.
-- `page` (Number) Page number (1-based). Default 1.
+- `limit` (Number) Page size. Max 100.
+- `page` (Number) Page (1-based).
 
 ### Read-Only
 
@@ -44,8 +44,8 @@ Read-Only:
 
 Read-Only:
 
-- `billing` (String) monthly: paid per month in advance. hourly: billed afterwards for the hours it existed
-- `end_date` (String) End date of the paid period (yyyy-mm-dd). null for an hourly VPS, which has no period
+- `billing` (String) monthly: paid per month in advance. hourly: billed afterwards for the hours it existed, and removed at once by DELETE /vps/{id}.
+- `end_date` (String) End date of the paid period (yyyy-mm-dd). null for an hourly VPS, which has no period.
 - `id` (Number) VPS ID
 - `name` (String) Hostname
 - `status` (String) Status label

@@ -20,8 +20,79 @@ Built from the API description: reads `GET /vps/products`.
 
 ### Read-Only
 
-- `customizations` (List of String)
-- `ddos_protection` (List of String)
-- `extra_software` (List of String)
-- `products` (List of String)
-- `uplink_speed` (List of String)
+- `customizations` (Attributes List) Slider limits. Values on POST /vps/order are desired totals (at least the package amount, at most max_total). (see [below for nested schema](#nestedatt--customizations))
+- `ddos_protection` (Attributes List) id 0 is none. (see [below for nested schema](#nestedatt--ddos_protection))
+- `extra_software` (Attributes List) Only order ids whose compatible_images include the image slug and whose compatible_product_ids is null or contains product_id. (see [below for nested schema](#nestedatt--extra_software))
+- `products` (Attributes List) Orderable VPS products. Use product_id on POST /vps/order. (see [below for nested schema](#nestedatt--products))
+- `uplink_speed` (Attributes List) id 0 is 1 Gbit. (see [below for nested schema](#nestedatt--uplink_speed))
+
+<a id="nestedatt--customizations"></a>
+### Nested Schema for `customizations`
+
+Read-Only:
+
+- `key` (String) disk, cores, ram, ipv4, snapshots or traffic.
+- `max_total` (Number) Maximum allowed total (not extra).
+- `price` (Number) Price per step, excluding VAT.
+- `price_hourly` (Number) Price per step per hour excluding VAT, on an hourly VPS.
+- `product_id` (Number)
+- `step` (Number)
+- `unit` (String)
+
+
+<a id="nestedatt--ddos_protection"></a>
+### Nested Schema for `ddos_protection`
+
+Read-Only:
+
+- `id` (Number)
+- `name` (String)
+- `price` (Number)
+- `price_hourly` (Number) Price per hour excluding VAT, on an hourly VPS.
+
+
+<a id="nestedatt--extra_software"></a>
+### Nested Schema for `extra_software`
+
+Read-Only:
+
+- `compatible_images` (List of String) Image slugs from GET /vps/images.
+- `compatible_product_ids` (List of Number) Restricts this extra to these VPS product_ids. null means all products.
+- `id` (Number)
+- `name` (String) English product name from products_i18n when available.
+- `price` (Number) Catalogue monthly price excluding VAT (managed).
+- `storage_price` (Number) Price per JetBackup storage quantity.
+- `storage_product_id` (Number) JetBackup extra storage product id (101).
+- `storage_quantities` (List of Number) Allowed jetbackup_storage quantities (x100 GB).
+- `subcategory` (String)
+- `unmanaged_price` (Number) Fixed override for unmanaged VPS only. null otherwise.
+
+
+<a id="nestedatt--products"></a>
+### Nested Schema for `products`
+
+Read-Only:
+
+- `cores` (Number)
+- `disk` (Number) Disk in GB.
+- `ipv4` (Number) Included IPv4 addresses.
+- `managed` (Boolean) Installed and maintained by my.host when true.
+- `name` (String) English product name from products_i18n when available.
+- `offer_price` (Number) Discounted monthly price excluding VAT. null when there is no offer.
+- `price` (Number) Monthly price excluding VAT.
+- `price_hourly` (Number) Price per hour excluding VAT, when ordered with billing hourly. Not on a managed product.
+- `product_id` (Number)
+- `ram` (Number) Memory in GB.
+- `snapshots` (Number)
+- `traffic` (Number) Included traffic in TB. null when unmetered.
+
+
+<a id="nestedatt--uplink_speed"></a>
+### Nested Schema for `uplink_speed`
+
+Read-Only:
+
+- `id` (Number)
+- `name` (String)
+- `price` (Number)
+- `price_hourly` (Number) Price per hour excluding VAT, on an hourly VPS.

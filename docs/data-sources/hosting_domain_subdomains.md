@@ -25,4 +25,12 @@ Built from the API description: reads `GET /hosting/{id}/domains/{domain}/subdom
 
 ### Read-Only
 
-- `subdomains` (List of String) Subdomains, each with name (the part before the domain) and hostname
+- `subdomains` (Attributes List) Subdomains, each with name (the part before the domain) and hostname (see [below for nested schema](#nestedatt--subdomains))
+
+<a id="nestedatt--subdomains"></a>
+### Nested Schema for `subdomains`
+
+Read-Only:
+
+- `hostname` (String) The full host name
+- `name` (String) The part before the domain

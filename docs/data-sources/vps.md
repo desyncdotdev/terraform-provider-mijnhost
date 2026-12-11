@@ -24,8 +24,8 @@ Built from the API description: reads `GET /vps/{id}`.
 
 ### Read-Only
 
-- `billing` (String) monthly: paid per month in advance. hourly: billed afterwards for the hours it existed
-- `end_date` (String) End date of the paid period (yyyy-mm-dd). null for an hourly VPS, which has no period
+- `billing` (String) monthly: paid per month in advance. hourly: billed afterwards for the hours it existed, and removed at once by DELETE /vps/{id}.
+- `end_date` (String) End date of the paid period (yyyy-mm-dd). null for an hourly VPS, which has no period.
 - `locked` (Attributes) Set while the VPS rejects operations, or null if the VPS is not locked (see [below for nested schema](#nestedatt--locked))
 - `name` (String) Hostname
 - `specifications` (Attributes) Network, OS, CPU, memory, diskspace, bandwidth, power_status (see [below for nested schema](#nestedatt--specifications))
@@ -111,6 +111,6 @@ Read-Only:
 Read-Only:
 
 - `actid` (Number) Task ID
-- `action` (String) Task type, e.g. Rebuilding VPS, Backing up VPS
+- `action` (String) What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`
 - `progress` (String)
 - `status_text` (String)

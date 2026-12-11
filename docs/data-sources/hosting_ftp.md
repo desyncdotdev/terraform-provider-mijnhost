@@ -28,4 +28,13 @@ Built from the API description: reads `GET /hosting/{id}/ftp`.
 
 ### Read-Only
 
-- `ftp_accounts` (List of String) login (user@domain), domain and path (relative to the account's home folder)
+- `ftp_accounts` (Attributes List) login (user@domain), domain and path (relative to the account's home folder) (see [below for nested schema](#nestedatt--ftp_accounts))
+
+<a id="nestedatt--ftp_accounts"></a>
+### Nested Schema for `ftp_accounts`
+
+Read-Only:
+
+- `domain` (String) Domain the account belongs to
+- `login` (String) FTP login: user@domain, in lowercase
+- `path` (String) Folder the account can reach, relative to the account's home folder; an empty string for the home folder itself

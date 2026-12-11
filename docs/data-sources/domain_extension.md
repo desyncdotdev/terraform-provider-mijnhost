@@ -33,7 +33,7 @@ Read-Only:
 
 - `extension` (String)
 - `prices` (Attributes) (see [below for nested schema](#nestedatt--extension_details--prices))
-- `requirements` (String) Decoded JSON or null JSON text, for `jsondecode`: the API description does not say what is in it.
+- `requirements` (Attributes) Registry requirements for registering a domain with this extension, or null when none are known. Every key is optional: an extension can leave out a group or a flag, which then does not apply (see [below for nested schema](#nestedatt--extension_details--requirements))
 - `specifications` (Attributes) (see [below for nested schema](#nestedatt--extension_details--specifications))
 
 <a id="nestedatt--extension_details--prices"></a>
@@ -46,6 +46,81 @@ Read-Only:
 - `transfer` (String)
 
 
+<a id="nestedatt--extension_details--requirements"></a>
+### Nested Schema for `extension_details.requirements`
+
+Read-Only:
+
+- `additional_requirements` (Attributes) Other requirements, each `true` when it applies. A flag can be absent, which means it does not apply (see [below for nested schema](#nestedatt--extension_details--requirements--additional_requirements))
+- `individual_requirements` (Attributes) Requirements when the holder is a person (see [below for nested schema](#nestedatt--extension_details--requirements--individual_requirements))
+- `notes` (List of String) Free-text notes about the extension in Dutch
+- `notes_da` (List of String) Free-text notes about the extension in Danish; only for some extensions
+- `notes_en` (List of String) Free-text notes about the extension in English; only for some extensions
+- `notes_nb` (List of String) Free-text notes about the extension in Norwegian (Bokmål); only for some extensions
+- `notes_sv` (List of String) Free-text notes about the extension in Swedish; only for some extensions
+- `organization_requirements` (Attributes) Requirements when the holder is an organisation (see [below for nested schema](#nestedatt--extension_details--requirements--organization_requirements))
+
+<a id="nestedatt--extension_details--requirements--additional_requirements"></a>
+### Nested Schema for `extension_details.requirements.additional_requirements`
+
+Read-Only:
+
+- `birth_date_required` (Boolean) The date of birth of the holder is required
+- `correct_contact_information` (Boolean) Correct contact details are required
+- `correct_telephone_number` (Boolean) A correct telephone number is required
+- `cyrillic_name_requirement` (Boolean) The name must (also) be given in Cyrillic
+- `detailed_address` (Boolean) A detailed address is required
+- `forbidden_domain_check` (Boolean) The registry checks the name against a list of forbidden names
+- `full_name_required` (Boolean) The full name of the holder is required
+- `greek_name_requirement` (Boolean) The name must (also) be given in Greek
+- `mobile_phone_verification` (Boolean) The mobile phone number is verified
+- `official_certification` (Boolean) An official certification is required
+- `registrant_is_adult` (Boolean) The holder must be an adult
+- `registry_policy_accept` (Boolean) The holder must accept the policy of the registry
+- `vat_number` (Boolean) A VAT number is required
+
+
+<a id="nestedatt--extension_details--requirements--individual_requirements"></a>
+### Nested Schema for `extension_details.requirements.individual_requirements`
+
+Read-Only:
+
+- `accepted_local_types` (List of String) Ways in which the local requirement can be met, such as `local_presence`; usually empty
+- `id_requirements` (List of List of String) The identification the holder must give: one of these combinations, each a list of identifiers that are all needed. Empty when none is needed. Identifiers: `personal_id` (ID document number), `passport`, `ssn` (citizen service or social security number), `org_number` (company registration number), `vat_number`, `drivers_license` or `official_certification`
+- `required_flags` (Attributes) What the registry requires of the holder (see [below for nested schema](#nestedatt--extension_details--requirements--individual_requirements--required_flags))
+
+<a id="nestedatt--extension_details--requirements--individual_requirements--required_flags"></a>
+### Nested Schema for `extension_details.requirements.individual_requirements.required_flags`
+
+Read-Only:
+
+- `contact_verification` (Boolean) The contact details of the holder are verified
+- `local_activity` (Boolean) The holder must have activity or a business relationship in that country
+- `local_presence` (Boolean) The holder must be located in the country of the extension (or use a trustee service where offered)
+
+
+
+<a id="nestedatt--extension_details--requirements--organization_requirements"></a>
+### Nested Schema for `extension_details.requirements.organization_requirements`
+
+Read-Only:
+
+- `accepted_local_types` (List of String) Ways in which the local requirement can be met, such as `local_presence`; usually empty
+- `id_requirements` (List of List of String) The identification the holder must give: one of these combinations, each a list of identifiers that are all needed. Empty when none is needed. Identifiers: `personal_id` (ID document number), `passport`, `ssn` (citizen service or social security number), `org_number` (company registration number), `vat_number`, `drivers_license` or `official_certification`
+- `required_flags` (Attributes) What the registry requires of the holder (see [below for nested schema](#nestedatt--extension_details--requirements--organization_requirements--required_flags))
+
+<a id="nestedatt--extension_details--requirements--organization_requirements--required_flags"></a>
+### Nested Schema for `extension_details.requirements.organization_requirements.required_flags`
+
+Read-Only:
+
+- `contact_verification` (Boolean) The contact details of the holder are verified
+- `local_activity` (Boolean) The holder must have activity or a business relationship in that country
+- `local_presence` (Boolean) The holder must be located in the country of the extension (or use a trustee service where offered)
+
+
+
+
 <a id="nestedatt--extension_details--specifications"></a>
 ### Nested Schema for `extension_details.specifications`
 
@@ -54,5 +129,5 @@ Read-Only:
 - `dnssec_allowed` (Boolean)
 - `min_period` (Number)
 - `private_whois_allowed` (Boolean)
-- `transfer_auth_code_required` (Boolean)
+- `transfer_auth_code_required` (Boolean) Whether a transfer needs the transfer (auth) code of the domain
 - `transfer_available` (Boolean)

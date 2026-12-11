@@ -24,4 +24,14 @@ Built from the API description: reads `GET /hosting/{id}/ssh`.
 
 ### Read-Only
 
-- `ssh` (String) enabled, host, port and username JSON text, for `jsondecode`: the API description does not say what is in it.
+- `ssh` (Attributes) SSH access of the package (see [below for nested schema](#nestedatt--ssh))
+
+<a id="nestedatt--ssh"></a>
+### Nested Schema for `ssh`
+
+Read-Only:
+
+- `enabled` (Boolean) Whether the account can log in over SSH
+- `host` (String) Host name to connect to; null when unknown
+- `port` (Number) SSH port
+- `username` (String) Username to log in with
