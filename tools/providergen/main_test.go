@@ -228,7 +228,13 @@ func TestGenerateRejectsUnknownNames(t *testing.T) {
 		t.Fatal(err)
 	}
 	for want, cfg := range map[string]config{
-		"getNothing":        {WrongTypes: []wrongType{{Operation: "getNothing"}}},
+		"getNothing": {WrongTypes: []wrongType{{Operation: "getNothing"}}},
+		"data.count of getThings as string": {
+			WrongTypes: []wrongType{{Operation: "getThings", Field: "data.count", Spec: "string", API: "integer"}},
+		},
+		`data.nothing of getThings as integer, but it has ""`: {
+			WrongTypes: []wrongType{{Operation: "getThings", Field: "data.nothing", Spec: "integer", API: "string"}},
+		},
 		"/nothing":          {Skip: map[string]string{"/nothing": "why"}},
 		"rules for nothing": {Rules: map[string]map[string][]string{"nothing": {"color": {"set"}}}},
 	} {

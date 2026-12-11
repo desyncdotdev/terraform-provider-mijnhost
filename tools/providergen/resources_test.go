@@ -63,6 +63,19 @@ var resourceSpec = `{"paths": {
   "/sites/{id}": {
     "delete": {"operationId": "deleteSitesById", "parameters": ` + idParam + `, "responses": ` + ok + `}
   },
+  "/mailboxes": {
+    "post": {"operationId": "postMailboxes",
+      "requestBody": ` + request(`{"type": "object", "required": ["address", "password"], "properties": {"address": {"type": "string"}, "password": {"type": "string"}}}`) + `,
+      "responses": ` + answer(`{"type": "object", "properties": {"mailbox": {"type": "object", "properties": {"address": {"type": "string"}, "usage_mb": {"type": "integer"}}}}}`) + `}
+  },
+  "/mailboxes/{address}": {
+    "get": {"operationId": "getMailboxesByAddress", "parameters": [{"name": "address", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "responses": ` + answer(`{"type": "object", "properties": {"mailbox": {"type": "object", "properties": {"address": {"type": "string"}, "usage_mb": {"type": "integer"}}}}}`) + `},
+    "put": {"operationId": "putMailboxesByAddress", "parameters": [{"name": "address", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "requestBody": ` + request(`{"type": "object", "properties": {"password": {"type": "string"}}}`) + `,
+      "responses": ` + ok + `},
+    "delete": {"operationId": "deleteMailboxesByAddress", "parameters": [{"name": "address", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": ` + ok + `}
+  },
   "/domains/{domain}": {
     "get": {"operationId": "getDomainsByDomain", "responses": ` + answer(`{"type": "object", "properties": {
       "is_locked": {"type": "boolean"}, "nameservers": {"type": "array", "items": {"type": "string"}}, "status": {"type": "string"},
@@ -191,7 +204,7 @@ func TestResources(t *testing.T) {
 		got[r.Name] = r
 		names = append(names, r.Name)
 	}
-	if want := "app domain domain_dns_record hosting_file_content key project_domain"; strings.Join(names, " ") != want {
+	if want := "app domain domain_dns_record hosting_file_content key mailbox project_domain"; strings.Join(names, " ") != want {
 		t.Fatalf("resources: got %s, want %s", strings.Join(names, " "), want)
 	}
 
@@ -210,6 +223,12 @@ func TestResources(t *testing.T) {
 			"POST /apps | GET /apps/{id} answer=data.app | PUT /apps/{id} | DELETE /apps/{id}",
 			"name:CUR! profile:CU!-first url:R",
 			"id integer data.app.id key=", ""},
+		// The request names the item itself; even when the create answer repeats
+		// the identifier, it stays a required create-only attribute.
+		{"mailbox", catalog.Item,
+			"POST /mailboxes | GET /mailboxes/{address} answer=data.mailbox | PUT /mailboxes/{address} | DELETE /mailboxes/{address}",
+			"address:CR! password:CU! usage_mb:R",
+			"address string  key=", ""},
 		// forwarder is written with a field that is not read, so it is only
 		// written. The DELETE of an item cancels it and is not used.
 		{"domain", catalog.Settings,

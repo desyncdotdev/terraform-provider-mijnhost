@@ -118,8 +118,8 @@ An operation that looks like part of a resource but is not one says why. Most of
 | PUT | `/hosting/{id}/cron/{cron_id}` | — (no resource: the answer of POST /hosting/{id}/cron does not say which item was made) |
 | DELETE | `/hosting/{id}/cron/{cron_id}` | — (no resource: the answer of POST /hosting/{id}/cron does not say which item was made) |
 | GET | `/hosting/{id}/databases` | data source `mijnhost_hosting_databases` |
-| POST | `/hosting/{id}/databases` | — (no resource: GET /hosting/{id}/databases does not describe its items, so one cannot be found in it) |
-| DELETE | `/hosting/{id}/databases/{name}` | — (no resource: GET /hosting/{id}/databases does not describe its items, so one cannot be found in it) |
+| POST | `/hosting/{id}/databases` | — (no resource: the API adds the account name as a prefix to the database name, so the name sent to POST is not the one GET returns and DELETE expects) |
+| DELETE | `/hosting/{id}/databases/{name}` | — (no resource: the API adds the account name as a prefix to the database name, so the name sent to POST is not the one GET returns and DELETE expects) |
 | GET | `/hosting/{id}/databases/{name}/access-hosts` | data source `mijnhost_hosting_database_access_hosts` |
 | POST | `/hosting/{id}/databases/{name}/access-hosts` | — (no resource: GET /hosting/{id}/databases/{name}/access-hosts does not describe its items, so one cannot be found in it) |
 | DELETE | `/hosting/{id}/databases/{name}/access-hosts` | — (no resource: GET /hosting/{id}/databases/{name}/access-hosts does not describe its items, so one cannot be found in it) |
