@@ -200,11 +200,35 @@ func generate(spec map[string]any, cfg config) (*result, error) {
 	res.catalog.Resources = resources
 
 	for _, w := range cfg.WrongTypes {
-		if _, ok := byID[w.Operation]; !ok {
+		op, ok := byID[w.Operation]
+		if !ok {
 			return nil, fmt.Errorf("config.json: wrong_types names %s, which is not in the spec", w.Operation)
+		}
+		raw, _ := g.paths[op.path].(map[string]any)
+		schema, _ := g.answer(raw[op.method].(map[string]any))
+		if got := g.fieldType(schema, w.Field); got != w.Spec {
+			return nil, fmt.Errorf("config.json: wrong_types says the spec has %s of %s as %s, but it has %q", w.Field, w.Operation, w.Spec, got)
 		}
 	}
 	return res, nil
+}
+
+// fieldType returns the type the spec gives a field of an answer, such as
+// data.keys[].alg, or "" when the spec does not have the field.
+func (g *generator) fieldType(schema map[string]any, field string) string {
+	for _, part := range strings.Split(field, ".") {
+		name, list := strings.CutSuffix(part, "[]")
+		props, _ := g.resolve(schema)["properties"].(map[string]any)
+		next, ok := props[name]
+		if !ok {
+			return ""
+		}
+		schema = g.resolve(next)
+		if list {
+			schema = g.resolve(schema["items"])
+		}
+	}
+	return str(schema["type"])
 }
 
 type generator struct {

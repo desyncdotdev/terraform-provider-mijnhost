@@ -152,34 +152,36 @@ func (g *generator) item(p string) (*catalog.Resource, string) {
 		return nil, fmt.Sprintf("%s has no parameter %s", p, idParam)
 	}
 
-	// Which item did the create make? The answer says so, in data or in a
-	// field of data that is named after the item, such as app for /apps.
-	// Otherwise the request names the item itself. A task in the answer is
-	// no item: the item is then made later.
+	// Which item did the create make? When the request names the item itself,
+	// that field stays an attribute even when the answer repeats it. Otherwise
+	// the answer says which item was made, in data or in a field of data named
+	// after the item, such as app for /apps. A task in the answer is no item:
+	// the item is then made later.
 	create := g.requestBody(coll, "post")
 	answer := g.answerData(coll, "post")
 	var made map[string]any
-	if key := g.scalarKey(answer, keys); key != "" {
-		id.Answer, made = []string{"data", key}, answer
-	} else {
-		named := []string{singularize(snake(coll[strings.LastIndex(coll, "/")+1:]))}
-		if _, where := g.unwrap(g.answerData(p, "get")); len(where) == 2 {
-			named = append(named, where[1])
-		}
-		for _, k := range named {
-			inner := g.resolve(props(answer)[k])
-			if key := g.scalarKey(inner, keys); key != "" && made == nil {
-				id.Answer, made = []string{"data", k, key}, inner
-			}
-		}
-	}
-	if id.Answer == nil {
-		if _, named := props(create)[idParam]; !named {
-			return nil, fmt.Sprintf("the answer of POST %s does not say which item was made", coll)
-		}
+	if _, named := props(create)[idParam]; named {
 		// The field of the request that names the item is an attribute.
 		delete(b.paramNames, id.Name)
 		delete(b.paramKeys, id.Param)
+	} else {
+		if key := g.scalarKey(answer, keys); key != "" {
+			id.Answer, made = []string{"data", key}, answer
+		} else {
+			named := []string{singularize(snake(coll[strings.LastIndex(coll, "/")+1:]))}
+			if _, where := g.unwrap(g.answerData(p, "get")); len(where) == 2 {
+				named = append(named, where[1])
+			}
+			for _, k := range named {
+				inner := g.resolve(props(answer)[k])
+				if key := g.scalarKey(inner, keys); key != "" && made == nil {
+					id.Answer, made = []string{"data", k, key}, inner
+				}
+			}
+		}
+		if id.Answer == nil {
+			return nil, fmt.Sprintf("the answer of POST %s does not say which item was made", coll)
+		}
 	}
 
 	read := &catalog.Operation{Method: "GET"}
