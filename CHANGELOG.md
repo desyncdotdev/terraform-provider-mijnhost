@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.2.0...v0.3.0) (2026-12-11)
+
+
+### ✨ Features
+
+* **api:** follow the my.host API (has breaking API changes) ([#13](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/13)) ([eb3e4eb](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/eb3e4eb37a76e431128d2c4921e597d427d1e20d))
+
+
+### 🐛 Bug fixes
+
+* **providergen:** add -prune flag and decouple data source tests ([#12](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/12)) ([9cc3f29](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/9cc3f29bd97375dc01d0df1d0569c251f5211af3))
+* **providergen:** keep request-named item identifiers as attributes ([#10](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/10)) ([0079d88](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/0079d885dab2787eca2575a6d33377887416d3ed))
+
 ## [0.2.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.1.0...v0.2.0) (2026-12-10)
 
 
