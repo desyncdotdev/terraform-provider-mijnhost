@@ -38,14 +38,15 @@ func main() {
 	out := flag.String("out", "internal/provider/catalog.gen.json", "where to write the catalog")
 	coverage := flag.String("coverage", "spec/coverage.md", "where to write the coverage list")
 	feedback := flag.String("feedback", "spec/feedback.md", "where to write the feedback on the spec")
+	prune := flag.Bool("prune", false, "drop entries from config.json that no longer match the spec")
 	flag.Parse()
 
-	if err := run(*specPath, *configPath, *out, *coverage, *feedback); err != nil {
+	if err := run(*specPath, *configPath, *out, *coverage, *feedback, *prune); err != nil {
 		log.Fatal(err)
 	}
 }
 
-func run(specPath, configPath, out, coverage, feedback string) error {
+func run(specPath, configPath, out, coverage, feedback string, prune bool) error {
 	var spec map[string]any
 	if err := readJSON(specPath, &spec); err != nil {
 		return err
@@ -54,24 +55,115 @@ func run(specPath, configPath, out, coverage, feedback string) error {
 	if err := readJSON(configPath, &cfg); err != nil {
 		return err
 	}
+	if prune {
+		var changed bool
+		var err error
+		cfg, changed, err = pruneConfig(spec, cfg)
+		if err != nil {
+			return err
+		}
+		if changed {
+			if err := writeJSON(configPath, cfg); err != nil {
+				return err
+			}
+		}
+	}
 	res, err := generate(spec, cfg)
 	if err != nil {
 		return err
 	}
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	enc.SetIndent("", "  ")
-	if err := enc.Encode(res.catalog); err != nil {
-		return err
-	}
-	if err := os.WriteFile(out, buf.Bytes(), 0o644); err != nil {
+	if err := writeJSON(out, res.catalog); err != nil {
 		return err
 	}
 	if err := os.WriteFile(coverage, []byte(res.coverage()), 0o644); err != nil {
 		return err
 	}
 	return os.WriteFile(feedback, []byte(res.feedback(cfg)), 0o644)
+}
+
+func writeJSON(path string, v any) error {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
+		return err
+	}
+	return os.WriteFile(path, buf.Bytes(), 0o644)
+}
+
+// pruneConfig drops entries from cfg that no longer match spec, returning the
+// pruned config and whether anything changed.
+func pruneConfig(spec map[string]any, cfg config) (config, bool, error) {
+	paths, _ := spec["paths"].(map[string]any)
+	changed := false
+
+	skip := map[string]string{}
+	for p, why := range cfg.Skip {
+		if _, ok := paths[p]; ok {
+			skip[p] = why
+		} else {
+			changed = true
+		}
+	}
+
+	res, err := generate(spec, config{Skip: skip})
+	if err != nil {
+		return cfg, false, err
+	}
+
+	byID := map[string]*operation{}
+	for _, op := range res.ops {
+		byID[op.id] = op
+	}
+	g := &generator{spec: spec, paths: paths}
+	wrong := []wrongType{}
+	for _, w := range cfg.WrongTypes {
+		op, ok := byID[w.Operation]
+		if !ok {
+			changed = true
+			continue
+		}
+		raw, _ := paths[op.path].(map[string]any)
+		schema, _ := g.answer(raw[op.method].(map[string]any))
+		if g.fieldType(schema, w.Field) != w.Spec {
+			changed = true
+			continue
+		}
+		wrong = append(wrong, w)
+	}
+
+	resAttrs := map[string]map[string]bool{}
+	for _, r := range res.catalog.Resources {
+		m := map[string]bool{}
+		for _, a := range r.Attributes {
+			m[a.Name] = true
+		}
+		resAttrs[r.Name] = m
+	}
+	rules := map[string]map[string][]string{}
+	for name, attrRules := range cfg.Rules {
+		have, ok := resAttrs[name]
+		if !ok {
+			changed = true
+			continue
+		}
+		kept := map[string][]string{}
+		for attr, list := range attrRules {
+			if have[attr] {
+				kept[attr] = list
+			} else {
+				changed = true
+			}
+		}
+		if len(kept) > 0 {
+			rules[name] = kept
+		} else {
+			changed = true
+		}
+	}
+
+	return config{Skip: skip, Rules: rules, WrongTypes: wrong}, changed, nil
 }
 
 // config is config.json.

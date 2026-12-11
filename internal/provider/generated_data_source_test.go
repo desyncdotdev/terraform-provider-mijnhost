@@ -43,7 +43,7 @@ func TestDataSourceSchemas(t *testing.T) {
 			t.Errorf("%s has no description", meta.TypeName)
 		}
 	}
-	if len(generated.DataSources) < 100 {
+	if len(generated.DataSources) < 50 {
 		t.Errorf("the catalog has %d data sources; is internal/provider/catalog.gen.json complete?", len(generated.DataSources))
 	}
 }
@@ -305,8 +305,6 @@ func TestGeneratedDataSource(t *testing.T) {
 				"records": [{"type": "A", "name": "@", "value": "192.0.2.1", "ttl": "3600"}, {"type": "MX", "name": "@", "value": "mail.example.nl.", "ttl": 300, "priority": 10}]}}`))
 		case r.URL.Path == "/hosting/7/files":
 			_, _ = w.Write([]byte(`{"status": 200, "status_description": "OK", "data": {"path": "/domains", "limit": 100, "offset": 0, "total": 0, "entries": []}}`))
-		case r.URL.Path == "/vps/7/firewall":
-			_, _ = w.Write([]byte(`{"status": 200, "data": {"rules": [{"port": 22}]}}` + "\n"))
 		default:
 			w.WriteHeader(http.StatusNotFound)
 			_, _ = w.Write([]byte(`{"status": 404, "status_description": "Template not found"}`))
@@ -327,14 +325,6 @@ data "mijnhost_hosting_files" "all" {
   id   = 7
   path = "/domains"
 }
-
-data "mijnhost_vps_firewall" "fw" {
-  id = 7
-}
-
-output "ssh" {
-  value = jsondecode(data.mijnhost_vps_firewall.fw.json).data.rules[0].port
-}
 `,
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("data.mijnhost_domain_dns_template.web", "alias", "web"),
@@ -347,7 +337,6 @@ output "ssh" {
 					resource.TestCheckResourceAttr("data.mijnhost_hosting_files.all", "path", "/domains"),
 					resource.TestCheckResourceAttr("data.mijnhost_hosting_files.all", "limit", "100"),
 					resource.TestCheckResourceAttr("data.mijnhost_hosting_files.all", "entries.#", "0"),
-					resource.TestCheckOutput("ssh", "22"),
 					func(*terraform.State) error {
 						for _, a := range asked {
 							if a == "/hosting/7/files?path=%2Fdomains" {

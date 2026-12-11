@@ -244,6 +244,50 @@ func TestGenerateRejectsUnknownNames(t *testing.T) {
 	}
 }
 
+func TestPruneConfig(t *testing.T) {
+	var spec map[string]any
+	if err := json.Unmarshal([]byte(resourceSpec), &spec); err != nil {
+		t.Fatal(err)
+	}
+	cfg := config{
+		Skip: map[string]string{
+			"/hosting/{id}/redirects": "keep",
+			"/gone":                   "drop",
+		},
+		Rules: map[string]map[string][]string{
+			"domain_dns_record": {"name": {"dns_name:domain"}, "gone_attr": {"set"}},
+			"gone_resource":     {"name": {"set"}},
+		},
+		WrongTypes: []wrongType{
+			{Operation: "getDomainsByDomain", Field: "data.is_locked", Spec: "boolean", API: "integer"},
+			{Operation: "getDomainsByDomain", Field: "data.is_locked", Spec: "string", API: "boolean"},
+			{Operation: "getGone", Field: "data.x", Spec: "string", API: "integer"},
+		},
+	}
+	got, changed, err := pruneConfig(spec, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !changed {
+		t.Fatal("expected changed=true")
+	}
+	if len(got.Skip) != 1 || got.Skip["/hosting/{id}/redirects"] != "keep" {
+		t.Errorf("skip: got %v", got.Skip)
+	}
+	if len(got.Rules) != 1 || len(got.Rules["domain_dns_record"]) != 1 || len(got.Rules["domain_dns_record"]["name"]) != 1 {
+		t.Errorf("rules: got %v", got.Rules)
+	}
+	if len(got.WrongTypes) != 1 || got.WrongTypes[0].Spec != "boolean" {
+		t.Errorf("wrong_types: got %v", got.WrongTypes)
+	}
+	if _, err := generate(spec, got); err != nil {
+		t.Errorf("generate after prune: %v", err)
+	}
+	if _, changedAgain, err := pruneConfig(spec, got); err != nil || changedAgain {
+		t.Errorf("second prune: changed=%v err=%v", changedAgain, err)
+	}
+}
+
 func inputNames(ds catalog.DataSource) string {
 	var out []string
 	for _, in := range ds.Inputs {
