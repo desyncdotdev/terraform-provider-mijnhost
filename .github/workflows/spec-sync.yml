@@ -72,6 +72,8 @@ jobs:
           fi
           echo "title=$title" >> "$GITHUB_OUTPUT"
 
+          # awk -v reads backslash escapes, so the patterns use [?] for a
+          # literal question mark: \? would become a quantifier.
           list_docs() {
             local dir="$1" pat="$2"
             git status --porcelain -- "$dir" | awk -v d="$dir/" -v pat="$pat" '
@@ -83,10 +85,10 @@ jobs:
               }
             '
           }
-          res_added=$(list_docs docs/resources '^(\?\?|A ) ')
+          res_added=$(list_docs docs/resources '^([?][?]|A ) ')
           res_removed=$(list_docs docs/resources '^ ?D ')
           res_updated=$(list_docs docs/resources '^ ?M ')
-          ds_added=$(list_docs docs/data-sources '^(\?\?|A ) ')
+          ds_added=$(list_docs docs/data-sources '^([?][?]|A ) ')
           ds_removed=$(list_docs docs/data-sources '^ ?D ')
           ds_updated=$(list_docs docs/data-sources '^ ?M ')
 
