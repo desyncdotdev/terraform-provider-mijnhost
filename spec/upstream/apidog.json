@@ -17913,7 +17913,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "enum": [
                                 "app_install_modules"
                               ],
@@ -19488,7 +19488,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "enum": [
                                 "backup_restore"
                               ],
@@ -49140,7 +49140,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -51994,7 +51994,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -53605,7 +53605,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -55068,7 +55068,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -55756,7 +55756,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -57197,7 +57197,7 @@
                           "description": "The task, as in `GET /tasks/{task_id}`. Poll its `poll_url` until `status` is `done` or `failed`.",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -58201,7 +58201,7 @@
                           "description": "The task",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -62013,7 +62013,7 @@
                               "type": "integer"
                             },
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "type": "string"
                             },
                             "progress": {
@@ -62527,7 +62527,7 @@
                           "description": "The restore task, as in `GET /tasks/{task_id}`",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -62778,7 +62778,7 @@
                           "description": "The backup task, as in `GET /tasks/{task_id}`",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },
@@ -64396,7 +64396,7 @@
                           "description": "The reinstall task, as in `GET /tasks/{task_id}`",
                           "properties": {
                             "action": {
-                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
+                              "description": "What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`",
                               "example": "vps_reinstall",
                               "type": "string"
                             },

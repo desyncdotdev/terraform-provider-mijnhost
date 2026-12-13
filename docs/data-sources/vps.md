@@ -111,6 +111,6 @@ Read-Only:
 Read-Only:
 
 - `actid` (Number) Task ID
-- `action` (String) What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules` or `app_deploy`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`
+- `action` (String) What the task does: for a hosting package `wordpress_install`, `wordpress_update`, `wordpress_staging`, `wordpress_clone`, `wordpress_push_to_live`, `ssl_letsencrypt`, `backup_restore`, `app_install_modules`, `app_deploy` or `app_promote`; for a VPS `vps_reinstall`, `vps_backup` or `vps_restore`; for a Supabase project an action starting with `supabase_`, such as `supabase_backup`, `supabase_restore`, `supabase_import` or `supabase_pause`
 - `progress` (String)
 - `status_text` (String)
