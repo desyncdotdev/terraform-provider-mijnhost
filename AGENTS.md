@@ -2,7 +2,7 @@
 
 OpenTofu provider for mijn.host (Terraform works too), built on the Terraform Plugin Framework.
 Validate every change with `mise run test` and `mise run lint`. Use Conventional Commits. Never
-edit `CHANGELOG.md` or `.release-please-manifest.json`; release-please owns them.
+edit `CHANGELOG.md` or `.github/.release-please-manifest.json`; release-please owns them.
 
 OpenTofu comes first: write examples and docs with `tofu`, and do not use features that only
 Terraform has, such as actions.
