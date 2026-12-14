@@ -58692,7 +58692,7 @@
                     "type": "integer"
                   },
                   "uplink_speed": {
-                    "description": "Uplink extra product id from GET /vps/products (uplink_speed). 0 or omitted is 1 Gbit.",
+                    "description": "Uplink extra product id from GET /vps/products (uplink_speed). 0 or omitted is the standard 5 Gbit, at no charge.",
                     "type": "integer"
                   }
                 },
@@ -58984,7 +58984,7 @@
                         "uplink_speed": [
                           {
                             "id": 0,
-                            "name": "1 Gbit",
+                            "name": "5 Gbit",
                             "price": 0,
                             "price_hourly": 0
                           }
@@ -59170,7 +59170,7 @@
                           "type": "array"
                         },
                         "uplink_speed": {
-                          "description": "id 0 is 1 Gbit.",
+                          "description": "id 0 is the standard 5 Gbit, at no charge; 10 Gbit is an extra.",
                           "items": {
                             "properties": {
                               "id": {
