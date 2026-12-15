@@ -8977,7 +8977,7 @@
           "name": "uplink_speed",
           "key": "uplink_speed",
           "type": "list",
-          "description": "id 0 is 1 Gbit.",
+          "description": "id 0 is the standard 5 Gbit, at no charge; 10 Gbit is an extra.",
           "elem": {
             "type": "object",
             "fields": [

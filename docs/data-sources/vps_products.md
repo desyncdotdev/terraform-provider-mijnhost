@@ -24,7 +24,7 @@ Built from the API description: reads `GET /vps/products`.
 - `ddos_protection` (Attributes List) id 0 is none. (see [below for nested schema](#nestedatt--ddos_protection))
 - `extra_software` (Attributes List) Only order ids whose compatible_images include the image slug and whose compatible_product_ids is null or contains product_id. (see [below for nested schema](#nestedatt--extra_software))
 - `products` (Attributes List) Orderable VPS products. Use product_id on POST /vps/order. (see [below for nested schema](#nestedatt--products))
-- `uplink_speed` (Attributes List) id 0 is 1 Gbit. (see [below for nested schema](#nestedatt--uplink_speed))
+- `uplink_speed` (Attributes List) id 0 is the standard 5 Gbit, at no charge; 10 Gbit is an extra. (see [below for nested schema](#nestedatt--uplink_speed))
 
 <a id="nestedatt--customizations"></a>
 ### Nested Schema for `customizations`
