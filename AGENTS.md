@@ -1,6 +1,6 @@
 # Agent notes
 
-OpenTofu provider for mijn.host (Terraform works too), built on the Terraform Plugin Framework.
+Terraform and OpenTofu provider for mijn.host, built on the Terraform Plugin Framework.
 Validate every change with `mise run test` and `mise run lint`. Use Conventional Commits. Never
 edit `CHANGELOG.md` or `.github/.release-please-manifest.json`; release-please owns them.
 

@@ -1,6 +1,6 @@
-# OpenTofu provider for mijn.host
+# Terraform and OpenTofu provider for mijn.host
 
-Manage what you have at [mijn.host](https://mijn.host) ([my.host](https://my.host)) with OpenTofu: domains, DNS records, hosting packages, VPS and more. It works with Terraform too.
+Manage what you have at [mijn.host](https://mijn.host) ([my.host](https://my.host)) with Terraform or OpenTofu: domains, DNS records, hosting packages, VPS and more.
 
 ```hcl
 terraform {
@@ -79,7 +79,7 @@ resource "mijnhost_domain_dns_record" "mx" {
 
 `mijnhost_domain` manages the registrar settings of a domain in your account: nameservers, transfer lock, DNSSEC, forwarder and tags. Destroying it only stops managing the domain.
 
-The order and the spelling of `nameservers` make no difference. `dnssec` is sent to the registry as you set it; the provider does not see a change to the key that is made outside OpenTofu.
+The order and the spelling of `nameservers` make no difference. `dnssec` is sent to the registry as you set it; the provider does not see a change to the key that is made outside Terraform or OpenTofu.
 
 ## How it stays up to date
 
