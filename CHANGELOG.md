@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.4.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### ✨ Features
+
+* **api:** follow the my.host API ([#21](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/21)) ([9e8e3d7](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/9e8e3d7c12390c0847c79190a382482355c1a14c))
+
+
+### 📦 Dependencies
+
+* update dependency go to v1.27.5 ([#22](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/22)) ([8d65489](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/8d65489f8064ef6abe7333aa3d0d0e3d68713ff2))
+* update googleapis/release-please-action action to v5.0.1 ([#23](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/23)) ([2cce258](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/2cce25818da4df47118bd2823068497ec1db8781))
+* update jdx/jactionlint action to v2.7.1 ([#14](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/14)) ([e7cdb75](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/e7cdb758ff7b845473e4d0a31c6745dcd762319b))
+* update jdx/mise-action action to v5.6.0 ([#20](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/20)) ([4995afb](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/4995afb481680cc94d0df89d2f2b62acec4a8bc5))
+
+
+### 📖 Documentation
+
+* **api:** update the my.host API descriptions ([#17](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/17)) ([a092713](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/a092713f47f94ebb50fb1e734e545bcef31cd010))
+* **api:** update the my.host API descriptions ([#19](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/19)) ([63a3538](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/63a3538f59ac24ff84dcdd007a2ea2c8168a8cb9))
+
+
+### 🤖 CI
+
+* list only new docs as added in the spec-sync description ([#18](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/18)) ([e92eb6b](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/e92eb6b1f474dba34f49cda85a939484a585ab27))
+
+
+### 🧹 Chores
+
+* move repository config into .github ([#16](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/16)) ([80b91cd](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/80b91cd211f6486f522644777001e0020fc70195))
+
 ## [0.3.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.2.0...v0.3.0) (2026-12-11)
 
 
