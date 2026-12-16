@@ -179,11 +179,21 @@ Read-Only:
 
 ## Import
 
-Import is supported using the following syntax:
+An `import` block works the same in OpenTofu and Terraform 1.5 or later. Run `tofu plan` or `terraform plan` to see what it imports, then `tofu apply` or `terraform apply`:
 
-The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+```terraform
+import {
+  to = mijnhost_domain.example
+  id = "example.nl"
+}
+```
+
+On the command line, use `tofu import` with OpenTofu and `terraform import` with Terraform:
 
 ```shell
-# With Terraform, use "terraform import" instead of "tofu import".
+# OpenTofu
 tofu import mijnhost_domain.example example.nl
+
+# Terraform
+terraform import mijnhost_domain.example example.nl
 ```

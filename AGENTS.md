@@ -1,11 +1,13 @@
 # Agent notes
 
-Terraform and OpenTofu provider for mijn.host, built on the Terraform Plugin Framework.
+OpenTofu and Terraform provider for mijn.host, built on the Terraform Plugin Framework.
 Validate every change with `mise run test` and `mise run lint`. Use Conventional Commits. Never
 edit `CHANGELOG.md` or `.github/.release-please-manifest.json`; release-please owns them.
 
-OpenTofu comes first: write examples and docs with `tofu`, and do not use features that only
-Terraform has, such as actions.
+OpenTofu comes first: name it before Terraform and do not use features that only Terraform has,
+such as actions. Where users run a command, such as `init` or `import`, docs show both `tofu` and
+`terraform`; where one configuration works for both, show it once and say so. The tests run on
+OpenTofu.
 
 ## Private information
 
@@ -27,7 +29,8 @@ issue, check the text for real domains and account details.
 - `spec/upstream/` holds the downloaded copies. Only `mise run spec` and the spec-sync workflow
   change them.
 - Hand-written: `tools/specsync`, `tools/providergen`, `internal/catalog`, `internal/mijnhost`
-  (token, retries, errors, one write at a time) and `internal/provider`.
+  (token, retries, errors, one write at a time), `internal/provider`, and `examples/` and
+  `templates/`, from which `docs/` is built.
 
 ## Everything is generated
 

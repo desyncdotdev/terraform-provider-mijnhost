@@ -270,7 +270,7 @@ func (r *generatedResource) Create(ctx context.Context, req resource.CreateReque
 				return
 			}
 			if found {
-				resp.Diagnostics.AddError("Exists already", fmt.Sprintf("This %s is there already. Import it with: tofu import <address> %s", r.def.Name, r.importID(plan)))
+				resp.Diagnostics.AddError("Exists already", fmt.Sprintf("This %s is there already. Import it with the id %q, in an import block or with \"tofu import\" or \"terraform import\".", r.def.Name, r.importID(plan)))
 				return
 			}
 		}

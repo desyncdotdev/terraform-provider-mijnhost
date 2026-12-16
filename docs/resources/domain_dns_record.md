@@ -54,13 +54,29 @@ resource "mijnhost_domain_dns_record" "mail" {
 
 ## Import
 
-Import is supported using the following syntax:
+An `import` block works the same in OpenTofu and Terraform 1.5 or later. Run `tofu plan` or `terraform plan` to see what it imports, then `tofu apply` or `terraform apply`:
 
-The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+```terraform
+# The id is domain/name/type/value. The value may hold slashes and spaces.
+import {
+  to = mijnhost_domain_dns_record.www
+  id = "example.nl/www/A/192.0.2.10"
+}
+
+import {
+  to = mijnhost_domain_dns_record.mail["10 mail.example.nl."]
+  id = "example.nl/@/MX/10 mail.example.nl."
+}
+```
+
+On the command line, use `tofu import` with OpenTofu and `terraform import` with Terraform:
 
 ```shell
-# With Terraform, use "terraform import" instead of "tofu import".
-# domain/name/type/value. The value may hold slashes and spaces.
+# OpenTofu
 tofu import mijnhost_domain_dns_record.www "example.nl/www/A/192.0.2.10"
 tofu import 'mijnhost_domain_dns_record.mail["10 mail.example.nl."]' "example.nl/@/MX/10 mail.example.nl."
+
+# Terraform
+terraform import mijnhost_domain_dns_record.www "example.nl/www/A/192.0.2.10"
+terraform import 'mijnhost_domain_dns_record.mail["10 mail.example.nl."]' "example.nl/@/MX/10 mail.example.nl."
 ```

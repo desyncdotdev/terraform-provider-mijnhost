@@ -1,6 +1,6 @@
-# Terraform and OpenTofu provider for mijn.host
+# OpenTofu and Terraform provider for mijn.host
 
-Manage what you have at [mijn.host](https://mijn.host) ([my.host](https://my.host)) with Terraform or OpenTofu: domains, DNS records, hosting packages, VPS and more.
+Manage what you have at [mijn.host](https://mijn.host) ([my.host](https://my.host)) with OpenTofu or Terraform: domains, DNS records, hosting packages, VPS and more.
 
 ```hcl
 terraform {
@@ -22,6 +22,25 @@ resource "mijnhost_domain_dns_record" "www" {
 ```
 
 Create a token in the control panel under **My account → API access** and set it as `MIJNHOST_TOKEN`. The provider only needs the scopes for what you manage, such as `domains` with `write` for DNS records.
+
+## OpenTofu and Terraform
+
+The configuration above is the same for both. OpenTofu installs the provider from the [OpenTofu registry](https://search.opentofu.org/provider/desyncdotdev/mijnhost) and Terraform from the [Terraform registry](https://registry.terraform.io/providers/desyncdotdev/mijnhost).
+
+| | OpenTofu | Terraform |
+|---|---|---|
+| Install the provider | `tofu init` | `terraform init` |
+| Show and make the changes | `tofu plan`, `tofu apply` | `terraform plan`, `terraform apply` |
+| Import on the command line | `tofu import <address> <id>` | `terraform import <address> <id>` |
+
+An `import` block works the same in both (Terraform 1.5 or later). The page of each resource in [`docs/`](docs/) gives its id:
+
+```hcl
+import {
+  to = mijnhost_domain_dns_record.www
+  id = "example.nl/www/A/192.0.2.10"
+}
+```
 
 ## What it can do
 
@@ -79,7 +98,7 @@ resource "mijnhost_domain_dns_record" "mx" {
 
 `mijnhost_domain` manages the registrar settings of a domain in your account: nameservers, transfer lock, DNSSEC, forwarder and tags. Destroying it only stops managing the domain.
 
-The order and the spelling of `nameservers` make no difference. `dnssec` is sent to the registry as you set it; the provider does not see a change to the key that is made outside Terraform or OpenTofu.
+The order and the spelling of `nameservers` make no difference. `dnssec` is sent to the registry as you set it; the provider does not see a change to the key that is made outside OpenTofu or Terraform.
 
 ## How it stays up to date
 

@@ -40,7 +40,7 @@ func (p *mijnhostProvider) Metadata(_ context.Context, _ provider.MetadataReques
 
 func (p *mijnhostProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manage what you have at [my.host](https://my.host) (mijn.host): domains, DNS records, hosting packages, VPS and more.",
+		MarkdownDescription: "Manage what you have at [my.host](https://my.host) (mijn.host) with OpenTofu or Terraform: domains, DNS records, hosting packages, VPS and more.",
 		Attributes: map[string]schema.Attribute{
 			"token": schema.StringAttribute{
 				MarkdownDescription: "Personal access token (`mh_pat_...`), created in the control panel under **My account → API access**. Can also be set with the `MIJNHOST_TOKEN` environment variable.",
