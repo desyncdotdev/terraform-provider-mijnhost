@@ -5,7 +5,7 @@ opentofu = "1.13.11"
 terraform = "1.17.3"
 goreleaser = "2.20.5"
 "github:oasdiff/oasdiff" = "1.42.0"
-"aqua:golangci/golangci-lint" = "2.15.0"
+"aqua:golangci/golangci-lint" = "2.16.0"
 
 [env]
 # The tests run on OpenTofu and use the provider address of the OpenTofu registry.
