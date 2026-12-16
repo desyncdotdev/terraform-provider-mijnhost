@@ -9439,22 +9439,95 @@
     },
     {
       "name": "whoami",
-      "description": "Get your IP and customer number.\n\nBuilt from the API description: reads `GET /whoami`.",
+      "description": "Get who you are.\n\nBuilt from the API description: reads `GET /whoami`.",
       "operation_id": "getWhoami",
       "path": "/whoami",
       "flatten": "data",
       "attributes": [
         {
+          "name": "account",
+          "key": "account",
+          "type": "object",
+          "description": "The account. Only with an API key or the scope `account-profile:read`",
+          "fields": [
+            {
+              "name": "name",
+              "key": "name",
+              "type": "string",
+              "description": "The company name, or the name of the person"
+            },
+            {
+              "name": "type",
+              "key": "type",
+              "type": "string",
+              "description": "`company` or `individual`"
+            }
+          ]
+        },
+        {
+          "name": "credential",
+          "key": "credential",
+          "type": "object",
+          "description": "The credential of this request. Only with an API key or the scope `account-profile:read`",
+          "sensitive": true,
+          "fields": [
+            {
+              "name": "app",
+              "key": "app",
+              "type": "string",
+              "description": "With type `app`: the name of the app, as it registered itself; otherwise `null`"
+            },
+            {
+              "name": "type",
+              "key": "type",
+              "type": "string",
+              "description": "`api_key`, a personal access `token`, or an `app` connected with OAuth (such as an AI assistant)"
+            }
+          ]
+        },
+        {
           "name": "customer_id",
           "key": "customer_id",
           "type": "integer",
-          "description": "Customer number (klantnummer) the API key belongs to; matches the number shown on invoices"
+          "description": "Customer number (klantnummer) the credential belongs to; matches the number shown on invoices"
         },
         {
           "name": "ip",
           "key": "ip",
           "type": "string",
           "description": "The IP address the request originates from (IPv4 or IPv6)"
+        },
+        {
+          "name": "user",
+          "key": "user",
+          "type": "object",
+          "description": "The user of the account the credential acts for. An API key made before there were users acts for the main user. Only with an API key or the scope `account-profile:read`",
+          "fields": [
+            {
+              "name": "email",
+              "key": "email",
+              "type": "string",
+              "description": "The e-mail address the user logs in with"
+            },
+            {
+              "name": "id",
+              "key": "id",
+              "type": "integer",
+              "description": "User ID"
+            },
+            {
+              "name": "main_user",
+              "key": "main_user",
+              "type": "boolean",
+              "description": "Whether this is the main user of the account, who may do everything"
+            },
+            {
+              "name": "name",
+              "key": "name",
+              "type": "string",
+              "description": "First and last name; empty when none was given"
+            }
+          ]
         }
       ]
     }

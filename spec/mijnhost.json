@@ -47330,6 +47330,388 @@
         ]
       }
     },
+    "/hosting/{id}/wordpress/{installation_id}/wp-cli": {
+      "post": {
+        "deprecated": false,
+        "description": "Run one WP-CLI command on a WordPress site, as the account of the package, and get its output. Every WP-CLI command can be used, `eval` and `db query` (reading and writing) too. It runs inside the account's CageFS and resource limits, with the account's own PHP settings, as its website does. `wp db export` does not work there, as it needs `exec()`, which that PHP has switched off; the export this endpoint makes itself does work (see below).\n\nThere is no shell: pipes, redirects, `;` and variables do not work, and the command gets no input, so add `--yes` to a command that asks for confirmation; without it the command stops at the question and `status_description` says so. The command runs in the home folder: a relative path, such as of a file to import, is one from there, as in the file endpoints. A command can be at most 100 KB; put longer content in a file first (`post update 12 content.html`). `--path`, `--ssh`, `--http` and aliases cannot be used: the site is the one in the address.\n\nA command that changes the database in bulk (`db reset`, `db clean`, `db drop`, `db import`, `site empty`, `site delete`, `search-replace` without `--dry-run`, and `db query` with SQL that does not only read) first gets an export of the database, in `/wp-cli-backups/` of the home folder; the last 5 per site are kept, and `backup` in the answer names it. Send `\"backup\": false` to skip it. When the export fails, the command does not run.\n\nThe answer is `200` once the command ran, whatever its exit code: `exit_code` 0 means it succeeded, and `errors` has what it wrote to its error output. A command that does not finish within `timeout` seconds is stopped and answers `504` with what it wrote until then; it may have done part of its work.\n\nCode run this way can do everything the account can, as a file of the account can, so this needs the scope `hosting-files:write` as well.\n\nScope: `hosting-wordpress:write` and `hosting-files:write`.",
+        "operationId": "postHostingByIdWordpressByInstallationIdWpCli",
+        "parameters": [
+          {
+            "description": "Package ID",
+            "example": 12345,
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Site ID",
+            "example": "26_12345",
+            "in": "path",
+            "name": "installation_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "args": {
+                    "description": "The command as a list of arguments, instead of `command`: nothing in them is read as quotes.",
+                    "example": [
+                      "post",
+                      "update",
+                      "12",
+                      "--post_title=Over ons"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "backup": {
+                    "description": "Export the database first when the command changes it in bulk. Default true.",
+                    "example": true,
+                    "type": "boolean"
+                  },
+                  "command": {
+                    "description": "The command as one line, as typed in a shell, with or without `wp` in front. Quotes and backslashes work as in a shell; pipes, redirects, `;`, `&&`, `$` and a second line do not. Send `command` or `args`, not both.",
+                    "example": "plugin list --format=json",
+                    "type": "string"
+                  },
+                  "timeout": {
+                    "description": "Seconds the command may take, 10 to 300. Default 120.",
+                    "example": 120,
+                    "maximum": 300,
+                    "minimum": 10,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "Result data",
+                      "properties": {
+                        "backup": {
+                          "description": "The export of the database made before the command, or null when none was made",
+                          "nullable": true,
+                          "properties": {
+                            "path": {
+                              "description": "Path of the export from the home folder",
+                              "example": "/wp-cli-backups/26_12345-20261215-101500-4821.sql",
+                              "type": "string"
+                            },
+                            "reason": {
+                              "description": "What the command changes: the reason for the export",
+                              "example": "The command replaces text throughout the database.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "reason"
+                          ],
+                          "type": "object"
+                        },
+                        "command": {
+                          "description": "The command that ran, as one line",
+                          "example": "plugin list --format=json",
+                          "type": "string"
+                        },
+                        "duration_seconds": {
+                          "description": "How long the command took, in seconds",
+                          "example": 1.4,
+                          "type": "number"
+                        },
+                        "errors": {
+                          "description": "What the command wrote to its error output: errors, warnings and PHP notices, at most the last 64 KB",
+                          "example": "",
+                          "type": "string"
+                        },
+                        "exit_code": {
+                          "description": "Exit code of the command; 0 means it succeeded. Null when the server gave none.",
+                          "example": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        "output": {
+                          "description": "What the command wrote to its output, at most 1 MB",
+                          "example": "[{\"name\":\"akismet\",\"status\":\"inactive\",\"update\":\"none\",\"version\":\"5.3\"}]\n",
+                          "type": "string"
+                        },
+                        "output_truncated": {
+                          "description": "Whether the output was longer than 1 MB and was cut off",
+                          "example": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "command",
+                        "exit_code",
+                        "output",
+                        "output_truncated",
+                        "errors",
+                        "backup",
+                        "duration_seconds"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "description": "Result code",
+                      "example": 200,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "The command finished",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid input"
+          },
+          "401": {
+            "$ref": "#/components/responses/No valid API key set"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 403,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "This access token is missing the scope hosting-files:write",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Missing scope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 404,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "Hosting package not found",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 409,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "This hosting package is suspended; it can be viewed but not changed. Contact support.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Rate limit exceeded"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 502,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "The hosting server could not be reached. Try again later.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Hosting server unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "What the command wrote before it was stopped; exit_code is null",
+                      "properties": {
+                        "backup": {
+                          "description": "The export of the database made before the command, or null when none was made",
+                          "nullable": true,
+                          "properties": {
+                            "path": {
+                              "description": "Path of the export from the home folder",
+                              "example": "/wp-cli-backups/26_12345-20261215-101500-4821.sql",
+                              "type": "string"
+                            },
+                            "reason": {
+                              "description": "What the command changes: the reason for the export",
+                              "example": "The command replaces text throughout the database.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "path",
+                            "reason"
+                          ],
+                          "type": "object"
+                        },
+                        "command": {
+                          "description": "The command that ran, as one line",
+                          "example": "plugin list --format=json",
+                          "type": "string"
+                        },
+                        "duration_seconds": {
+                          "description": "How long the command took, in seconds",
+                          "example": 1.4,
+                          "type": "number"
+                        },
+                        "errors": {
+                          "description": "What the command wrote to its error output: errors, warnings and PHP notices, at most the last 64 KB",
+                          "example": "",
+                          "type": "string"
+                        },
+                        "exit_code": {
+                          "description": "Exit code of the command; 0 means it succeeded. Null when the server gave none.",
+                          "example": 0,
+                          "nullable": true,
+                          "type": "integer"
+                        },
+                        "output": {
+                          "description": "What the command wrote to its output, at most 1 MB",
+                          "example": "[{\"name\":\"akismet\",\"status\":\"inactive\",\"update\":\"none\",\"version\":\"5.3\"}]\n",
+                          "type": "string"
+                        },
+                        "output_truncated": {
+                          "description": "Whether the output was longer than 1 MB and was cut off",
+                          "example": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "command",
+                        "exit_code",
+                        "output",
+                        "output_truncated",
+                        "errors",
+                        "backup",
+                        "duration_seconds"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "description": "Result code",
+                      "example": 504,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "The command did not finish within 120 seconds and was stopped; it may have done part of its work. Check the site before running it again, or send a longer timeout (at most 300).",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Command timed out"
+          }
+        },
+        "summary": "Run a WP-CLI command",
+        "tags": [
+          "Web hosting/WordPress",
+          "v2"
+        ]
+      }
+    },
     "/orders": {
       "get": {
         "deprecated": false,
@@ -54460,7 +54842,7 @@
     "/whoami": {
       "get": {
         "deprecated": false,
-        "description": "Returns the public IP address the request originates from, together with the customer number (klantnummer) the API key belongs to. Useful for discovering which IP to add to an API key whitelist or DNS record, and for correlating API usage with your account/invoices.",
+        "description": "Who the API key or token belongs to: the customer number (klantnummer) and the name of the account, the user it acts for, and what kind of credential it is. Also the public IP address the request comes from, which is the address to add to the IP allowlist of an API key or token.\n\nAny valid credential may call this. `account`, `user` and `credential` come only with an API key or with a token that has the scope `account-profile:read`.",
         "operationId": "getWhoami",
         "responses": {
           "200": {
@@ -54470,15 +54852,101 @@
                   "properties": {
                     "data": {
                       "properties": {
+                        "account": {
+                          "description": "The account. Only with an API key or the scope `account-profile:read`",
+                          "properties": {
+                            "name": {
+                              "description": "The company name, or the name of the person",
+                              "example": "Example B.V.",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "`company` or `individual`",
+                              "enum": [
+                                "company",
+                                "individual"
+                              ],
+                              "example": "company",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "credential": {
+                          "description": "The credential of this request. Only with an API key or the scope `account-profile:read`",
+                          "properties": {
+                            "app": {
+                              "description": "With type `app`: the name of the app, as it registered itself; otherwise `null`",
+                              "example": "Claude",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "`api_key`, a personal access `token`, or an `app` connected with OAuth (such as an AI assistant)",
+                              "enum": [
+                                "api_key",
+                                "token",
+                                "app"
+                              ],
+                              "example": "app",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "app"
+                          ],
+                          "type": "object"
+                        },
                         "customer_id": {
-                          "description": "Customer number (klantnummer) the API key belongs to; matches the number shown on invoices",
+                          "description": "Customer number (klantnummer) the credential belongs to; matches the number shown on invoices",
                           "type": "integer"
                         },
                         "ip": {
                           "description": "The IP address the request originates from (IPv4 or IPv6)",
                           "type": "string"
+                        },
+                        "user": {
+                          "description": "The user of the account the credential acts for. An API key made before there were users acts for the main user. Only with an API key or the scope `account-profile:read`",
+                          "properties": {
+                            "email": {
+                              "description": "The e-mail address the user logs in with",
+                              "example": "jan@example.com",
+                              "type": "string"
+                            },
+                            "id": {
+                              "description": "User ID",
+                              "example": 678,
+                              "type": "integer"
+                            },
+                            "main_user": {
+                              "description": "Whether this is the main user of the account, who may do everything",
+                              "example": true,
+                              "type": "boolean"
+                            },
+                            "name": {
+                              "description": "First and last name; empty when none was given",
+                              "example": "Jan Jansen",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "main_user"
+                          ],
+                          "type": "object"
                         }
                       },
+                      "required": [
+                        "ip",
+                        "customer_id"
+                      ],
                       "type": "object"
                     },
                     "status": {
@@ -54511,7 +54979,7 @@
             "$ref": "#/components/responses/Error"
           }
         },
-        "summary": "Get your IP and customer number",
+        "summary": "Get who you are",
         "tags": [
           "Tools",
           "v2"

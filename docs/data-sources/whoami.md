@@ -3,13 +3,13 @@
 page_title: "mijnhost_whoami Data Source - mijnhost"
 subcategory: ""
 description: |-
-  Get your IP and customer number.
+  Get who you are.
   Built from the API description: reads GET /whoami.
 ---
 
 # mijnhost_whoami (Data Source)
 
-Get your IP and customer number.
+Get who you are.
 
 Built from the API description: reads `GET /whoami`.
 
@@ -20,5 +20,36 @@ Built from the API description: reads `GET /whoami`.
 
 ### Read-Only
 
-- `customer_id` (Number) Customer number (klantnummer) the API key belongs to; matches the number shown on invoices
+- `account` (Attributes) The account. Only with an API key or the scope `account-profile:read` (see [below for nested schema](#nestedatt--account))
+- `credential` (Attributes, Sensitive) The credential of this request. Only with an API key or the scope `account-profile:read` (see [below for nested schema](#nestedatt--credential))
+- `customer_id` (Number) Customer number (klantnummer) the credential belongs to; matches the number shown on invoices
 - `ip` (String) The IP address the request originates from (IPv4 or IPv6)
+- `user` (Attributes) The user of the account the credential acts for. An API key made before there were users acts for the main user. Only with an API key or the scope `account-profile:read` (see [below for nested schema](#nestedatt--user))
+
+<a id="nestedatt--account"></a>
+### Nested Schema for `account`
+
+Read-Only:
+
+- `name` (String) The company name, or the name of the person
+- `type` (String) `company` or `individual`
+
+
+<a id="nestedatt--credential"></a>
+### Nested Schema for `credential`
+
+Read-Only:
+
+- `app` (String) With type `app`: the name of the app, as it registered itself; otherwise `null`
+- `type` (String) `api_key`, a personal access `token`, or an `app` connected with OAuth (such as an AI assistant)
+
+
+<a id="nestedatt--user"></a>
+### Nested Schema for `user`
+
+Read-Only:
+
+- `email` (String) The e-mail address the user logs in with
+- `id` (Number) User ID
+- `main_user` (Boolean) Whether this is the main user of the account, who may do everything
+- `name` (String) First and last name; empty when none was given
