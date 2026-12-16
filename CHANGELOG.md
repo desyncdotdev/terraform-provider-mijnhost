@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.1](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.0...v0.4.1) (2026-12-16)
+
+
+### 📦 Dependencies
+
+* update dependency aqua:golangci/golangci-lint to v2.16.0 ([#26](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/26)) ([db0b517](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/db0b51718603d4f9d2193119558a8c71441c6fcb))
+
+
+### 📖 Documentation
+
+* give OpenTofu and Terraform instructions side by side ([#24](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/24)) ([1c6b2d6](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/1c6b2d65f87f8f558d29511dc576620b6c8fc797))
+
 ## [0.4.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
