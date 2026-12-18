@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.2](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.1...v0.4.2) (2026-12-18)
+
+
+### 📦 Dependencies
+
+* update dependency github:oasdiff/oasdiff to v1.43.0 ([#32](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/32)) ([be6775a](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/be6775a5d51b780e0bed9d98ec171e79022885ff))
+* update dependency goreleaser to v2.20.6 ([#30](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/30)) ([9625e4c](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/9625e4c8b5243e000d22374731009758e9ee599b))
+* update googleapis/release-please-action action to v5.0.2 ([#27](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/27)) ([f9951fd](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/f9951fdb1c4c7296ab9d29d0da26906427a4fafd))
+
+
+### 🤖 CI
+
+* check the workflows with arbitre ([#31](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/31)) ([8cd127e](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/8cd127ec0e142338f193d9ec9fa42dbc85a68cc9))
+
 ## [0.4.1](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.0...v0.4.1) (2026-12-16)
 
 
