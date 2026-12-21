@@ -6,7 +6,8 @@ name: spec-sync
 # next release.
 #
 # Polite to my.host: one conditional request for the published spec (answered
-# with 304 when nothing changed) and one for the documentation export.
+# with 304 when nothing changed) and one for the documentation export. A
+# failed download only warns, unless none has worked for a week.
 on:
   schedule:
     - cron: "17 4 * * *"
@@ -30,13 +31,59 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
 
+      # Keeps the ETag current until the pull request is merged, and the time
+      # of the last download that worked.
+      - name: Name the cache
+        id: cache-key
+        run: echo "prefix=spec-upstream-${{ hashFiles('spec/upstream/*') }}-" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: spec/upstream
+          key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}
+          restore-keys: ${{ steps.cache-key.outputs.prefix }}
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/spec-sync
+          key: spec-sync-state-${{ github.run_id }}
+          restore-keys: spec-sync-state-
+
       - name: Download the spec
+        id: download
+        shell: bash
         run: |
           cp spec/mijnhost.json "$RUNNER_TEMP/before.json"
-          mise run spec
+          state="$RUNNER_TEMP/spec-sync"
+          mkdir -p "$state"
+          now=$(date +%s)
+          last=$(cat "$state/fetched-at" 2>/dev/null || echo 0)
+          days=$(( (now - last) / 86400 ))
+          if go run ./tools/specsync fetch; then
+            echo "$now" > "$state/fetched-at"
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          elif [ "$last" -gt 0 ] && [ "$days" -ge 7 ]; then
+            echo "::error::No download has worked for $days days."
+            exit 1
+          else
+            echo "::warning::The download failed; the next run tries again."
+            echo "The download failed; the next run tries again." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.download.outputs.fetched == 'true'
+        with:
+          path: spec/upstream
+          key: ${{ steps.cache-key.outputs.prefix }}${{ github.run_id }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.download.outputs.fetched == 'true'
+        with:
+          path: ${{ runner.temp }}/spec-sync
+          key: spec-sync-state-${{ github.run_id }}
 
       - name: Update the resources, the data sources and the docs
-        run: go generate ./...
+        run: mise run generate
 
       - name: Describe the change
         id: change

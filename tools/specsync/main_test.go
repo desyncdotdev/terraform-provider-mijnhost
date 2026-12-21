@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"net/http"
+	"strings"
 	"testing"
 )
 
@@ -153,5 +155,22 @@ func TestCollapseIsStable(t *testing.T) {
 		if !ok || len(paths) != 1 || item["get"].(map[string]any)["summary"] != "a" || item["delete"] == nil {
 			t.Fatalf("run %d: got %v", i, paths)
 		}
+	}
+}
+
+func TestDescribe(t *testing.T) {
+	resp := &http.Response{StatusCode: http.StatusForbidden, Header: http.Header{}}
+	resp.Header.Set("Server", "nginx")
+	resp.Header.Set("Retry-After", "3600")
+	resp.Header.Set("Content-Type", "text/html")
+	got := describe(resp, []byte("<html>\n  <title>Access   denied</title>\n</html>"))
+	want := `HTTP 403, server: nginx, retry-after: 3600, body: "<html> <title>Access denied</title> </html>"`
+	if got != want {
+		t.Errorf("describe = %s, want %s", got, want)
+	}
+
+	long := describe(&http.Response{StatusCode: http.StatusTooManyRequests, Header: http.Header{}}, []byte(strings.Repeat("x", 400)))
+	if !strings.HasPrefix(long, "HTTP 429, body: ") || !strings.HasSuffix(long, `..."`) || len(long) > 330 {
+		t.Errorf("describe of a long body = %s", long)
 	}
 }
