@@ -114,7 +114,7 @@ func fetch(dir string) error {
 		}
 		log.Print("published spec: saved")
 	default:
-		return fmt.Errorf("published spec: HTTP %d", resp.StatusCode)
+		return fmt.Errorf("published spec: %s", describe(resp, body))
 	}
 
 	req, _ = http.NewRequest(http.MethodPost, apidogURL, strings.NewReader(apidogBody))
@@ -128,8 +128,12 @@ func fetch(dir string) error {
 	}
 	body, err = io.ReadAll(resp.Body)
 	_ = resp.Body.Close()
-	if err != nil || resp.StatusCode != http.StatusOK {
-		warn("documentation export: HTTP %d %v; keeping the last copy", resp.StatusCode, err)
+	if err != nil {
+		warn("documentation export: %v; keeping the last copy", err)
+		return nil
+	}
+	if resp.StatusCode != http.StatusOK {
+		warn("documentation export: %s; keeping the last copy", describe(resp, body))
 		return nil
 	}
 	if err := saveSnapshot(filepath.Join(up, "apidog.json"), body); err != nil {
@@ -138,6 +142,27 @@ func fetch(dir string) error {
 	}
 	log.Print("documentation export: saved")
 	return nil
+}
+
+// blockHeaders tell who refused a request and when to come back.
+var blockHeaders = []string{"Server", "Via", "Retry-After"}
+
+// describe summarizes an unexpected response for the log.
+func describe(resp *http.Response, body []byte) string {
+	parts := []string{fmt.Sprintf("HTTP %d", resp.StatusCode)}
+	for _, h := range blockHeaders {
+		if v := resp.Header.Get(h); v != "" {
+			parts = append(parts, fmt.Sprintf("%s: %s", strings.ToLower(h), v))
+		}
+	}
+	text := strings.Join(strings.Fields(string(body)), " ")
+	if len(text) > 300 {
+		text = text[:300] + "..."
+	}
+	if text != "" {
+		parts = append(parts, fmt.Sprintf("body: %q", text))
+	}
+	return strings.Join(parts, ", ")
 }
 
 func importFile(dir, name, file string) error {
