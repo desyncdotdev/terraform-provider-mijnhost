@@ -5183,7 +5183,7 @@
     "/certificates/csr": {
       "post": {
         "deprecated": false,
-        "description": "Generates a certificate signing request and a matching private key, for when you do not want to create the pair yourself. Send the `csr` to `POST /certificates/{id}/request`.\n\nThe `private_key` is returned once and is not stored in your API log, so keep it: it is needed to install the issued certificate. Bringing your own CSR is fine too, in which case this call is not needed.",
+        "description": "Generates a certificate signing request and a matching private key, for when you do not want to create the pair yourself. Send the `csr` to `POST /certificates/{id}/request`.\n\nA leading `www.` on an apex name such as `www.example.com` is dropped, so the CSR common name is `example.com`. The later request then covers both the apex and `www`.\n\nThe `private_key` is returned once and is not stored in your API log, so keep it: it is needed to install the issued certificate. Bringing your own CSR is fine too, in which case this call is not needed.",
         "parameters": [
           {
             "description": "",
@@ -5237,7 +5237,7 @@
                     "type": "integer"
                   },
                   "common_name": {
-                    "description": "Domain the certificate is for. Use *.example.com for a wildcard package.",
+                    "description": "Domain the certificate is for. Use *.example.com for a wildcard package. A leading www. on an apex name is dropped so the CSR common name is the apex; the later request covers both the apex and www.",
                     "type": "string"
                   },
                   "country": {
@@ -5996,7 +5996,7 @@
     "/certificates/{id}/request": {
       "post": {
         "deprecated": false,
-        "description": "Requests the actual certificate for a package that was bought with `POST /certificates/order`. Send the private key belonging to the CSR to have it stored with the certificate; it is never returned again. After this call, poll `GET /certificates/{id}` to follow the validation and to download the issued certificate.\n\nWith `validation_method` `dns` you can set `auto_setup_dns` to have the required CNAME record published for you, which only works when the domain is in your account and uses our nameservers. The certificate is still requested when that fails; the response then carries a `warning` and the record has to be created manually.",
+        "description": "Requests the actual certificate for a package that was bought with `POST /certificates/order`. Send the private key belonging to the CSR to have it stored with the certificate; it is never returned again. After this call, poll `GET /certificates/{id}` to follow the validation and to download the issued certificate.\n\nAn apex common name also covers `www`, and a `www.apex` common name also covers the apex. The CSR is not rewritten, so a private key for that CSR still matches the issued certificate.\n\nWith `validation_method` `dns` you can set `auto_setup_dns` to have the required CNAME record published for you, which only works when the domain is in your account and uses our nameservers. The certificate is still requested when that fails; the response then carries a `warning` and the record has to be created manually.",
         "parameters": [
           {
             "description": "Certificate ID",
@@ -6062,7 +6062,7 @@
                     "type": "boolean"
                   },
                   "csr": {
-                    "description": "Certificate signing request in PEM format. The common name is read from the CSR, so it must match the domain the certificate is for.",
+                    "description": "Certificate signing request in PEM format. The common name is read from the CSR, so it must match the domain the certificate is for. An apex common name also covers www, and a www.apex common name also covers the apex. The CSR is not rewritten, so a private key for that CSR still matches the issued certificate.",
                     "type": "string"
                   },
                   "private_key": {
