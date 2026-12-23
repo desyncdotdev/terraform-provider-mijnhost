@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.5.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.1...v0.5.0) (2026-12-23)
+
+
+### ✨ Features
+
+* **api:** follow the my.host API ([#41](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/41)) ([747ff5c](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/747ff5cc2d2647b2f7523520c1bebd6401096eb9))
+
+
+### 📦 Dependencies
+
+* update dependency github:oasdiff/oasdiff to v1.43.0 ([#32](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/32)) ([be6775a](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/be6775a5d51b780e0bed9d98ec171e79022885ff))
+* update dependency github:oasdiff/oasdiff to v1.44.0 ([#34](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/34)) ([143e7a8](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/143e7a81bf510287eef1ce77f7cd97d101110ea2))
+* update dependency github:oasdiff/oasdiff to v1.45.0 ([#38](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/38)) ([3395ad5](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/3395ad57d0dcb1ebaeaedad044373845ebbe5e1c))
+* update dependency goreleaser to v2.20.6 ([#30](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/30)) ([9625e4c](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/9625e4c8b5243e000d22374731009758e9ee599b))
+* update github actions ([#37](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/37)) ([9dc9ce6](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/9dc9ce6f79256a8ec592f1be702843b2321266be))
+* update googleapis/release-please-action action to v5.0.2 ([#27](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/27)) ([f9951fd](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/f9951fdb1c4c7296ab9d29d0da26906427a4fafd))
+* update jdx/mise-action action to v5.6.1 ([#33](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/33)) ([1498ed1](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/1498ed120cc2072e1f1f82903e9496f88450de76))
+* update jdx/mise-action action to v5.6.2 ([#40](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/40)) ([6871d6e](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/6871d6e5faf6f940851a7908867203056e87437c))
+
+
+### 📖 Documentation
+
+* **api:** update the my.host API descriptions ([#36](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/36)) ([3623be3](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/3623be3fd1642a82501b55ba666123f30cce6608))
+
+
+### 🤖 CI
+
+* check the workflows with arbitre ([#31](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/31)) ([8cd127e](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/8cd127ec0e142338f193d9ec9fa42dbc85a68cc9))
+* run every job on ubuntu-latest ([#39](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/39)) ([dd38aa7](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/dd38aa79dc6f8ebd1c4a823cbc73ad32c1819342))
+* **spec-sync:** tolerate a refused download and keep the ETag between runs ([#35](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/35)) ([f2030c5](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/f2030c56f7555bb79b8824146d5b8d6fbedce168))
+
 ## [0.4.1](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.0...v0.4.1) (2026-12-16)
 
 
