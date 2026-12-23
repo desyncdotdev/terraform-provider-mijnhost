@@ -1535,7 +1535,7 @@
           "name": "handles",
           "key": "handles",
           "type": "object",
-          "description": "Domain profile handles",
+          "description": "Contacts of the domain. `handle_id` is the id of a contact profile of your account, or `0` for a contact that is not one of your profiles",
           "fields": [
             {
               "name": "admin",
@@ -10123,7 +10123,7 @@
           "name": "handles",
           "key": "handles",
           "type": "object",
-          "description": "Domain profile handles",
+          "description": "Contacts of the domain. `handle_id` is the id of a contact profile of your account, or `0` for a contact that is not one of your profiles",
           "fields": [
             {
               "name": "admin",

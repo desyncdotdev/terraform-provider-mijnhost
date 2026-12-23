@@ -63,7 +63,7 @@ resource "mijnhost_domain" "other" {
 - `dnssec_keys` (Attributes List) DNSSEC keys (DNSKEY data; empty for DS-only registrars such as Internetstiftelsen) (see [below for nested schema](#nestedatt--dnssec_keys))
 - `forwarder_blocked_by_hosting` (Boolean) True when regular hosting is active so the URL forwarder cannot be managed via this API
 - `forwarder_enabled` (Boolean) Whether the URL forwarder (DirectAdmin redirect) product is active for this domain
-- `handles` (Attributes) Domain profile handles (see [below for nested schema](#nestedatt--handles))
+- `handles` (Attributes) Contacts of the domain. `handle_id` is the id of a contact profile of your account, or `0` for a contact that is not one of your profiles (see [below for nested schema](#nestedatt--handles))
 - `is_lockable` (Boolean) Domain lock possible
 - `managed_dns` (Boolean) DNS managed by my.host
 - `messages` (List of String) Optional messages regarding the domain status

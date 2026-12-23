@@ -40,7 +40,7 @@ output "renewal_date" {
 - `forwarder` (Attributes) Single site-wide redirect when the forwarder is enabled and configured; `null` when disabled or not set (see [below for nested schema](#nestedatt--forwarder))
 - `forwarder_blocked_by_hosting` (Boolean) True when regular hosting is active so the URL forwarder cannot be managed via this API
 - `forwarder_enabled` (Boolean) Whether the URL forwarder (DirectAdmin redirect) product is active for this domain
-- `handles` (Attributes) Domain profile handles (see [below for nested schema](#nestedatt--handles))
+- `handles` (Attributes) Contacts of the domain. `handle_id` is the id of a contact profile of your account, or `0` for a contact that is not one of your profiles (see [below for nested schema](#nestedatt--handles))
 - `is_lockable` (Boolean) Domain lock possible
 - `is_locked` (Boolean) Domain lock status
 - `managed_dns` (Boolean) DNS managed by my.host
