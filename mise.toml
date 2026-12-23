@@ -4,7 +4,7 @@ opentofu = "1.13.11"
 # Only for tfplugindocs, which reads the provider schema with terraform.
 terraform = "1.17.3"
 goreleaser = "2.20.6"
-"github:oasdiff/oasdiff" = "1.45.0"
+"github:oasdiff/oasdiff" = "1.46.0"
 "aqua:golangci/golangci-lint" = "2.16.0"
 
 [env]
