@@ -6294,7 +6294,7 @@
     "/domains/availability": {
       "post": {
         "deprecated": false,
-        "description": "Check up to 20 domains in one request. Each result has the same fields as the single check (`GET /domains/availability/{domain}`). A domain that could not be checked gets `status` `error` and an `error` message; the others are still checked. Every domain counts as one availability check: at most 30 per minute per API key or token, shared with the single check, and each counts against the hourly limit of the key.",
+        "description": "Check up to 20 domains in one request. Each result has the same fields as the single check (`GET /domains/availability/{domain}`). A domain that could not be checked gets `status` `error` and an `error` message; the others are still checked. That includes an extension that is not in our catalog, and an extension we sell but cannot check automatically. Every domain counts as one availability check: at most 30 per minute per API key or token, shared with the single check, and each counts against the hourly limit of the key.",
         "parameters": [
           {
             "description": "",
@@ -6570,7 +6570,7 @@
     "/domains/availability/{domain}": {
       "get": {
         "deprecated": false,
-        "description": "Check domain availability. .ru and .tk are temporarily unavailable and return data.status unavailable without a registry lookup. The response also flags premium (non-standard priced) domains: data.is_premium indicates whether the domain is premium, and data.premium_price carries the premium registration and renewal prices (ex. VAT) when it is, or null otherwise. Use these to detect and display a premium price before ordering; the register amount is what you confirm via accept_premium_price on the order endpoint. Extensions that require a local presence can be ordered with our trustee service: data.has_trustee_available indicates whether that applies, and data.trustee_price carries the yearly trustee price (ex. VAT), or null otherwise. That price is what you confirm via accept_trustee_price on the order endpoint.",
+        "description": "Check domain availability. .ru, .su, .tk and .рф (xn--p1ai) are temporarily unavailable and return data.status unavailable without a registry lookup. An extension that is not in our catalog returns status 400 with The extension of this domain is not supported. An extension we sell but cannot check automatically returns status 400 with Availability cannot be checked automatically for this extension. Please contact support. The response also flags premium (non-standard priced) domains: data.is_premium indicates whether the domain is premium, and data.premium_price carries the premium registration and renewal prices (ex. VAT) when it is, or null otherwise. Use these to detect and display a premium price before ordering; the register amount is what you confirm via accept_premium_price on the order endpoint. Extensions that require a local presence can be ordered with our trustee service: data.has_trustee_available indicates whether that applies, and data.trustee_price carries the yearly trustee price (ex. VAT), or null otherwise. That price is what you confirm via accept_trustee_price on the order endpoint.",
         "parameters": [
           {
             "description": "",
@@ -7652,464 +7652,6 @@
                     "status_description": {
                       "description": "Result information",
                       "example": "Profile updated",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "status",
-                    "status_description"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Success"
-          },
-          "400": {
-            "$ref": "#/components/responses/Invalid input"
-          },
-          "401": {
-            "$ref": "#/components/responses/No valid API key set"
-          },
-          "500": {
-            "$ref": "#/components/responses/Error"
-          }
-        },
-        "security": [
-          {
-            "apikey-header-API-key": []
-          },
-          {
-            "bearerAuth": []
-          }
-        ],
-        "summary": "Update profile",
-        "tags": [
-          "Domains/Contacts",
-          "v2"
-        ]
-      }
-    },
-    "/domains/contacts/{profile}": {
-      "get": {
-        "deprecated": false,
-        "description": "Retrieve details of specific contact profile.",
-        "parameters": [
-          {
-            "description": "Domain profile ID",
-            "example": 10000,
-            "in": "path",
-            "name": "profile",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "description": "",
-            "example": "application/json",
-            "in": "header",
-            "name": "Accept",
-            "required": true,
-            "schema": {
-              "default": "application/json",
-              "type": "string"
-            }
-          },
-          {
-            "description": "",
-            "example": "application/json",
-            "in": "header",
-            "name": "Content-Type",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "",
-            "example": "my-application/1.0.0",
-            "in": "header",
-            "name": "User-Agent",
-            "required": false,
-            "schema": {
-              "default": "my-application/1.0.0",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "data": {
-                      "properties": {
-                        "alias": {
-                          "description": "The name",
-                          "type": "string"
-                        },
-                        "birth_date": {
-                          "description": "The birth date",
-                          "type": "string"
-                        },
-                        "city": {
-                          "description": "The city",
-                          "type": "string"
-                        },
-                        "company": {
-                          "description": "The company name",
-                          "type": "string"
-                        },
-                        "company_registration_number": {
-                          "description": "The company registration number (KvK-nummer)",
-                          "type": "string"
-                        },
-                        "company_url": {
-                          "description": "The company website URL",
-                          "type": "string"
-                        },
-                        "country": {
-                          "description": "The country",
-                          "type": "string"
-                        },
-                        "default": {
-                          "properties": {
-                            "admin": {
-                              "type": "integer"
-                            },
-                            "billing": {
-                              "type": "integer"
-                            },
-                            "owner": {
-                              "type": "integer"
-                            },
-                            "reseller": {
-                              "type": "integer"
-                            },
-                            "tech": {
-                              "type": "integer"
-                            }
-                          },
-                          "required": [
-                            "owner",
-                            "admin",
-                            "tech",
-                            "billing",
-                            "reseller"
-                          ],
-                          "type": "object"
-                        },
-                        "email": {
-                          "description": "The email address",
-                          "type": "string"
-                        },
-                        "firstname": {
-                          "description": "The first name",
-                          "type": "string"
-                        },
-                        "id": {
-                          "description": "The ID",
-                          "type": "integer"
-                        },
-                        "lastname": {
-                          "description": "The last name",
-                          "type": "string"
-                        },
-                        "passport_number": {
-                          "description": "The passport number",
-                          "type": "string"
-                        },
-                        "phone_area": {
-                          "description": "The phone area code",
-                          "type": "string"
-                        },
-                        "phone_country": {
-                          "description": "The phone country code",
-                          "type": "string"
-                        },
-                        "phone_number": {
-                          "description": "The phone number",
-                          "type": "string"
-                        },
-                        "social_security_number": {
-                          "description": "The social security number (Burgerservicenummer)",
-                          "type": "string"
-                        },
-                        "state": {
-                          "description": "The state",
-                          "type": "string"
-                        },
-                        "street": {
-                          "description": "The street name",
-                          "type": "string"
-                        },
-                        "street_number": {
-                          "description": "The street number",
-                          "type": "string"
-                        },
-                        "street_suffix": {
-                          "description": "The street suffix",
-                          "type": "string"
-                        },
-                        "vat": {
-                          "description": "The VAT code",
-                          "type": "string"
-                        },
-                        "zipcode": {
-                          "description": "The zip code",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "id",
-                        "alias",
-                        "company",
-                        "firstname",
-                        "vat",
-                        "street",
-                        "street_number",
-                        "street_suffix",
-                        "zipcode",
-                        "city",
-                        "state",
-                        "country",
-                        "email",
-                        "phone_country",
-                        "phone_area",
-                        "phone_number",
-                        "social_security_number",
-                        "passport_number",
-                        "company_registration_number",
-                        "company_url",
-                        "birth_date",
-                        "default",
-                        "lastname"
-                      ],
-                      "type": "object"
-                    },
-                    "status": {
-                      "description": "Status code",
-                      "example": 200,
-                      "type": "integer"
-                    },
-                    "status_description": {
-                      "description": "Status description",
-                      "example": "Request successful",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "status",
-                    "status_description",
-                    "data"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Success"
-          },
-          "400": {
-            "$ref": "#/components/responses/Invalid input"
-          },
-          "401": {
-            "$ref": "#/components/responses/No valid API key set"
-          },
-          "500": {
-            "$ref": "#/components/responses/Error"
-          }
-        },
-        "security": [
-          {
-            "apikey-header-API-key": []
-          },
-          {
-            "bearerAuth": []
-          }
-        ],
-        "summary": "Get profile",
-        "tags": [
-          "Domains/Contacts",
-          "v2"
-        ]
-      },
-      "put": {
-        "deprecated": false,
-        "description": "Update profile settings of an existing profile in your account. Optional fields left empty will not be updated.",
-        "parameters": [
-          {
-            "description": "Profile ID",
-            "example": 10000,
-            "in": "path",
-            "name": "profile",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "description": "",
-            "example": "application/json",
-            "in": "header",
-            "name": "Accept",
-            "required": true,
-            "schema": {
-              "default": "application/json",
-              "type": "string"
-            }
-          },
-          {
-            "description": "",
-            "example": "application/json",
-            "in": "header",
-            "name": "Content-Type",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "",
-            "example": "my-application/1.0.0",
-            "in": "header",
-            "name": "User-Agent",
-            "required": false,
-            "schema": {
-              "default": "my-application/1.0.0",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "name": {
-                    "description": "Profile name",
-                    "type": "string"
-                  },
-                  "profile": {
-                    "description": "Object containing profile data",
-                    "properties": {
-                      "birth_date": {
-                        "description": "Birth date (YYYY-MM-DD format)",
-                        "type": "string"
-                      },
-                      "city": {
-                        "description": "City",
-                        "type": "string"
-                      },
-                      "company_registration_number": {
-                        "description": "Company registration number (KVK-nummer)",
-                        "type": "string"
-                      },
-                      "company_url": {
-                        "description": "Company website URL",
-                        "type": "string"
-                      },
-                      "country": {
-                        "description": "Country code",
-                        "example": "NL",
-                        "type": "string"
-                      },
-                      "defaults": {
-                        "description": "Object to set this profile as default when no profile is given on domain registration",
-                        "properties": {
-                          "admin": {
-                            "type": "boolean"
-                          },
-                          "billing": {
-                            "type": "boolean"
-                          },
-                          "owner": {
-                            "type": "boolean"
-                          },
-                          "reseller": {
-                            "type": "boolean"
-                          },
-                          "tech": {
-                            "type": "boolean"
-                          }
-                        },
-                        "type": "object"
-                      },
-                      "email": {
-                        "description": "Email address",
-                        "type": "string"
-                      },
-                      "passport_number": {
-                        "description": "Passport number",
-                        "type": "string"
-                      },
-                      "phone_area": {
-                        "description": "Phone number area code",
-                        "example": "6",
-                        "type": "string"
-                      },
-                      "phone_country": {
-                        "description": "Phone number country code",
-                        "example": "+31",
-                        "type": "string"
-                      },
-                      "phone_number": {
-                        "description": "Phone number without country code and area code",
-                        "type": "string"
-                      },
-                      "social_security_number": {
-                        "description": "Social security number (Burgerservicenummer)",
-                        "type": "string"
-                      },
-                      "state": {
-                        "description": "State",
-                        "type": "string"
-                      },
-                      "street": {
-                        "description": "Street",
-                        "type": "string"
-                      },
-                      "street_number": {
-                        "description": "Street number",
-                        "type": "string"
-                      },
-                      "street_suffix": {
-                        "description": "Street number suffix",
-                        "type": "string"
-                      },
-                      "vat": {
-                        "description": "Company vat number",
-                        "type": "string"
-                      },
-                      "zipcode": {
-                        "description": "Zip code",
-                        "type": "string"
-                      }
-                    },
-                    "type": "object"
-                  }
-                },
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "status": {
-                      "description": "Result code",
-                      "example": 200,
-                      "type": "integer"
-                    },
-                    "status_description": {
-                      "description": "Result information",
-                      "example": "Request successful",
                       "type": "string"
                     }
                   },
@@ -10216,7 +9758,7 @@
     "/domains/order": {
       "post": {
         "deprecated": false,
-        "description": "Transfer or register a domain. Be careful with this command as the order will be executed directly and your account will be charged.\n\nPremium domains are protected against accidental orders: a premium domain is rejected with status 400 unless `accept_premium_price` is sent and matches the current premium registration price (ex. VAT) returned by the rejection and by the availability endpoint.\n\nFor transfers, set `nameserver` to `retrieve` to copy the domain's current nameservers. A domain that is already in the account cannot be ordered again, except a transfer of a TLD that changes the holder via transfer (currently .be). .ru and .tk are temporarily unavailable and are rejected with status 400.\n\nExtensions that require a local presence only accept a holder whose address is in the registry's own country, so an order with any other `profile.owner` is rejected with status 400. Those extensions can instead be ordered with our trustee service: send `trustee` 1 together with `accept_trustee_price` matching the yearly trustee price (ex. VAT) from the availability endpoint. That fee is charged per year of the domain term, and we act as the registrant, so `profile.owner` is not used as the holder on those orders and the local-presence check is skipped. A trustee order is set up by hand, so the domain stays in the requested state for one to two working days before it is registered.\n\nSome registries require the holder to accept their own terms before a domain can be registered: Punktum dk (.dk), Internetstiftelsen (.se and .nu registrations) and Norid (.no without the trustee service). The control panel asks for this during checkout, which the API cannot do, so the acceptance has to be given once in the control panel under Account > Agreements. Until then those orders are rejected with status 400 and the `agreement` that is missing.\n\nOrders are paid afterwards. When the account cannot pay afterwards yet, this is enabled automatically if the account has paid invoices, together with a credit limit based on the total amount paid so far. An account without paid invoices is rejected with status 400 and has to be enabled by our customer service, and an order that would take the account past its credit limit is rejected with status 400 as well.\n\nThe order is processed at once. Add `?wait=30` to get what it became in the same answer; see `GET /orders/{order_id}`.",
+        "description": "Transfer or register a domain. Be careful with this command as the order will be executed directly and your account will be charged.\n\nPremium domains are protected against accidental orders: a premium domain is rejected with status 400 unless `accept_premium_price` is sent and matches the current premium registration price (ex. VAT) returned by the rejection and by the availability endpoint.\n\nFor transfers, set `nameserver` to `retrieve` to copy the domain's current nameservers. A domain that is already in the account cannot be ordered again, except a transfer of a TLD that changes the holder via transfer (currently .be). .ru, .su, .tk and .рф (xn--p1ai) are temporarily unavailable and are rejected with status 400.\n\nExtensions that require a local presence only accept a holder whose address is in the registry's own country, so an order with any other `profile.owner` is rejected with status 400. Those extensions can instead be ordered with our trustee service: send `trustee` 1 together with `accept_trustee_price` matching the yearly trustee price (ex. VAT) from the availability endpoint. That fee is charged per year of the domain term, and we act as the registrant, so `profile.owner` is not used as the holder on those orders and the local-presence check is skipped. A trustee order is set up by hand, so the domain stays in the requested state for one to two working days before it is registered.\n\nSome registries require the holder to accept their own terms before a domain can be registered: Punktum dk (.dk), Internetstiftelsen (.se and .nu registrations) and Norid (.no without the trustee service). The control panel asks for this during checkout, which the API cannot do, so the acceptance has to be given once in the control panel under Account > Agreements. Until then those orders are rejected with status 400 and the `agreement` that is missing.\n\nOrders are paid afterwards. When the account cannot pay afterwards yet, this is enabled automatically if the account has paid invoices, together with a credit limit based on the total amount paid so far. An account without paid invoices is rejected with status 400 and has to be enabled by our customer service, and an order that would take the account past its credit limit is rejected with status 400 as well.\n\nThe order is processed at once. Add `?wait=30` to get what it became in the same answer; see `GET /orders/{order_id}`.",
         "parameters": [
           {
             "description": "Seconds to wait for the order to be processed (0 to 60). With it, `data` is the order as GET /orders/{order_id} returns it. Without it you get `order_id` only.",
@@ -10735,7 +10277,7 @@
                           "type": "boolean"
                         },
                         "handles": {
-                          "description": "Domain profile handles",
+                          "description": "Contacts of the domain. `handle_id` is the id of a contact profile of your account, or `0` for a contact that is not one of your profiles",
                           "properties": {
                             "admin": {
                               "properties": {
@@ -50279,7 +49821,7 @@
                                 "properties": {
                                   "cpu_percent": {
                                     "description": "Processor use in percent; 100 = one processor core, average",
-                                    "example": 10.0,
+                                    "example": 10,
                                     "nullable": true,
                                     "type": "number"
                                   },
@@ -50291,7 +49833,7 @@
                                   },
                                   "io_kb_per_second": {
                                     "description": "Disk throughput in KB per second, average",
-                                    "example": 1024.0,
+                                    "example": 1024,
                                     "nullable": true,
                                     "type": "number"
                                   },
@@ -50309,7 +49851,7 @@
                                   },
                                   "processes": {
                                     "description": "Number of processes, average",
-                                    "example": 10.0,
+                                    "example": 10,
                                     "nullable": true,
                                     "type": "number"
                                   }
@@ -57068,7 +56610,7 @@
       },
       "put": {
         "deprecated": false,
-        "description": "Update a specific order's `cart` item and process the order again.",
+        "description": "Update a specific order's `cart` item and process the order again.\n\nAn item that has already been delivered, or an order that is being processed right now, returns `409`: change the domain or the hosting package itself, or try again when the order is done.",
         "parameters": [
           {
             "description": "",
@@ -58231,7 +57773,7 @@
       },
       "post": {
         "deprecated": false,
-        "description": "Reserve a public address in a zone.\n\n`type=ipv4` (default) is billed from the next invoice cycle. `type=ipv6` reserves a free /64 and is not invoiced. Optionally attach it to a VPS in the same zone.",
+        "description": "Reserve a public address in a zone.\n\n`type=ipv4` (default) is billed from the next invoice cycle. `type=ipv6` reserves a free /64 and is not invoiced. Optionally attach it to a VPS in the same zone.\n\nAn IPv4 address needs credit on the account: an account that pays on account, or one whose paid invoices have earned a limit. Without that credit it returns `400`; order it in the control panel then, where you pay for it right away.",
         "parameters": [
           {
             "description": "Optional. A unique value (1-255 printable ASCII characters) per order. Sending the same request again with the same key within 24 hours returns the first answer instead of placing a second order; the same key with a different body returns 422, and while the first request still runs 409.",
@@ -60250,7 +59792,7 @@
       },
       "post": {
         "deprecated": false,
-        "description": "Order a volume on the hypervisor of a VPS and attach it to that VPS.\n\nThe volume is billed per GB. It is attached but not mounted: mount it in the VPS yourself. Volume data is not included in VPS backups.",
+        "description": "Order a volume on the hypervisor of a VPS and attach it to that VPS.\n\nThe volume is billed per GB. It is attached but not mounted: mount it in the VPS yourself. Volume data is not included in VPS backups.\n\nIt needs credit on the account: an account that pays on account, or one whose paid invoices have earned a limit. Without that credit it returns `400`; order it in the control panel then, where you pay for it right away.",
         "parameters": [
           {
             "description": "",
@@ -60535,7 +60077,7 @@
       },
       "patch": {
         "deprecated": false,
-        "description": "Enlarge a detached volume.\n\nDetach it first. A volume can only grow, up to 2000 GB in steps of 10. Grow the filesystem inside the VPS yourself afterwards.",
+        "description": "Enlarge a detached volume.\n\nDetach it first. A volume can only grow, up to 2000 GB in steps of 10. Grow the filesystem inside the VPS yourself afterwards.\n\nThe extra space needs credit on the account, as a new volume does; without it you get `400`.",
         "parameters": [
           {
             "description": "Volume id from GET /vps/volumes.",
@@ -63504,7 +63046,7 @@
     "/vps/{id}/reinstall": {
       "post": {
         "deprecated": false,
-        "description": "Reinstall the VPS with the given OS image. A new root password is generated and returned. To restore from a backup instead, use `PATCH /vps/{id}/backups`.\nThe reinstall runs in the background: poll `data.task.poll_url` (`GET /tasks/{task_id}`) until its status is `done` or `failed`. When the VPS server refuses the reinstall you get `400` with its reason, and when it does not confirm the reinstall `502`; in both cases the root password stays as it was.",
+        "description": "Reinstall the VPS with the given OS image. A new root password is generated and returned. To restore from a backup instead, use `PATCH /vps/{id}/backups`.\nThe reinstall runs in the background: poll `data.task.poll_url` (`GET /tasks/{task_id}`) until its status is `done` or `failed`. When the VPS server refuses the reinstall you get `400` with its reason, and when it does not confirm the reinstall `502`; in both cases the root password stays as it was.\nA Windows image needs its license on the VPS; without it you get `403`.",
         "parameters": [
           {
             "description": "VPS ID",
@@ -64058,6 +63600,727 @@
           }
         ],
         "summary": "Reset VPS root password",
+        "tags": [
+          "Virtual Private Servers",
+          "v2"
+        ]
+      }
+    },
+    "/vps/{id}/resize": {
+      "post": {
+        "deprecated": false,
+        "description": "Give a VPS that is billed per hour another product or other resources, larger or smaller, at once. There is no order and nothing to pay now: from this moment the VPS costs the hourly price of its new size. `POST /vps/{id}/resize/quote` takes the same fields and says what a change comes to without doing it.\n\nSend only what has to change. With another `product_id` (or `flavor`) and no `customizations`, the VPS gets what the new product includes. Storage is the exception: it can only grow, so what the new product does not include stays as extra storage.\n\nNew CPU cores and memory and a larger disk are there after a restart. Send `restart` as `true` to restart a running VPS as soon as the change is applied, usually within a minute; otherwise `restart_required` says that `POST /vps/{id}/restart` still has to be called. Wait with that until `locked` on `GET /vps/{id}` is `null`: while the server applies the change, a restart is ignored. The new price counts either way. A VPS that is off is not started.\n\nEvery started hour counts, for the old size as well as for the new one, so a change costs at least one hour of the new size. In a calendar month a VPS and each of its resources cost at most the monthly price of the largest size they had in that month.\n\nA larger size has to fit in the account's limit for ordering on credit. Only for a VPS with `billing` `hourly`: a monthly VPS is upgraded in the control panel. Licences and extra IPv4 addresses do not change with this call. Scope: `vps:purchase`.",
+        "parameters": [
+          {
+            "description": "VPS ID",
+            "example": 12345,
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional. A unique value (1-255 printable ASCII characters) per change. Sending the same request again with the same key within 24 hours returns the first answer instead of doing it again; the same key with a different body or VPS returns 422, and while the first request still runs 409.",
+            "example": "resize-2026-12-22-0001",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "",
+            "example": "application/json",
+            "in": "header",
+            "name": "Accept",
+            "required": true,
+            "schema": {
+              "default": "application/json",
+              "type": "string"
+            }
+          },
+          {
+            "description": "",
+            "example": "application/json",
+            "in": "header",
+            "name": "Content-Type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "",
+            "example": "my-application/1.0.0",
+            "in": "header",
+            "name": "User-Agent",
+            "required": false,
+            "schema": {
+              "default": "my-application/1.0.0",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "customizations": {
+                    "description": "Totals per resource (not extras), at least what the product includes. A resource you leave out stays as it is, or becomes what the new product includes when the product changes too.",
+                    "properties": {
+                      "cores": {
+                        "description": "Total vCPU cores.",
+                        "type": "integer"
+                      },
+                      "disk": {
+                        "description": "Total NVMe storage in GB (step 10 above the package). Can only grow.",
+                        "type": "integer"
+                      },
+                      "ram": {
+                        "description": "Total RAM in GB.",
+                        "type": "integer"
+                      },
+                      "snapshots": {
+                        "description": "Total snapshots.",
+                        "type": "integer"
+                      },
+                      "traffic": {
+                        "description": "Total traffic in TB.",
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "ddos_protection": {
+                    "description": "Product id from GET /vps/products (ddos_protection), or 0 for the standard.",
+                    "type": "integer"
+                  },
+                  "flavor": {
+                    "description": "The name of the product, such as vps-m, instead of product_id.",
+                    "type": "string"
+                  },
+                  "product_id": {
+                    "description": "Another unmanaged product from GET /vps/products.",
+                    "type": "integer"
+                  },
+                  "restart": {
+                    "default": false,
+                    "description": "Restart a running VPS when the change needs it.",
+                    "type": "boolean"
+                  },
+                  "uplink_speed": {
+                    "description": "Product id from GET /vps/products (uplink_speed), or 0 for the standard.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "from": {
+                          "description": "The size before the change",
+                          "properties": {
+                            "cores": {
+                              "description": "vCPU cores",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "ddos_protection": {
+                              "description": "Product id of the DDoS protection, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            },
+                            "disk": {
+                              "description": "Storage in GB",
+                              "example": 10,
+                              "type": "integer"
+                            },
+                            "name": {
+                              "description": "Product name",
+                              "example": "VPS XS",
+                              "type": "string"
+                            },
+                            "price": {
+                              "description": "What a month of this size costs at most, in euros excluding VAT",
+                              "example": 7.5,
+                              "type": "number"
+                            },
+                            "price_hourly": {
+                              "description": "Price of one hour, in euros excluding VAT",
+                              "example": 0.01027,
+                              "type": "number"
+                            },
+                            "product_id": {
+                              "description": "Product ID",
+                              "example": 107,
+                              "type": "integer"
+                            },
+                            "ram": {
+                              "description": "Memory in GB",
+                              "example": 2,
+                              "type": "integer"
+                            },
+                            "snapshots": {
+                              "description": "Snapshots",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "traffic": {
+                              "description": "Traffic in TB",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "uplink_speed": {
+                              "description": "Product id of the uplink, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "product_id",
+                            "name",
+                            "disk",
+                            "cores",
+                            "ram",
+                            "snapshots",
+                            "traffic",
+                            "uplink_speed",
+                            "ddos_protection",
+                            "price",
+                            "price_hourly"
+                          ],
+                          "type": "object"
+                        },
+                        "restart_required": {
+                          "description": "Whether the new CPU cores, memory or disk need a restart",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "restarted": {
+                          "description": "Whether the VPS restarts because of this call, as soon as the change is applied",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "to": {
+                          "description": "The size after the change",
+                          "properties": {
+                            "cores": {
+                              "description": "vCPU cores",
+                              "example": 2,
+                              "type": "integer"
+                            },
+                            "ddos_protection": {
+                              "description": "Product id of the DDoS protection, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            },
+                            "disk": {
+                              "description": "Storage in GB",
+                              "example": 40,
+                              "type": "integer"
+                            },
+                            "name": {
+                              "description": "Product name",
+                              "example": "VPS M",
+                              "type": "string"
+                            },
+                            "price": {
+                              "description": "What a month of this size costs at most, in euros excluding VAT",
+                              "example": 25,
+                              "type": "number"
+                            },
+                            "price_hourly": {
+                              "description": "Price of one hour, in euros excluding VAT",
+                              "example": 0.03425,
+                              "type": "number"
+                            },
+                            "product_id": {
+                              "description": "Product ID",
+                              "example": 109,
+                              "type": "integer"
+                            },
+                            "ram": {
+                              "description": "Memory in GB",
+                              "example": 8,
+                              "type": "integer"
+                            },
+                            "snapshots": {
+                              "description": "Snapshots",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "traffic": {
+                              "description": "Traffic in TB",
+                              "example": 3,
+                              "type": "integer"
+                            },
+                            "uplink_speed": {
+                              "description": "Product id of the uplink, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "product_id",
+                            "name",
+                            "disk",
+                            "cores",
+                            "ram",
+                            "snapshots",
+                            "traffic",
+                            "uplink_speed",
+                            "ddos_protection",
+                            "price",
+                            "price_hourly"
+                          ],
+                          "type": "object"
+                        },
+                        "vps_id": {
+                          "description": "VPS ID",
+                          "example": 12345,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "vps_id",
+                        "from",
+                        "to",
+                        "restart_required",
+                        "restarted"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "description": "Result code",
+                      "example": 200,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "VPS resized. It restarts as soon as the change is applied.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid input"
+          },
+          "401": {
+            "$ref": "#/components/responses/No valid API key set"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 409,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "The VPS is busy with another task, such as a backup or an installation. Nothing was changed. Try again when it is done.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The VPS is busy"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "status": {
+                      "description": "Result code",
+                      "example": 502,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "The new size could not be applied on the server of this VPS. Nothing was changed. Try another size, or contact our customer service.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Not applied"
+          }
+        },
+        "security": [
+          {
+            "apikey-header-API-key": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Resize VPS",
+        "tags": [
+          "Virtual Private Servers",
+          "v2"
+        ]
+      }
+    },
+    "/vps/{id}/resize/quote": {
+      "post": {
+        "deprecated": false,
+        "description": "What another product or other resources cost for a VPS that is billed per hour, without changing anything. Takes the fields of `POST /vps/{id}/resize` and refuses what that would refuse, except for the account's limit for ordering on credit and what depends on the machine at that moment.",
+        "parameters": [
+          {
+            "description": "VPS ID",
+            "example": 12345,
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "",
+            "example": "application/json",
+            "in": "header",
+            "name": "Accept",
+            "required": true,
+            "schema": {
+              "default": "application/json",
+              "type": "string"
+            }
+          },
+          {
+            "description": "",
+            "example": "application/json",
+            "in": "header",
+            "name": "Content-Type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "",
+            "example": "my-application/1.0.0",
+            "in": "header",
+            "name": "User-Agent",
+            "required": false,
+            "schema": {
+              "default": "my-application/1.0.0",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "customizations": {
+                    "description": "Totals per resource (not extras), at least what the product includes. A resource you leave out stays as it is, or becomes what the new product includes when the product changes too.",
+                    "properties": {
+                      "cores": {
+                        "description": "Total vCPU cores.",
+                        "type": "integer"
+                      },
+                      "disk": {
+                        "description": "Total NVMe storage in GB (step 10 above the package). Can only grow.",
+                        "type": "integer"
+                      },
+                      "ram": {
+                        "description": "Total RAM in GB.",
+                        "type": "integer"
+                      },
+                      "snapshots": {
+                        "description": "Total snapshots.",
+                        "type": "integer"
+                      },
+                      "traffic": {
+                        "description": "Total traffic in TB.",
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "ddos_protection": {
+                    "description": "Product id from GET /vps/products (ddos_protection), or 0 for the standard.",
+                    "type": "integer"
+                  },
+                  "flavor": {
+                    "description": "The name of the product, such as vps-m, instead of product_id.",
+                    "type": "string"
+                  },
+                  "product_id": {
+                    "description": "Another unmanaged product from GET /vps/products.",
+                    "type": "integer"
+                  },
+                  "uplink_speed": {
+                    "description": "Product id from GET /vps/products (uplink_speed), or 0 for the standard.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "from": {
+                          "description": "The size before the change",
+                          "properties": {
+                            "cores": {
+                              "description": "vCPU cores",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "ddos_protection": {
+                              "description": "Product id of the DDoS protection, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            },
+                            "disk": {
+                              "description": "Storage in GB",
+                              "example": 10,
+                              "type": "integer"
+                            },
+                            "name": {
+                              "description": "Product name",
+                              "example": "VPS XS",
+                              "type": "string"
+                            },
+                            "price": {
+                              "description": "What a month of this size costs at most, in euros excluding VAT",
+                              "example": 7.5,
+                              "type": "number"
+                            },
+                            "price_hourly": {
+                              "description": "Price of one hour, in euros excluding VAT",
+                              "example": 0.01027,
+                              "type": "number"
+                            },
+                            "product_id": {
+                              "description": "Product ID",
+                              "example": 107,
+                              "type": "integer"
+                            },
+                            "ram": {
+                              "description": "Memory in GB",
+                              "example": 2,
+                              "type": "integer"
+                            },
+                            "snapshots": {
+                              "description": "Snapshots",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "traffic": {
+                              "description": "Traffic in TB",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "uplink_speed": {
+                              "description": "Product id of the uplink, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "product_id",
+                            "name",
+                            "disk",
+                            "cores",
+                            "ram",
+                            "snapshots",
+                            "traffic",
+                            "uplink_speed",
+                            "ddos_protection",
+                            "price",
+                            "price_hourly"
+                          ],
+                          "type": "object"
+                        },
+                        "restart_required": {
+                          "description": "Whether the new CPU cores, memory or disk need a restart",
+                          "example": true,
+                          "type": "boolean"
+                        },
+                        "to": {
+                          "description": "The size after the change",
+                          "properties": {
+                            "cores": {
+                              "description": "vCPU cores",
+                              "example": 2,
+                              "type": "integer"
+                            },
+                            "ddos_protection": {
+                              "description": "Product id of the DDoS protection, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            },
+                            "disk": {
+                              "description": "Storage in GB",
+                              "example": 40,
+                              "type": "integer"
+                            },
+                            "name": {
+                              "description": "Product name",
+                              "example": "VPS M",
+                              "type": "string"
+                            },
+                            "price": {
+                              "description": "What a month of this size costs at most, in euros excluding VAT",
+                              "example": 25,
+                              "type": "number"
+                            },
+                            "price_hourly": {
+                              "description": "Price of one hour, in euros excluding VAT",
+                              "example": 0.03425,
+                              "type": "number"
+                            },
+                            "product_id": {
+                              "description": "Product ID",
+                              "example": 109,
+                              "type": "integer"
+                            },
+                            "ram": {
+                              "description": "Memory in GB",
+                              "example": 8,
+                              "type": "integer"
+                            },
+                            "snapshots": {
+                              "description": "Snapshots",
+                              "example": 1,
+                              "type": "integer"
+                            },
+                            "traffic": {
+                              "description": "Traffic in TB",
+                              "example": 3,
+                              "type": "integer"
+                            },
+                            "uplink_speed": {
+                              "description": "Product id of the uplink, or 0 for the standard",
+                              "example": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "product_id",
+                            "name",
+                            "disk",
+                            "cores",
+                            "ram",
+                            "snapshots",
+                            "traffic",
+                            "uplink_speed",
+                            "ddos_protection",
+                            "price",
+                            "price_hourly"
+                          ],
+                          "type": "object"
+                        },
+                        "vps_id": {
+                          "description": "VPS ID",
+                          "example": 12345,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "vps_id",
+                        "from",
+                        "to",
+                        "restart_required"
+                      ],
+                      "type": "object"
+                    },
+                    "status": {
+                      "description": "Result code",
+                      "example": 200,
+                      "type": "integer"
+                    },
+                    "status_description": {
+                      "description": "Result information",
+                      "example": "Request successful",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "status_description",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid input"
+          },
+          "401": {
+            "$ref": "#/components/responses/No valid API key set"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "security": [
+          {
+            "apikey-header-API-key": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Quote VPS resize",
         "tags": [
           "Virtual Private Servers",
           "v2"
