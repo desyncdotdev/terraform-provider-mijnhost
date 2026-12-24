@@ -1,6 +1,6 @@
 [tools]
 go = "1.27.5"
-opentofu = "1.13.11"
+opentofu = "1.13.12"
 # Only for tfplugindocs, which reads the provider schema with terraform.
 terraform = "1.17.3"
 goreleaser = "2.20.6"
