@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.1](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.5.0...v0.5.1) (2026-12-26)
+
+
+### 📦 Dependencies
+
+* update dependency github:oasdiff/oasdiff to v1.46.0 ([#42](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/42)) ([8c4413f](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/8c4413fb94a4fc359103cf7273e78fc28f51ffcb))
+* update dependency opentofu to v1.13.12 ([#44](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/44)) ([cb536f0](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/cb536f070e5816a0f4b686e4ef6ff7abb87e4625))
+* update github actions ([#45](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/45)) ([3a48161](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/3a48161a5c10a3520349aa70cff612bc74332f19))
+* update jdx/arbitre action to v3.1.0 ([#46](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/46)) ([7893a5f](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/7893a5f5acff83f44524b972b2454a5e5245d4fa))
+
 ## [0.5.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.1...v0.5.0) (2026-12-23)
 
 
