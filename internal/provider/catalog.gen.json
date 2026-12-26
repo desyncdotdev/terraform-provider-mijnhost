@@ -10080,7 +10080,7 @@
           "name": "forwarder",
           "key": "forwarder",
           "type": "object",
-          "description": "URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`.",
+          "description": "URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`. Enabling it also points apex and www A/AAAA at the forwarder server when we manage the DNS zone.",
           "fields": [
             {
               "name": "enabled",
