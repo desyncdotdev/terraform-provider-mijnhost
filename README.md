@@ -102,7 +102,7 @@ The order and the spelling of `nameservers` make no difference. `dnssec` is sent
 
 ## How it stays up to date
 
-mijn.host changes its API often. Once a day, the [spec-sync](.github/workflows/spec-sync.yml) workflow downloads the API description and rebuilds the resources, the data sources and the docs from it. When something changed, it opens a pull request that lists the changes. Merging that pull request leads to a release through release-please.
+mijn.host changes its API often. Once a day, the [spec-sync](.github/workflows/spec-sync.yml) workflow downloads the API description and rebuilds the resources, the data sources and the docs from it. When the provider's catalog changes, the API change is breaking, or it is run by hand, it opens a pull request that lists the changes. A change that only touches descriptions or the saved spec stays in the diff against main and comes along with the next pull request. Merging a pull request that changes the provider or its descriptions leads to a release through release-please.
 
 The API description comes from two places, because neither is complete on its own:
 
@@ -129,7 +129,7 @@ You need [mise](https://mise.jdx.dev). It installs Go, OpenTofu and the other to
 | `mise run generate` | Rebuilds the spec from the saved copies, the resources and data sources, and the docs. Sends no request to mijn.host. |
 | `mise run spec` | Downloads the spec from mijn.host and rebuilds `spec/mijnhost.json`. |
 
-Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages and pull request titles; release-please builds the changelog and the version from them.
+Use [Conventional Commits](https://www.conventionalcommits.org) for commit messages and pull request titles; release-please builds the changelog and the version from them. Commits with `ci` or `chore` do not lead to a release.
 
 ## License
 

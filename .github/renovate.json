@@ -14,6 +14,17 @@
       "matchDepTypes": ["indirect"],
       "matchPackageNames": ["github.com/hashicorp/terraform-plugin-docs"],
       "enabled": true
+    },
+    {
+      "description": "Development tools in mise.toml do not end up in the provider; Go does, so it stays a dependency update",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["!go"],
+      "semanticCommitType": "chore"
+    },
+    {
+      "description": "Workflow action updates are CI changes",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
     }
   ]
 }
