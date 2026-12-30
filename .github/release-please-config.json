@@ -44,7 +44,8 @@
         },
         {
           "type": "ci",
-          "section": "🤖 CI"
+          "section": "🤖 CI",
+          "hidden": true
         },
         {
           "type": "style",
@@ -52,7 +53,8 @@
         },
         {
           "type": "chore",
-          "section": "🧹 Chores"
+          "section": "🧹 Chores",
+          "hidden": true
         }
       ],
       "include-component-in-tag": false,

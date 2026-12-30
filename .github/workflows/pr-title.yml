@@ -21,8 +21,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          # The types the release notes have a heading for (desyncdotdev/shared): the usual ones,
-          # and deps, which Renovate's updates use.
+          # The types accepted on pull requests (desyncdotdev/shared): the usual ones, and deps,
+          # which Renovate's updates use. Commits with ci or chore do not lead to a release.
           types: |
             feat
             fix
