@@ -36,7 +36,7 @@ Import it with `alias`.
 Required:
 
 - `hostname` (String) Nameserver hostname. Our own nameservers (nsX.my.host / nsX.mijn.host / nsX.webhost.company) can't be used.
-- `ipv4` (String) IPv4 address of nameserver
+- `ipv4` (String) IPv4 address of nameserver. For a nameserver below a domain that is not in your account, the registry keeps the addresses it already has.
 
 Optional:
 
