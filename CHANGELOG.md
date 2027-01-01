@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.5.0...v0.6.0) (2027-01-01)
+
+
+### ✨ Features
+
+* **api:** follow the my.host API ([#47](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/47)) ([6c0e73d](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/6c0e73d3fb40d68df4837cc069f5aecba75503b3))
+
+
+### 📦 Dependencies
+
+* update dependency github:oasdiff/oasdiff to v1.46.0 ([#42](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/42)) ([8c4413f](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/8c4413fb94a4fc359103cf7273e78fc28f51ffcb))
+* update dependency goreleaser to v2.20.7 ([#48](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/48)) ([58a0a7e](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/58a0a7e6ad591323229e47478d619f1e46796572))
+* update dependency opentofu to v1.13.12 ([#44](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/44)) ([cb536f0](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/cb536f070e5816a0f4b686e4ef6ff7abb87e4625))
+* update dependency opentofu to v1.13.13 ([#49](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/49)) ([b068cd6](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/b068cd6c2e9fb9f32a99bf3b636b0dfbfee74a0d))
+* update github actions ([#45](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/45)) ([3a48161](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/3a48161a5c10a3520349aa70cff612bc74332f19))
+* update jdx/arbitre action to v3.1.0 ([#46](https://github.com/desyncdotdev/terraform-provider-mijnhost/issues/46)) ([7893a5f](https://github.com/desyncdotdev/terraform-provider-mijnhost/commit/7893a5f5acff83f44524b972b2454a5e5245d4fa))
+
 ## [0.5.0](https://github.com/desyncdotdev/terraform-provider-mijnhost/compare/v0.4.1...v0.5.0) (2026-12-23)
 
 
