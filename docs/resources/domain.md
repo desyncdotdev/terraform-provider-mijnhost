@@ -49,7 +49,7 @@ resource "mijnhost_domain" "other" {
 ### Optional
 
 - `dnssec` (Attributes) Set or clear DNSSEC keys at the registry (`enabled`: false turns DNSSEC off). (see [below for nested schema](#nestedatt--dnssec))
-- `forwarder` (Attributes) URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`. (see [below for nested schema](#nestedatt--forwarder))
+- `forwarder` (Attributes) URL forwarder (DirectAdmin redirect). At most one redirect per domain. Requires `enabled`; when `true`, also send `type` and `url`. Enabling it also points apex and www A/AAAA at the forwarder server when we manage the DNS zone. (see [below for nested schema](#nestedatt--forwarder))
 - `is_locked` (Boolean) Set domain lock status (if supported for TLD)
 - `nameserver` (String) Set nameserver profile (use alias). To set nameservers back to my.host use global profile `default-myhost`, `default-mijnhost` or `default-webhost-company` for resellers. Mutually exclusive with `nameservers`.
 - `nameservers` (List of String) Delegate the domain to this exact nameserver list. Each entry is a hostname string (e.g. `ns1.example.com`) or an object with `hostname` and optional `ipv4`/`ipv6` glue (glue is only used for in-bailiwick hosts, e.g. `ns1.example.nl` for `example.nl`). Our own `nsX.my.host`/`nsX.mijn.host`/`nsX.webhost.company` hostnames are rejected here; use the `default-myhost`, `default-mijnhost` or `default-webhost-company` profile via `nameserver` instead. Mutually exclusive with `nameserver`. The order makes no difference. Capitals and a dot at the end make no difference.
