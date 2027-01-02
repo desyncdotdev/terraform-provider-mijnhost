@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       - run: mise run lint
       - run: goreleaser check
       # Runs real OpenTofu plans and applies against a fake my.host API.
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       # Rebuilds the spec from the saved copies (no request to my.host), the
       # resources and data sources, and the docs, and fails when they differ
       # from the commit.
@@ -53,4 +53,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/arbitre@e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5 # v3.1.0
+      - uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
